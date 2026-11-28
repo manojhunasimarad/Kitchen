@@ -229,6 +229,9 @@ button.chip { cursor: pointer; background: none; }
 .pitem { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
 .pitem:last-child { border-bottom: 0; }
 .pitem span { min-width: 0; overflow-wrap: anywhere; }
+.pitem .puse { display: block; margin-top: 3px; font-size: 13px; color: var(--muted); }
+.pitem .puse-r { display: block; margin-top: 3px; }
+.pitem .puse-r .linkish { font-size: 13px; }
 .pstate { appearance: none; min-width: 64px; min-height: 32px; padding: 4px 8px; border-radius: 999px; border: 1.5px solid; background: none; font: 600 12px var(--font-mono); cursor: pointer; }
 .pstate.s0 { color: var(--done); border-color: var(--done); }
 .pstate.s1 { color: var(--low); border-color: var(--low); }
@@ -1033,6 +1036,12 @@ function renderRecipes() {
 
 /* ---------- pantry ---------- */
 const PLABEL = ["Have", "Low", "Out"];
+// "Where to use" note plus the recipes that use the item, for spices people buy and then forget.
+function pantryUse(p) {
+  if (!p.use) return "";
+  const rs = D.recipes.filter(r => r.needs.some(t => t.split("|").includes(p.key)) || r.ingredients.some(g => (g.items || []).some(i => i.key === p.key))).sort((a, b) => a.needs.length - b.needs.length || a.title.localeCompare(b.title));
+  return '<span class="puse">' + esc(p.use) + (rs.length ? '<span class="puse-r">Used in: ' + rs.slice(0, 6).map(r => recBtn(r.id)).join(", ") + (rs.length > 6 ? " and " + (rs.length - 6) + " more" : "") + "</span>" : "") + "</span>";
+}
 function renderPantry() {
   const ban = $("#pantry-banner");
   ban.hidden = pantryTouched();
@@ -1044,7 +1053,7 @@ function renderPantry() {
     if (!items.length) return "";
     const have = g.items.filter(p => pstate(p.key) < 2).length;
     return '<div class="pgroup"><h3><span>' + esc(g.name) + '</span><span class="m-num">' + have + "/" + g.items.length + "</span></h3>" +
-      items.map(p => { const s = pstate(p.key); return '<div class="pitem"><span>' + esc(p.label) + (S.basket[p.key] ? ' <span class="chip low">' + (S.basket[p.key].via === "order" ? "ordered" : "to bring") + "</span>" : "") + '</span><button type="button" class="pstate s' + s + '" id="p-' + p.key + '" data-p="' + p.key + '" aria-label="' + esc(p.label + ": " + PLABEL[s] + ". Tap to change") + '">' + PLABEL[s] + "</button></div>"; }).join("") + "</div>";
+      items.map(p => { const s = pstate(p.key); return '<div class="pitem"><span>' + esc(p.label) + (S.basket[p.key] ? ' <span class="chip low">' + (S.basket[p.key].via === "order" ? "ordered" : "to bring") + "</span>" : "") + pantryUse(p) + '</span><button type="button" class="pstate s' + s + '" id="p-' + p.key + '" data-p="' + p.key + '" aria-label="' + esc(p.label + ": " + PLABEL[s] + ". Tap to change") + '">' + PLABEL[s] + "</button></div>"; }).join("") + "</div>";
   }).join("") || '<p class="empty">No pantry item matches that.</p>';
 }
 

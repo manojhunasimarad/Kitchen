@@ -9601,5 +9601,1217 @@
     },
     "serve": "A spoonful with rice and dal, or with chapati.",
     "yield_": 4
+  },
+  {
+    "region": "Karnataka",
+    "cuisine": "Indian",
+    "tags": [],
+    "tips": [
+      {
+        "title": "Other ways to use cocoa",
+        "text": "Stir 1 tsp into oats, a banana-peanut shake, ragi or atta dosa batter for a sweet dosa, or mix with peanut butter and honey for no-cook laddoos. Always mix cocoa with a little liquid first so it doesn't lump."
+      }
+    ],
+    "contentReview": {
+      "status": "Source-compared adaptation · not kitchen-tested",
+      "version": 1,
+      "kitchenTested": false
+    },
+    "note": "Ingredient weights and portions are app adaptations; nutrition uses approximate ingredient data, not laboratory analysis.",
+    "allergens": [
+      "milk"
+    ],
+    "aliases": [
+      "chocolate ragi malt",
+      "ragi chocolate malt",
+      "cocoa ragi java",
+      "ragi hot chocolate"
+    ],
+    "id": "ragi-cocoa-malt",
+    "title": "Ragi cocoa malt (chocolate ragi drink)",
+    "sub": "hot ragi malt with cocoa and jaggery · breakfast or evening drink",
+    "course": "breakfast",
+    "yield": 2,
+    "servingLabel": "1 large glass (about 280 ml)",
+    "time": "10 min",
+    "uses": "Small saucepan and a whisk, 1 burner",
+    "keeps": "Best fresh. It thickens as it cools; whisk in a little hot milk to loosen.",
+    "intro": "Everyday Karnataka ragi malt with cocoa stirred in. Cocoa hides the earthy ragi taste, so it drinks like hot chocolate while keeping ragi's calcium and fibre.",
+    "ingredients": [
+      {
+        "group": "Malt",
+        "items": [
+          {
+            "id": "ragi",
+            "key": "ragi",
+            "name": "Ragi flour",
+            "q": "3 tbsp / 30 g",
+            "grams": 30,
+            "note": ""
+          },
+          {
+            "id": "cocoa",
+            "key": "cocoa",
+            "name": "Cocoa powder, unsweetened",
+            "q": "1 tbsp / 8 g",
+            "grams": 8,
+            "note": ""
+          },
+          {
+            "id": "water",
+            "key": "water",
+            "name": "Water",
+            "q": "1 cup / 250 ml",
+            "grams": 250,
+            "note": ""
+          },
+          {
+            "id": "milk",
+            "key": "milk",
+            "name": "Milk",
+            "q": "1¼ cups / 300 ml",
+            "grams": 300,
+            "note": ""
+          },
+          {
+            "id": "jaggery",
+            "key": "jaggery",
+            "name": "Jaggery powder (or sugar)",
+            "q": "2 tbsp / 20 g",
+            "grams": 20,
+            "note": "adjust to taste"
+          },
+          {
+            "id": "cardamom",
+            "key": "cardamom",
+            "name": "Cardamom, crushed",
+            "q": "1 pod",
+            "grams": 0.5,
+            "note": "optional",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "stepTemplates": [
+      "Mix cold (1 min). In the saucepan whisk {{ragi}} ragi flour and {{cocoa}} cocoa with {{water}} cold water until there are no lumps. Lumps form if you add the flour to hot water.",
+      "Cook the ragi (4–5 min). Put it on low-medium heat and stir all the time. It thickens, turns glossy and darker, and stops tasting raw.",
+      "Add milk (2 min). Pour in {{milk}} milk, keep stirring and bring just to a simmer.",
+      "Sweeten. Turn off the heat, stir in {{jaggery}} jaggery and {{cardamom}} cardamom. Jaggery added off the heat is less likely to curdle the milk."
+    ],
+    "sources": [
+      {
+        "title": "Swasthi's Recipes: ragi malt (ragi java)",
+        "url": "https://www.indianhealthyrecipes.com/ragi-malt-ragi-java-recipe-ragi-recipes/",
+        "scope": "4 tbsp ragi flour mixed with water and cooked until thick and glossy, then milk and jaggery or sugar stirred in.",
+        "checked": "2026-11-28"
+      },
+      {
+        "title": "Easy Indian Cookbook: ragi malt",
+        "url": "https://easyindiancookbook.com/ragi-malt/",
+        "scope": "Chocolate malt variation: add 1 tbsp cocoa to the ragi; store-bought ragi flour works.",
+        "checked": "2026-11-28"
+      },
+      {
+        "title": "Indian Veggie Delight: ragi malt",
+        "url": "https://www.indianveggiedelight.com/ragi-malt-ragi-porridge/",
+        "scope": "Ragi, water, milk and jaggery; add a tablespoon of cocoa with the milk for chocolate malt; thickens as it cools.",
+        "checked": "2026-11-28"
+      }
+    ],
+    "serve": "Hot, in a big glass. Good before a commute.",
+    "timing": {
+      "cookMinutes": [
+        8,
+        10
+      ],
+      "prerequisiteMinutes": [
+        0,
+        0
+      ],
+      "prerequisites": [],
+      "basis": "Editorial raw-start estimate; not measured",
+      "note": ""
+    },
+    "yield_": 2
+  },
+  {
+    "region": "",
+    "cuisine": "Indian",
+    "tags": [],
+    "tips": [],
+    "contentReview": {
+      "status": "Source-compared adaptation · not kitchen-tested",
+      "version": 1,
+      "kitchenTested": false
+    },
+    "note": "Ingredient weights and portions are app adaptations; nutrition uses approximate ingredient data, not laboratory analysis.",
+    "allergens": [
+      "milk",
+      "peanut"
+    ],
+    "aliases": [
+      "cocoa oats",
+      "chocolate oatmeal",
+      "chocolate porridge",
+      "chocolate oats"
+    ],
+    "id": "cocoa-oats-porridge",
+    "title": "Chocolate oats with peanut butter",
+    "sub": "5-minute hot oats with cocoa, banana and peanut butter · stove or office microwave",
+    "course": "breakfast",
+    "yield": 1,
+    "servingLabel": "1 bowl",
+    "time": "8 min",
+    "uses": "Small saucepan, 1 burner (or a microwave bowl)",
+    "keeps": "Eat fresh; if packing, carry dry oats + cocoa and add hot milk at office.",
+    "intro": "Oats cooked in milk with cocoa whisked in at the end, topped with banana and peanut butter. Filling (about 19 g protein), no oven needed.",
+    "ingredients": [
+      {
+        "group": "Oats",
+        "items": [
+          {
+            "id": "oats",
+            "key": "oats",
+            "name": "Rolled or quick oats",
+            "q": "½ cup / 45 g",
+            "grams": 45,
+            "note": ""
+          },
+          {
+            "id": "milk",
+            "key": "milk",
+            "name": "Milk",
+            "q": "¾ cup / 200 ml",
+            "grams": 200,
+            "note": ""
+          },
+          {
+            "id": "water",
+            "key": "water",
+            "name": "Water",
+            "q": "⅓ cup / 80 ml",
+            "grams": 80,
+            "note": ""
+          },
+          {
+            "id": "cocoa",
+            "key": "cocoa",
+            "name": "Cocoa powder, unsweetened",
+            "q": "1 tbsp / 8 g",
+            "grams": 8,
+            "note": ""
+          },
+          {
+            "id": "honey",
+            "key": "honey",
+            "name": "Honey or jaggery",
+            "q": "2 tsp / 12 g",
+            "grams": 12,
+            "note": "adjust to taste"
+          },
+          {
+            "id": "salt",
+            "key": "salt",
+            "name": "Salt",
+            "q": "1 pinch",
+            "grams": 0.3,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "group": "Top with",
+        "items": [
+          {
+            "id": "banana",
+            "key": "banana",
+            "name": "Banana, sliced",
+            "q": "½ / 60 g",
+            "grams": 60,
+            "note": ""
+          },
+          {
+            "id": "pb",
+            "key": "peanutbutter",
+            "name": "Peanut butter",
+            "q": "1 tbsp / 16 g",
+            "grams": 16,
+            "note": ""
+          }
+        ]
+      }
+    ],
+    "stepTemplates": [
+      "Cook oats (4–5 min). Put {{oats}} oats, {{milk}} milk, {{water}} water and {{salt}} salt in the pan. Simmer on medium, stirring now and then, until soft and creamy.",
+      "Add cocoa (30 sec). Take 2 spoons of the hot milk into a cup, stir {{cocoa}} cocoa into it to a smooth paste, then stir it back into the oats. Turn off the heat.",
+      "Finish. Stir in {{honey}} honey (add honey off the heat). Top with {{banana}} banana and {{pb}} peanut butter."
+    ],
+    "sources": [
+      {
+        "title": "The Big Man's World: chocolate oatmeal",
+        "url": "https://thebigmansworld.com/hot-chocolate-oatmeal/",
+        "scope": "Oats, salt and milk simmered first; cocoa whisked in off the heat; microwave method and reheating with extra milk.",
+        "checked": "2026-11-28"
+      },
+      {
+        "title": "Well Plated: chocolate oatmeal",
+        "url": "https://www.wellplated.com/chocolate-oatmeal/",
+        "scope": "Oats cooked in milk and water with salt; cocoa powder gives the chocolate flavour rather than melted chocolate.",
+        "checked": "2026-11-28"
+      },
+      {
+        "title": "Better Homes & Gardens AU: chocolate and banana porridge",
+        "url": "https://www.bhg.com.au/recipe/food/chocolate-and-banana-porridge/",
+        "scope": "Oats, milk, cocoa and sugar simmered 7–8 minutes until tender, topped with banana.",
+        "checked": "2026-11-28"
+      }
+    ],
+    "serve": "Hot. For the office microwave: 2 min on high with the milk and water, stirring halfway, then cocoa paste.",
+    "timing": {
+      "cookMinutes": [
+        6,
+        8
+      ],
+      "prerequisiteMinutes": [
+        0,
+        0
+      ],
+      "prerequisites": [],
+      "basis": "Editorial raw-start estimate; not measured",
+      "note": ""
+    },
+    "yield_": 1
+  },
+  {
+    "region": "",
+    "cuisine": "Indian",
+    "tags": [],
+    "tips": [],
+    "contentReview": {
+      "status": "Source-compared adaptation · not kitchen-tested",
+      "version": 1,
+      "kitchenTested": false
+    },
+    "note": "Ingredient weights and portions are app adaptations; nutrition uses approximate ingredient data, not laboratory analysis.",
+    "allergens": [
+      "milk",
+      "peanut"
+    ],
+    "aliases": [
+      "chocolate banana smoothie",
+      "peanut butter cocoa smoothie",
+      "banana cocoa milkshake"
+    ],
+    "id": "cocoa-peanut-banana-shake",
+    "title": "Chocolate peanut butter banana shake",
+    "sub": "no-cook mixer-jar shake · post-gym or quick breakfast",
+    "course": "snack",
+    "yield": 2,
+    "servingLabel": "1 glass (about 330 ml)",
+    "time": "5 min",
+    "uses": "Mixer / blender jar, no burner",
+    "keeps": "Drink within 30 minutes; it darkens and thickens on standing.",
+    "intro": "Banana, milk, curd, peanut butter and cocoa blended. Curd adds protein; ripe banana means little or no added sweetener.",
+    "ingredients": [
+      {
+        "group": "Shake",
+        "items": [
+          {
+            "id": "banana",
+            "key": "banana",
+            "name": "Ripe bananas, sliced (frozen for a thick shake)",
+            "q": "2 / 240 g",
+            "grams": 240,
+            "note": ""
+          },
+          {
+            "id": "milk",
+            "key": "milk",
+            "name": "Cold milk",
+            "q": "1½ cups / 350 ml",
+            "grams": 350,
+            "note": ""
+          },
+          {
+            "id": "curd",
+            "key": "curd",
+            "name": "Thick curd",
+            "q": "½ cup / 120 g",
+            "grams": 120,
+            "note": ""
+          },
+          {
+            "id": "pb",
+            "key": "peanutbutter",
+            "name": "Peanut butter",
+            "q": "2 tbsp / 32 g",
+            "grams": 32,
+            "note": ""
+          },
+          {
+            "id": "cocoa",
+            "key": "cocoa",
+            "name": "Cocoa powder, unsweetened",
+            "q": "1 tbsp / 8 g",
+            "grams": 8,
+            "note": ""
+          },
+          {
+            "id": "honey",
+            "key": "honey",
+            "name": "Honey",
+            "q": "1 tsp / 7 g",
+            "grams": 7,
+            "note": "only if bananas aren't very ripe",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "stepTemplates": [
+      "Load the jar. Put {{banana}} banana, {{milk}} milk, {{curd}} curd, {{pb}} peanut butter and {{cocoa}} cocoa in the mixer jar, liquids at the bottom.",
+      "Blend (1 min). Blend until completely smooth with no cocoa specks. Taste and add {{honey}} honey only if needed; blend 5 seconds more."
+    ],
+    "sources": [
+      {
+        "title": "USDA MyPlate: peanut butter banana smoothie",
+        "url": "https://www.myplate.gov/recipes/myplate-cnpp/peanut-butter-banana-smoothie",
+        "scope": "2 small frozen bananas, 1 cup milk, 1½ tbsp peanut butter and ½ tbsp cocoa for 2 servings; yogurt version also published.",
+        "checked": "2026-11-28"
+      },
+      {
+        "title": "Sally's Baking Addiction: chocolate peanut butter protein smoothie",
+        "url": "https://sallysbakingaddiction.com/chocolate-peanut-butter-protein-smoothie/",
+        "scope": "Banana blended with Greek yogurt, milk, cocoa, honey and peanut butter for protein without protein powder.",
+        "checked": "2026-11-28"
+      },
+      {
+        "title": "The Big Man's World: chocolate peanut butter smoothie",
+        "url": "https://thebigmansworld.com/chocolate-peanut-butter-banana-smoothie/",
+        "scope": "Four ingredients — bananas, cocoa, peanut butter and milk — sweetened by the bananas alone.",
+        "checked": "2026-11-28"
+      }
+    ],
+    "serve": "Right after blending, cold.",
+    "timing": {
+      "cookMinutes": [
+        5,
+        5
+      ],
+      "prerequisiteMinutes": [
+        0,
+        0
+      ],
+      "prerequisites": [],
+      "basis": "Editorial raw-start estimate; not measured",
+      "note": ""
+    },
+    "yield_": 2
+  },
+  {
+    "region": "",
+    "cuisine": "Indian",
+    "tags": [],
+    "tips": [],
+    "contentReview": {
+      "status": "Source-compared adaptation · not kitchen-tested",
+      "version": 1,
+      "kitchenTested": false
+    },
+    "note": "Ingredient weights and portions are app adaptations; nutrition uses approximate ingredient data, not laboratory analysis.",
+    "allergens": [
+      "peanut"
+    ],
+    "aliases": [
+      "chocolate energy balls",
+      "oats cocoa balls",
+      "peanut butter oat balls",
+      "protein laddoo"
+    ],
+    "id": "cocoa-oats-peanut-laddoo",
+    "title": "Chocolate oats peanut laddoo (no-cook)",
+    "sub": "6 ingredients, no oven · keeps a week in the fridge for snacks",
+    "course": "snack",
+    "yield": 6,
+    "servingLabel": "2 laddoos",
+    "time": "20 min",
+    "uses": "Dry pan (optional), mixing bowl, 1 burner",
+    "keeps": "Fridge in a closed box up to 1 week; freezer up to 2 months.",
+    "intro": "Oats, roasted peanuts, peanut butter, honey and cocoa pressed into small balls. A sweet-craving snack you can make once and eat all week.",
+    "ingredients": [
+      {
+        "group": "Laddoo",
+        "items": [
+          {
+            "id": "oats",
+            "key": "oats",
+            "name": "Rolled oats",
+            "q": "1 cup / 80 g",
+            "grams": 80,
+            "note": ""
+          },
+          {
+            "id": "peanuts",
+            "key": "peanuts",
+            "name": "Roasted peanuts, coarsely crushed",
+            "q": "¼ cup / 35 g",
+            "grams": 35,
+            "note": ""
+          },
+          {
+            "id": "pb",
+            "key": "peanutbutter",
+            "name": "Peanut butter (runny kind works best)",
+            "q": "¼ cup / 65 g",
+            "grams": 65,
+            "note": ""
+          },
+          {
+            "id": "honey",
+            "key": "honey",
+            "name": "Honey",
+            "q": "¼ cup / 85 g",
+            "grams": 85,
+            "note": ""
+          },
+          {
+            "id": "cocoa",
+            "key": "cocoa",
+            "name": "Cocoa powder, unsweetened",
+            "q": "2 tbsp / 12 g",
+            "grams": 12,
+            "note": ""
+          },
+          {
+            "id": "salt",
+            "key": "salt",
+            "name": "Salt",
+            "q": "1 pinch",
+            "grams": 0.3,
+            "note": ""
+          }
+        ]
+      }
+    ],
+    "stepTemplates": [
+      "Toast oats (3–4 min, optional but tastier). Dry-roast {{oats}} oats in a pan on low-medium, stirring, until they smell nutty. Cool 5 minutes.",
+      "Mix. In a bowl stir {{pb}} peanut butter, {{honey}} honey, {{cocoa}} cocoa and {{salt}} salt to a smooth paste, then add the oats and {{peanuts}} peanuts and mix well with a spoon.",
+      "Rest (10 min). Let it sit so the oats soak up moisture. If it's too dry to hold, add 1 tsp milk or peanut butter; if too sticky, a spoon more oats.",
+      "Shape. With slightly wet hands press into 12 walnut-size balls and refrigerate in a box."
+    ],
+    "sources": [
+      {
+        "title": "Fit Foodie Finds: chocolate no-bake peanut butter balls",
+        "url": "https://fitfoodiefinds.com/cocoa-and-peanut-butter-oat-balls/",
+        "scope": "1 cup rolled oats, ¼ cup honey, ¼ cup natural (drippy) peanut butter, 2 tbsp cocoa and a pinch of salt; freezer up to 3 months.",
+        "checked": "2026-11-28"
+      },
+      {
+        "title": "A Couple Cooks: energy bites",
+        "url": "https://www.acouplecooks.com/energy-bites/",
+        "scope": "No-bake rolled oats, peanut butter, honey and cocoa; dough texture depends on the peanut butter and oats.",
+        "checked": "2026-11-28"
+      },
+      {
+        "title": "Once Upon a Chef: no-bake energy bites",
+        "url": "https://www.onceuponachef.com/recipes/no-bake-oat-nut-energy-bites.html",
+        "scope": "Toast the oats and nuts in a dry skillet before mixing; keep in the fridge as a grab-and-go snack.",
+        "checked": "2026-11-28"
+      }
+    ],
+    "serve": "2 laddoos with tea or after a workout.",
+    "timing": {
+      "cookMinutes": [
+        15,
+        20
+      ],
+      "prerequisiteMinutes": [
+        0,
+        0
+      ],
+      "prerequisites": [],
+      "basis": "Editorial raw-start estimate; not measured",
+      "note": ""
+    },
+    "yield_": 6
+  },
+  {
+    "region": "Bengal",
+    "cuisine": "Indian",
+    "tags": [],
+    "tips": [
+      {
+        "title": "Kalonji burns fast",
+        "text": "Kalonji turns bitter if it goes dark. Add it to hot oil, count to 15–20, then add the next ingredient straight away."
+      }
+    ],
+    "contentReview": {
+      "status": "Source-compared adaptation · not kitchen-tested",
+      "version": 1,
+      "kitchenTested": false
+    },
+    "note": "Ingredient weights and portions are app adaptations; nutrition uses approximate ingredient data, not laboratory analysis.",
+    "allergens": [],
+    "aliases": [
+      "kalonji dal",
+      "musur dal",
+      "mosur dal",
+      "nigella seed dal",
+      "kalo jeere dal"
+    ],
+    "id": "mushurir-dal-kalonji",
+    "title": "Masoor dal with kalonji tadka (Bengali mushurir dal)",
+    "sub": "thin red-lentil dal with a kalonji-chilli tempering · with rice",
+    "course": "side",
+    "yield": 4,
+    "servingLabel": "about 1 cup",
+    "time": "25 min",
+    "uses": "Pressure cooker + small tadka pan, 2 burners",
+    "keeps": "Fridge 2 days; thicken/thin with hot water when reheating.",
+    "intro": "Bengal's everyday dal: masoor cooked soft, then a hot tempering of just kalonji, green chillies and tomato. Kalonji gives a slightly bitter, onion-like aroma that's very different from jeera dal.",
+    "ingredients": [
+      {
+        "group": "Dal",
+        "items": [
+          {
+            "id": "masoor",
+            "key": "masoor",
+            "name": "Masoor dal (red lentils), washed",
+            "q": "¾ cup / 150 g",
+            "grams": 150,
+            "note": ""
+          },
+          {
+            "id": "water",
+            "key": "water",
+            "name": "Water",
+            "q": "3 cups / 700 ml",
+            "grams": 700,
+            "note": ""
+          },
+          {
+            "id": "turmeric",
+            "key": "turmeric",
+            "name": "Turmeric",
+            "q": "½ tsp",
+            "grams": 1.5,
+            "note": ""
+          },
+          {
+            "id": "salt",
+            "key": "salt",
+            "name": "Salt",
+            "q": "1 tsp",
+            "grams": 6,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "group": "Kalonji tadka",
+        "items": [
+          {
+            "id": "oil",
+            "key": "oil",
+            "name": "Oil (or mustard oil)",
+            "q": "1 tbsp",
+            "grams": 13,
+            "note": ""
+          },
+          {
+            "id": "kalonji",
+            "key": "kalonji",
+            "name": "Kalonji (nigella seeds)",
+            "q": "¾ tsp",
+            "grams": 2,
+            "note": ""
+          },
+          {
+            "id": "redchilli",
+            "key": "redchilli",
+            "name": "Dried red chilli",
+            "q": "1",
+            "grams": 1,
+            "note": ""
+          },
+          {
+            "id": "gch",
+            "key": "greenchilli",
+            "name": "Green chillies, slit",
+            "q": "2",
+            "grams": 6,
+            "note": ""
+          },
+          {
+            "id": "tomato",
+            "key": "tomato",
+            "name": "Tomato, chopped",
+            "q": "1 medium / 100 g",
+            "grams": 100,
+            "note": ""
+          },
+          {
+            "id": "lemon",
+            "key": "lemon",
+            "name": "Lemon juice",
+            "q": "1 tsp",
+            "grams": 5,
+            "note": "optional",
+            "optional": true
+          },
+          {
+            "id": "coriander",
+            "key": "coriander",
+            "name": "Coriander leaves",
+            "q": "2 tbsp",
+            "grams": 6,
+            "note": ""
+          }
+        ]
+      }
+    ],
+    "stepTemplates": [
+      "Cook the dal (2 whistles, ~12 min). Pressure-cook {{masoor}} masoor dal with {{water}} water and {{turmeric}} turmeric for 2 whistles on medium. Let the pressure drop, then whisk smooth and add {{salt}} salt. It should be pourable, thinner than toor dal.",
+      "Tadka (3–4 min). Heat {{oil}} oil (if using mustard oil, heat till it just smokes, then lower). Add {{kalonji}} kalonji and {{redchilli}} red chilli; let it crackle 15–20 seconds, no longer. Add {{gch}} green chillies and {{tomato}} tomato and cook until the tomato is soft.",
+      "Combine (2 min). Pour the tadka into the dal, simmer 2 minutes, then add {{lemon}} lemon juice and {{coriander}} coriander."
+    ],
+    "sources": [
+      {
+        "title": "Global Kitchen Travels: kalonji dal",
+        "url": "https://globalkitchentravels.com/nigella-seed-da/",
+        "scope": "Bengali-style dal tempered with only kalonji, chillies and tomatoes, cooked until soft; ready in about 20 minutes.",
+        "checked": "2026-11-28"
+      },
+      {
+        "title": "BBC Travel via Recipes Nose: India's beloved mosur dal",
+        "url": "https://recipesnose.blogspot.com/2023/08/indias-beloved-mosur-dal-bbc.html",
+        "scope": "Masoor dal with a simple tempering of kalonji in mustard oil and a squeeze of lemon.",
+        "checked": "2026-11-28"
+      },
+      {
+        "title": "Sen's Kitchen: masoor dal with kalonji seeds",
+        "url": "https://senskitchen.com/recipe/masoor-dal-kalonji-seeds-recipe/",
+        "scope": "Dal boiled with turmeric and salt; tempering of green chillies and kalonji in oil until the seeds splutter.",
+        "checked": "2026-11-28"
+      }
+    ],
+    "serve": "With hot rice and a dry sabzi such as aloo kalonji or a palya.",
+    "timing": {
+      "cookMinutes": [
+        20,
+        25
+      ],
+      "prerequisiteMinutes": [
+        0,
+        0
+      ],
+      "prerequisites": [],
+      "basis": "Editorial raw-start estimate; not measured",
+      "note": ""
+    },
+    "yield_": 4
+  },
+  {
+    "region": "North India",
+    "cuisine": "Indian",
+    "tags": [],
+    "tips": [
+      {
+        "title": "Make it a pyaaz kalonji paratha",
+        "text": "Knead 1 finely chopped small onion and 2 tbsp coriander into the dough and reduce the water a little; onion releases water."
+      }
+    ],
+    "contentReview": {
+      "status": "Source-compared adaptation · not kitchen-tested",
+      "version": 1,
+      "kitchenTested": false
+    },
+    "note": "Ingredient weights and portions are app adaptations; nutrition uses approximate ingredient data, not laboratory analysis.",
+    "allergens": [
+      "wheat",
+      "milk"
+    ],
+    "aliases": [
+      "kalonji paratha",
+      "nigella paratha",
+      "kalonji roti",
+      "masala paratha"
+    ],
+    "id": "kalonji-ajwain-paratha",
+    "title": "Kalonji ajwain paratha (layered)",
+    "sub": "plain atta paratha with kalonji and ajwain in the dough · keeps for packed lunch",
+    "course": "breakfast",
+    "yield": 6,
+    "servingLabel": "1 paratha",
+    "time": "40 min",
+    "uses": "Iron tawa, rolling pin, 1 burner",
+    "keeps": "Room temperature in a closed box for the day; fridge 2 days. Reheat on the tawa.",
+    "intro": "A layered atta paratha with kalonji and ajwain mixed into the dough. The seeds toast on the tawa so it tastes good with just curd, pickle or any dal.",
+    "ingredients": [
+      {
+        "group": "Dough",
+        "items": [
+          {
+            "id": "atta",
+            "key": "atta",
+            "name": "Whole wheat atta",
+            "q": "2 cups / 240 g",
+            "grams": 240,
+            "note": ""
+          },
+          {
+            "id": "kalonji",
+            "key": "kalonji",
+            "name": "Kalonji (nigella seeds)",
+            "q": "1 tsp",
+            "grams": 3,
+            "note": ""
+          },
+          {
+            "id": "ajwain",
+            "key": "ajwain",
+            "name": "Ajwain, crushed between palms",
+            "q": "½ tsp",
+            "grams": 1,
+            "note": ""
+          },
+          {
+            "id": "salt",
+            "key": "salt",
+            "name": "Salt",
+            "q": "½ tsp",
+            "grams": 3,
+            "note": ""
+          },
+          {
+            "id": "oilin",
+            "key": "oil",
+            "name": "Oil",
+            "q": "1 tsp",
+            "grams": 4.5,
+            "note": ""
+          },
+          {
+            "id": "water",
+            "key": "water",
+            "name": "Water, lukewarm",
+            "q": "about ⅔ cup / 150 ml",
+            "grams": 150,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "group": "To layer and cook",
+        "items": [
+          {
+            "id": "ghee",
+            "key": "ghee",
+            "name": "Ghee (or oil)",
+            "q": "2 tbsp / 25 g",
+            "grams": 25,
+            "note": ""
+          }
+        ]
+      }
+    ],
+    "stepTemplates": [
+      "Knead (5 min) and rest (15 min). Mix {{atta}} atta, {{kalonji}} kalonji, {{ajwain}} ajwain, {{salt}} salt and {{oilin}} oil. Add {{water}} water little by little and knead to a soft, smooth dough. Cover and rest 15 minutes.",
+      "Layer. Make 6 balls. Roll one to a 15 cm circle, smear ½ tsp of the {{ghee}} ghee, dust with atta, fold in half and in half again to a triangle. Roll the triangle out to about 18 cm.",
+      "Cook (2–3 min each). On a hot iron tawa cook until small spots appear underneath, flip, spread a little ghee, flip again and press with a spatula until both sides have brown spots and it puffs in layers."
+    ],
+    "sources": [
+      {
+        "title": "Cookpad (ZMA): kalonji chapatis",
+        "url": "https://cookpad.com/in/recipes/16820719-kalonji-chapatis-or-rotis",
+        "scope": "3 cups wheat atta, 1 heaped tsp kalonji, salt and 2 tbsp ghee kneaded with water; roasted with oil or ghee.",
+        "checked": "2026-11-28"
+      },
+      {
+        "title": "HealthifyMe: interesting recipes using kalonji",
+        "url": "https://healthifyme.com/blog/interesting-recipes-using-kalonji",
+        "scope": "Paratha with kalonji (and mint) mixed into the dough; also a kalonji pulao with basmati.",
+        "checked": "2026-11-28"
+      },
+      {
+        "title": "Tarla Dalal: masala paratha",
+        "url": "https://www.tarladalal.com/masala-paratha---desi-khana-1482r",
+        "scope": "Whole wheat paratha using ½ tsp kalonji per batch, roasted with ghee on a tawa.",
+        "checked": "2026-11-28"
+      }
+    ],
+    "serve": "With curd, pickle, aloo kalonji, or any dal.",
+    "timing": {
+      "cookMinutes": [
+        35,
+        40
+      ],
+      "prerequisiteMinutes": [
+        0,
+        0
+      ],
+      "prerequisites": [],
+      "basis": "Editorial estimate for 6 parathas including 15-minute dough rest; not measured",
+      "note": ""
+    },
+    "yield_": 6
+  },
+  {
+    "region": "North India",
+    "cuisine": "Indian",
+    "tags": [],
+    "tips": [
+      {
+        "title": "Other places to use shahi jeera",
+        "text": "Swap it for jeera in jeera rice and ghee rice, use it in every biryani and pulao in the app, and add a pinch to aloo or paneer dishes. It's added whole to hot ghee at the start; it isn't used as a powder in everyday cooking."
+      }
+    ],
+    "contentReview": {
+      "status": "Source-compared adaptation · not kitchen-tested",
+      "version": 1,
+      "kitchenTested": false
+    },
+    "note": "Ingredient weights and portions are app adaptations; nutrition uses approximate ingredient data, not laboratory analysis.",
+    "allergens": [
+      "milk"
+    ],
+    "aliases": [
+      "peas pulao",
+      "matar pulav",
+      "green peas pulao",
+      "shahi jeera pulao"
+    ],
+    "id": "matar-pulao-shahi-jeera",
+    "title": "Matar pulao with shahi jeera",
+    "sub": "one-cooker basmati and peas pulao · goes with dal, raita or any curry",
+    "course": "main",
+    "yield": 4,
+    "servingLabel": "about 1¼ cups",
+    "time": "35 min",
+    "uses": "Pressure cooker, 1 burner",
+    "keeps": "Fridge 1 day; sprinkle water and reheat covered. Don't keep cooked rice out overnight.",
+    "intro": "Basmati and green peas cooked with whole spices and shahi jeera. Shahi jeera is thinner, darker and sweeter-smelling than regular jeera, which is why it is the seed of choice for pulao and biryani.",
+    "ingredients": [
+      {
+        "group": "Pulao",
+        "items": [
+          {
+            "id": "basmati",
+            "key": "basmati",
+            "name": "Basmati rice, washed and soaked 20 min",
+            "q": "1½ cups / 280 g",
+            "grams": 280,
+            "note": ""
+          },
+          {
+            "id": "ghee",
+            "key": "ghee",
+            "name": "Ghee (or oil)",
+            "q": "2 tbsp / 25 g",
+            "grams": 25,
+            "note": ""
+          },
+          {
+            "id": "shahijeera",
+            "key": "shahijeera",
+            "name": "Shahi jeera",
+            "q": "1 tsp / 2 g",
+            "grams": 2,
+            "note": ""
+          },
+          {
+            "id": "whole",
+            "key": "wholespice",
+            "name": "Whole spices: 1 bay leaf, 2 cm cinnamon, 4 cloves, 3 cardamom",
+            "q": "1 set / 4 g",
+            "grams": 4,
+            "note": ""
+          },
+          {
+            "id": "onion",
+            "key": "onion",
+            "name": "Onion, thinly sliced",
+            "q": "1 medium / 120 g",
+            "grams": 120,
+            "note": ""
+          },
+          {
+            "id": "gch",
+            "key": "greenchilli",
+            "name": "Green chillies, slit",
+            "q": "2",
+            "grams": 6,
+            "note": ""
+          },
+          {
+            "id": "peas",
+            "key": "peas",
+            "name": "Green peas, fresh or frozen",
+            "q": "1 cup / 150 g",
+            "grams": 150,
+            "note": ""
+          },
+          {
+            "id": "salt",
+            "key": "salt",
+            "name": "Salt",
+            "q": "1¼ tsp",
+            "grams": 7.5,
+            "note": ""
+          },
+          {
+            "id": "water",
+            "key": "water",
+            "name": "Water",
+            "q": "2½ cups / 600 ml",
+            "grams": 600,
+            "note": ""
+          },
+          {
+            "id": "mint",
+            "key": "mint",
+            "name": "Mint leaves",
+            "q": "2 tbsp",
+            "grams": 4,
+            "note": "optional",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "stepTemplates": [
+      "Soak (20 min). Wash {{basmati}} basmati 3 times and soak 20 minutes; drain. Slice the onion meanwhile.",
+      "Spices (30 sec). Heat {{ghee}} ghee in the cooker on medium. Add {{whole}} whole spices and {{shahijeera}} shahi jeera; stir 10–15 seconds only — shahi jeera burns faster than jeera.",
+      "Onion and peas (6–7 min). Add {{onion}} onion and {{gch}} green chillies; fry until golden. Add {{peas}} peas and {{mint}} mint and stir 1 minute.",
+      "Cook (1 whistle + 10 min rest). Add the drained rice and stir gently 1 minute. Pour {{water}} water, add {{salt}} salt (the water should taste slightly salty), close and cook 1 whistle on medium. Let the pressure drop on its own, then fluff with a fork."
+    ],
+    "sources": [
+      {
+        "title": "Swasthi's Recipes: peas pulao",
+        "url": "https://www.indianhealthyrecipes.com/peas-pulao-recipe-matar-pulao/",
+        "scope": "1½ cups basmati, 2½ cups water in a pressure cooker, 2 tbsp ghee, whole spices with cumin or shahi jeera, golden onions and green chillies.",
+        "checked": "2026-11-28"
+      },
+      {
+        "title": "Sanjeev Kapoor: shahi matar pulao",
+        "url": "https://sanjeevkapoor.com/Recipe/shahi-matar-pulao-7353086",
+        "scope": "Basmati soaked 20 minutes, ghee, 1 tsp shahi jeera (caraway), whole spices and peas; served with raita.",
+        "checked": "2026-11-28"
+      },
+      {
+        "title": "Siasat: muttor pulao",
+        "url": "https://archive.siasat.com/news/818447-818447",
+        "scope": "1 cup basmati, ¾ cup peas, ghee and 1 tsp shah jeera; regular jeera can be used if you have no shah jeera.",
+        "checked": "2026-11-28"
+      }
+    ],
+    "serve": "With dal tadka, boondi or cucumber raita, or a paneer or chicken curry.",
+    "timing": {
+      "cookMinutes": [
+        25,
+        30
+      ],
+      "prerequisiteMinutes": [
+        20,
+        20
+      ],
+      "prerequisites": [
+        "Soak basmati 20 min"
+      ],
+      "basis": "Editorial raw-start estimate; not measured",
+      "note": ""
+    },
+    "yield_": 4
+  },
+  {
+    "region": "Karnataka",
+    "cuisine": "Indian",
+    "tags": [],
+    "tips": [
+      {
+        "title": "Where else to use jeera powder",
+        "text": "Roasted jeera powder goes on at the end: curd rice, raita, sprout chaat, fruit or cucumber salad, chaas. Plain (unroasted) jeera powder goes into curries and dals with coriander powder while cooking. If yours is plain, dry-roast 1 tsp in a pan for 30–40 seconds before sprinkling."
+      }
+    ],
+    "contentReview": {
+      "status": "Source-compared adaptation · not kitchen-tested",
+      "version": 1,
+      "kitchenTested": false
+    },
+    "note": "Ingredient weights and portions are app adaptations; nutrition uses approximate ingredient data, not laboratory analysis.",
+    "allergens": [
+      "milk",
+      "possible wheat in hing"
+    ],
+    "aliases": [
+      "masala chaas",
+      "neer majjige",
+      "spiced buttermilk",
+      "majjige",
+      "neer mor"
+    ],
+    "id": "masala-majjige",
+    "title": "Masala majjige (spiced buttermilk)",
+    "sub": "cooling buttermilk with roasted jeera powder, ginger and chilli · after lunch",
+    "course": "side",
+    "yield": 3,
+    "servingLabel": "1 glass (about 220 ml)",
+    "time": "10 min",
+    "uses": "Mixer jar or whisk; small tadka pan if tempering",
+    "keeps": "Fridge up to 1 day; it gets more sour. Stir before pouring.",
+    "intro": "Curd thinned with water and blended with ginger, chilli and coriander, then finished with roasted jeera powder. This is the easiest everyday use for jeera powder: sprinkled at the end, not cooked.",
+    "ingredients": [
+      {
+        "group": "Buttermilk",
+        "items": [
+          {
+            "id": "curd",
+            "key": "curd",
+            "name": "Curd",
+            "q": "1 cup / 240 g",
+            "grams": 240,
+            "note": ""
+          },
+          {
+            "id": "water",
+            "key": "water",
+            "name": "Cold water",
+            "q": "2 cups / 480 ml",
+            "grams": 480,
+            "note": ""
+          },
+          {
+            "id": "ginger",
+            "key": "ginger",
+            "name": "Ginger",
+            "q": "2 cm / 6 g",
+            "grams": 6,
+            "note": ""
+          },
+          {
+            "id": "gch",
+            "key": "greenchilli",
+            "name": "Green chilli",
+            "q": "1",
+            "grams": 3,
+            "note": ""
+          },
+          {
+            "id": "coriander",
+            "key": "coriander",
+            "name": "Coriander leaves",
+            "q": "2 tbsp",
+            "grams": 6,
+            "note": ""
+          },
+          {
+            "id": "mint",
+            "key": "mint",
+            "name": "Mint leaves",
+            "q": "8–10",
+            "grams": 2,
+            "note": "optional",
+            "optional": true
+          },
+          {
+            "id": "jeerap",
+            "key": "cumin_p",
+            "name": "Roasted jeera powder",
+            "q": "½ tsp",
+            "grams": 1.2,
+            "note": ""
+          },
+          {
+            "id": "hing",
+            "key": "hing",
+            "name": "Hing",
+            "q": "1 pinch",
+            "grams": 0.2,
+            "note": ""
+          },
+          {
+            "id": "salt",
+            "key": "salt",
+            "name": "Salt (or ½ black salt)",
+            "q": "¾ tsp",
+            "grams": 4.5,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "group": "Tempering (optional)",
+        "items": [
+          {
+            "id": "ghee",
+            "key": "ghee",
+            "name": "Ghee or oil",
+            "q": "1 tsp",
+            "grams": 5,
+            "note": "optional",
+            "optional": true
+          },
+          {
+            "id": "mustard",
+            "key": "mustard",
+            "name": "Mustard seeds",
+            "q": "¼ tsp",
+            "grams": 1,
+            "note": "optional",
+            "optional": true
+          },
+          {
+            "id": "curryleaves",
+            "key": "curryleaves",
+            "name": "Curry leaves",
+            "q": "6–8",
+            "grams": 1,
+            "note": "optional",
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "stepTemplates": [
+      "Grind (1 min). In the mixer jar crush {{ginger}} ginger, {{gch}} green chilli, {{coriander}} coriander and {{mint}} mint with 2 spoons of the water.",
+      "Blend (30 sec). Add {{curd}} curd, the rest of the {{water}} water, {{jeerap}} roasted jeera powder, {{hing}} hing and {{salt}} salt. Blend or whisk until smooth and frothy. Taste for salt.",
+      "Temper (1 min, optional). Heat {{ghee}} ghee, add {{mustard}} mustard seeds; when they pop add {{curryleaves}} curry leaves and pour over the buttermilk."
+    ],
+    "sources": [
+      {
+        "title": "Hebbar's Kitchen: spiced buttermilk (chaas)",
+        "url": "https://hebbarskitchen.com/spiced-buttermilk-recipe-chaas-masala/",
+        "scope": "Mint, coriander, green chilli and ginger blended with 1 cup curd and 1 cup water, hing, ¼ tsp roasted cumin powder and salt; optional ghee-jeera-curry leaf tempering.",
+        "checked": "2026-11-28"
+      },
+      {
+        "title": "Swayampaaka: masala majjige",
+        "url": "https://swayampaaka.com/juice/buttermilk",
+        "scope": "Karnataka masala majjige: a cup of curd whisked with 2–3 cups water when homemade buttermilk isn't available.",
+        "checked": "2026-11-28"
+      },
+      {
+        "title": "Swasthi's Recipes: cumin powder uses",
+        "url": "https://www.indianhealthyrecipes.com/cumin-powder/",
+        "scope": "Roasted cumin powder is sprinkled at serving time on raita, salads and chaats, and used with coriander powder in curries.",
+        "checked": "2026-11-28"
+      }
+    ],
+    "serve": "Chilled, after lunch or with a spicy meal.",
+    "timing": {
+      "cookMinutes": [
+        8,
+        10
+      ],
+      "prerequisiteMinutes": [
+        0,
+        0
+      ],
+      "prerequisites": [],
+      "basis": "Editorial raw-start estimate; not measured",
+      "note": ""
+    },
+    "yield_": 3
   }
 ]

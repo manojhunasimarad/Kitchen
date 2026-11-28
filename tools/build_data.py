@@ -50,7 +50,7 @@ PANTRY = [
     ("mushrooms", "Mushrooms", "Vegetables and herbs", 2), ("capsicum", "Capsicum", "Vegetables and herbs", 2),
     ("peas", "Green peas", "Vegetables and herbs", 2), ("cucumber", "Cucumber", "Vegetables and herbs", 2),
     ("brinjal", "Small brinjals (badanekayi / eggplant)", "Vegetables and herbs", 2),
-    ("kalonji", "Kalonji (nigella seeds)", "Spices and masalas", 2), ("kalanamak", "Black salt (kala namak)", "Spices and masalas", 2),
+    ("kalonji", "Kalonji (nigella seeds)", "Spices and masalas", 0), ("kalanamak", "Black salt (kala namak)", "Spices and masalas", 2),
     ("rasampowder", "Rasam powder (saarina pudi)", "Spices and masalas", 2), ("chickenmasala", "Chicken or meat masala", "Spices and masalas", 2),
     ("bakingsoda", "Baking soda", "Spices and masalas", 2), ("mustardoil", "Mustard oil", "Spices and masalas", 2),
     ("cardamom", "Green cardamom", "Spices and masalas", 2),
@@ -64,20 +64,20 @@ PANTRY = [
     ("turmeric", "Turmeric", "Spices and masalas", 0), ("chilli", "Red chilli powder", "Spices and masalas", 0),
     ("kashmiri", "Kashmiri chilli powder", "Spices and masalas", 0),
     ("coriander_p", "Coriander powder or seeds", "Spices and masalas", 0),
-    ("cumin", "Cumin seeds", "Spices and masalas", 0), ("cumin_p", "Roasted cumin powder", "Spices and masalas", 0),
+    ("cumin", "Cumin seeds", "Spices and masalas", 0), ("cumin_p", "Jeera powder (cumin powder)", "Spices and masalas", 0),
     ("garam", "Garam masala", "Spices and masalas", 0), ("mustard", "Mustard seeds", "Spices and masalas", 0),
     ("hing", "Hing", "Spices and masalas", 0), ("kasuri", "Kasuri methi", "Spices and masalas", 0),
     ("chaat", "Chaat masala", "Spices and masalas", 0), ("amchur", "Amchur", "Spices and masalas", 2),
     ("pepper", "Black pepper", "Spices and masalas", 0), ("fennel", "Fennel seeds", "Spices and masalas", 0),
     ("methi_s", "Methi seeds", "Spices and masalas", 0), ("ajwain", "Ajwain", "Spices and masalas", 2),
     ("wholespice", "Whole spices (bay leaf, cinnamon, cloves, cardamom)", "Spices and masalas", 0),
-    ("shahijeera", "Shahi jeera", "Spices and masalas", 2), ("redchilli", "Dried red chillies", "Spices and masalas", 0),
+    ("shahijeera", "Shahi jeera", "Spices and masalas", 0), ("redchilli", "Dried red chillies", "Spices and masalas", 0),
     ("biryanimasala", "Biryani masala", "Spices and masalas", 2), ("sambarpowder", "Sambar powder", "Spices and masalas", 0),
     ("bbbpowder", "Bisi bele bath powder", "Spices and masalas", 2), ("cholemasala", "Chole masala", "Spices and masalas", 2),
     ("saffron", "Saffron", "Spices and masalas", 2), ("kewra", "Kewra or rose water", "Spices and masalas", 2),
     ("tamarind", "Tamarind", "Spices and masalas", 0), ("jaggery", "Jaggery", "Spices and masalas", 0),
     ("sugar", "Sugar", "Spices and masalas", 0), ("oil", "Cooking oil", "Spices and masalas", 0),
-    ("honey", "Honey", "Sauces and packets", 0), ("soysauce", "Soy sauce", "Sauces and packets", 2),
+    ("honey", "Honey", "Sauces and packets", 0), ("cocoa", "Cocoa powder (unsweetened)", "Sauces and packets", 0), ("soysauce", "Soy sauce", "Sauces and packets", 2),
     ("vinegar", "Vinegar", "Sauces and packets", 2), ("chillisauce", "Red chilli sauce", "Sauces and packets", 2),
     ("ketchup", "Tomato ketchup", "Sauces and packets", 2), ("herbs", "Oregano or mixed herbs", "Sauces and packets", 2),
     ("currypaste", "Thai red curry paste", "Sauces and packets", 2),
@@ -97,8 +97,15 @@ BUY = {"jowar": "jowar flour", "maida": "maida", "shavige": "vermicelli", "sabud
        "moongdal": "moong dal", "kchana": "kabuli chana", "redchilli": "dry red chilli", "kewra": "kewra water",
        "bbbpowder": "bisi bele bath powder", "oil": "sunflower oil", "curryleaves": "curry leaves",
        "coriander": "coriander leaves", "chilli": "red chilli powder", "kashmiri": "kashmiri chilli powder",
-       "cumin": "jeera", "methi_s": "methi seeds", "hing": "hing", "peanuts": "groundnut"}
+       "cumin": "jeera", "cocoa": "cocoa powder", "shahijeera": "shahi jeera", "methi_s": "methi seeds", "hing": "hing", "peanuts": "groundnut"}
 
+# "Where to use" notes shown under the item in the Pantry tab, with links to recipes that use it.
+USES = {
+    "cocoa": "Unsweetened cocoa: mix with a little warm milk first so it doesn't lump. Stir into ragi malt, oats or a banana-peanut shake, or into honey + peanut butter for no-cook laddoos. 1 tbsp ≈ 8 g.",
+    "kalonji": "Fry ½–1 tsp in hot oil for 15–20 seconds only (it turns bitter if dark): masoor or moong dal tadka, potato or cauliflower sabzi. Also knead into paratha, puri or naan dough, or sprinkle on top before cooking.",
+    "shahijeera": "Use whole, in hot ghee at the start, for pulao, biryani, jeera rice and ghee rice. It burns faster than jeera: 10–15 seconds, then add onion or rice. Swap 1:1 for jeera in rice dishes.",
+    "cumin_p": "Roasted jeera powder goes on at the end: buttermilk, raita, curd rice, chaat, salads. Plain jeera powder goes into curries and dals with coriander powder while cooking. Plain only? Dry-roast it 30–40 seconds first.",
+}
 RULES = [  # (regex on lowercased ingredient name, keys); every matching rule contributes
     (r"ginger-garlic", ["ginger", "garlic"]), (r"\bginger\b(?!-)", ["ginger"]), (r"\bgarlic\b", ["garlic"]),
     (r"kashmiri chilli", ["kashmiri"]), (r"red chilli powder|(?<!kashmiri )\bchilli powder", ["chilli"]),
@@ -692,7 +699,8 @@ from editorial import enrich
 recipes = enrich(recipes)
 
 data = {"recipes": recipes,
-        "pantry": [{"key": k, "label": l, "group": g, "def": d, "buy": BUY.get(k, re.sub(r"\s*\(.*", "", l).lower())}
+        "pantry": [{"key": k, "label": l, "group": g, "def": d, "buy": BUY.get(k, re.sub(r"\s*\(.*", "", l).lower()),
+                    **({"use": USES[k]} if k in USES else {})}
                    for k, l, g, d in PANTRY],
         "soft": sorted(SOFT), "track": TRACK, "week": WEEK, "ref": REFERENCE, "extras": extras,
         "targets": TARGETS, "apps": ORDER_APPS, "audit": AUDIT, "healthSources": HEALTH_SOURCES,
