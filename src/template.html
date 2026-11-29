@@ -453,6 +453,13 @@ label.who-chip input { width: 16px; height: 16px; }
 .prep-links .chip { cursor: pointer; background: none; font-size: 12px; padding: 4px 8px; }
 .plan-note { margin: 8px 0; padding: 8px 10px; font-size: 13px; border-radius: 8px; border: 1px solid var(--accent-fill); border-left-width: 4px; background: var(--paper); }
 .past-line { margin: 4px 0; font-size: 13px; color: var(--muted); }
+.rep { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; font-size: 11px; color: var(--out); border: 1px solid currentColor; white-space: nowrap; }
+.var-line { margin: 4px 0 8px; padding: 6px 8px; font-size: 13px; border-left: 3px solid var(--accent-fill); background: var(--paper); border-radius: 6px; }
+.x.pin { font-size: 13px; filter: grayscale(1); opacity: .45; }
+.x.pin[aria-pressed="true"] { filter: none; opacity: 1; border-color: var(--accent-fill); }
+.var-h { font-size: 14px; margin: 12px 0 4px; }
+.var-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 3px 0; }
+.var-dish { display: inline-flex; align-items: center; gap: 2px; }
 .link-line { margin: 2px 0; font-size: 13px; color: var(--muted); border-left: 3px solid var(--accent-fill); padding-left: 8px; }
 .cook-line { margin: 2px 0 4px; font-size: 14px; line-height: 1.6; }
 .cook-line b { font-family: var(--font-mono); font-size: 13px; }
@@ -565,6 +572,7 @@ label.who-chip input { width: 16px; height: 16px; }
       <button class="btn primary" type="button" id="day-surprise">Surprise me with a whole day</button>
       <button class="btn" type="button" id="day-reset">Back to the default menu</button>
     </div>
+    <div id="variety-card"></div>
     <div class="nutri" id="day-nutri"></div>
   </section>
 
@@ -734,7 +742,9 @@ function apply(op) {
   const opened=[...document.querySelectorAll('details[id][open]')].map(d=>d.id), scroll=window.scrollY;
   const active=document.activeElement;
   const focusKey=active?.id ? '#'+CSS.escape(active.id) : [...(active?.attributes||[])].filter(a=>a.name.startsWith('data-')).map(a=>'['+a.name+'='+JSON.stringify(a.value)+']').join('');
+  resetVariety();
   op(S);
+  resetVariety();
   if (first) preOps.push(op);
   lsSet("kfz.state", S);
   if (mode === "db") queueSave(); else setStatus("local");
@@ -1382,9 +1392,9 @@ function openRecipe(id, keepServ) {
     '<p class="dlg-sub">' + esc([r.cuisine, r.region, r.course, { veg: "veg", egg: "egg", nonveg: "non-veg" }[r.diet]].filter(Boolean).join(" · ")) + (r.sub ? " · " + esc(r.sub) : "") + "</p>" +
     '<div class="facts-row">' + facts.map(x => "<div><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></div>").join("") + "</div>" +
     '<div class="toolbar"><span class="lbl-s">Servings</span><div class="stepper"><button class="rbtn" type="button" id="serv-less" data-serv="-1" aria-label="Fewer servings">−</button><b id="dlg-serv">' + nice(dlgServ) + '</b><button class="rbtn" type="button" id="serv-more" data-serv="1" aria-label="More servings">+</button></div>' +
-    '<label class="toggle"><input type="checkbox" id="dlg-cooked" data-done="r-' + esc(id) + '"' + (on ? " checked" : "") + "> I've cooked this</label></div>" +
+    '<label class="toggle"><input type="checkbox" id="dlg-cooked" data-done="r-' + esc(id) + '"' + (on ? " checked" : "") + "> I've cooked this</label><span class=\"small\" id=\"dlg-last\">" + esc(cookedLine(id)) + "</span><button type=\"button\" class=\"btn sm\" data-cooked=\"0\">Cooked today</button><button type=\"button\" class=\"btn sm\" data-cooked=\"1\">Cooked yesterday</button></div>" +
     '<div class="actbar"><select id="dlg-slot" aria-label="Meal">' + SLOTS.map(s => "<option value=\"" + s + '"' + (s === def ? " selected" : "") + ">" + SLOT[s] + "</option>").join("") + '</select><select id="dlg-date" aria-label="Day">' +
-    [0, 1, 2, 3, 4, 5, 6].map(i => { const d = new Date(); d.setDate(d.getDate() + i); return '<option value="' + ymd(d) + '">' + (i ? fmtDay(d) : "Today") + "</option>"; }).join("") + '</select><select id="dlg-how" aria-label="How to fit it in"><option value="replace">Instead of that meal\'s main</option><option value="add">Alongside what\'s planned</option></select><button type="button" class="btn primary" id="dlg-add">Cook this</button><span class="small" id="dlg-added" aria-live="polite"></span></div>' +
+    [0, 1, 2, 3, 4, 5, 6].map(i => { const d = new Date(); d.setDate(d.getDate() + i); return '<option value="' + ymd(d) + '">' + (i ? fmtDay(d) : "Today") + "</option>"; }).join("") + '<optgroup label="Every week (fixed)">' + WEEKDAY.map((w, i) => '<option value="w' + i + '">Every ' + w + '</option>').join("") + '</optgroup></select><select id="dlg-how" aria-label="How to fit it in"><option value="replace">Instead of that meal\'s main</option><option value="add">Alongside what\'s planned</option></select><button type="button" class="btn primary" id="dlg-add">Cook this</button><span class="small" id="dlg-added" aria-live="polite"></span></div>' +
     sec("From your pantry " + (st.missing.length ? '<span class="chip out">' + st.missing.length + " missing</span>" : '<span class="chip have">Ingredients available</span>'), '<div class="needs">' + needs + "</div>") +
     (r.intro ? '<p class="intro-p">' + esc(r.intro) + "</p>" : "") +
     (r.parentIntro ? '<p class="intro-p muted">' + esc(r.parentIntro) + "</p>" : "") +
@@ -1478,6 +1488,7 @@ function renderPickList() {
 let currentTab = "today";
 const RENDER = { today: renderToday, cook: renderCook, surprise: renderSurprise, me: renderMe, recipes: renderRecipes, prep: renderPrep, pantry: renderPantry, shop: renderShop, track: renderTrack, ref: renderRef, setup: renderSetup };
 function render() {
+  resetVariety();
   const fid = document.activeElement && document.activeElement.id;
   renderHeader();
   RENDER[currentTab]();
@@ -1516,10 +1527,12 @@ document.addEventListener("change", e => {
   if (changeHousehold(t)) return;
   if (t.id === "nutrition-person") { viewPerson = null; apply(s => { s.set.nutritionPerson = t.value; }); return; }
   if (t.dataset.step != null) { const steps = checkedSteps[dlgId] || []; checkedSteps[dlgId] = t.checked ? [...new Set([...steps, +t.dataset.step])] : steps.filter(i => i !== +t.dataset.step); return; }
-  if (t.dataset.done) { const id = t.dataset.done, on = t.checked, ts = now(); apply(s => { if (on) { s.done[id] = ts; s.days[todayStr()] = 1; } else delete s.done[id]; }); }
+  if (t.id === "set-gap") { const v = +t.value; apply(s => { s.set.varietyGap = v; }); return; }
+  if (t.dataset.done) { const id = t.dataset.done, on = t.checked, ts = now(); apply(s => { if (on) { s.done[id] = ts; s.days[todayStr()] = 1; if (id.startsWith("r-") && R[id.slice(2)]) s.set.cooked = KitchenVariety.logAdd(s.set.cooked, todayStr(), id.slice(2), todayStr()); } else delete s.done[id]; }); }
   else if (t.dataset.eat) {
     const sl = t.dataset.eat, ds = selDate, wk = isoWeek(parseYmd(ds)), key = eatKey(ds, sl), on = t.checked, ts = now();
-    apply(s => { const w = s.week[wk] = s.week[wk] || {}; if (on) { w[key] = ts; s.days[ds] = 1; } else delete w[key]; });
+    // eating from a day settles its menu, so later variety swaps don't rewrite what you ate
+    apply(s => { const w = s.week[wk] = s.week[wk] || {}; if (on) { w[key] = ts; s.days[ds] = 1; if (!s.plan[ds]) s.plan[ds] = Object.assign(defaultPlan(ds), { auto: true, sDefault: setv("sessions") }); } else delete w[key]; });
   }
   else if (t.dataset.got) { const k = t.dataset.got; apply(s => setPantry(s, k, 0)); }
   else if (t.id === "set-app") { const v = t.value; apply(s => { s.set.app = v; }); }
@@ -1578,6 +1591,10 @@ document.addEventListener("click", e => {
   if (c("#sess-usual")) { makeUsualSessions(); return; }
   if ((el = c("[data-sess]"))) { setSessions(+el.dataset.sess); return; }
   if ((el = c("[data-dish]"))) { const [sl, i, d] = el.dataset.dish.split("|"); editMeal(sl, p => { const it = p.m[sl][+i]; if (it) it[1] = Math.max(0.5, Math.min(8, it[1] + (+d) * (it[1] < 1 || (it[1] === 1 && +d < 0) ? 0.5 : 1))); }); return; }
+  if ((el = c("[data-pin]"))) { const [sl, i] = el.dataset.pin.split("|"); togglePin(sl, +i); return; }
+  if ((el = c("[data-fixed-rm]"))) { const i = +el.dataset.fixedRm; apply(s => { if (Array.isArray(s.set.fixed)) s.set.fixed.splice(i, 1); }); return; }
+  if ((el = c("[data-cooked-rm]"))) { const [d, id] = el.dataset.cookedRm.split("|"); apply(s => { s.set.cooked = KitchenVariety.logRemove(s.set.cooked, d, id); }); return; }
+  if ((el = c("[data-cooked]"))) { const id = dlgId; if (!R[id]) return; const note = logCooked(id, +el.dataset.cooked); const last = $("#dlg-last"); if (last) last.textContent = cookedLine(id); $("#dlg-live").textContent = note; return; }
   if ((el = c("[data-rm]"))) { const [sl, i] = el.dataset.rm.split("|"); removeDish(sl, +i); return; }
   if ((el = c("[data-add]"))) { openPicker(el.dataset.add); return; }
   if ((el = c("[data-pickadd]"))) { const id = el.dataset.pickadd, sl = pickSlotKey; editMeal(sl, p => { (p.m[sl] = p.m[sl] || []).push([id, 1]); }); closeD("pick"); return; }
@@ -1620,6 +1637,7 @@ document.addEventListener("click", e => {
   if (c("#s-add")) { const id = surId, sl = $("#s-slot").value, r = R[id]; const add = [[id, 1]]; if (needsCarb(r)) add.push(["phulka-soft-chapati", 1]); editPlan(todayStr(), p => { p.m[sl] = (p.m[sl] || []).concat(add); delete p.auto; }); $("#s-add").textContent = "Added to today"; return; }
   if ((el = c("[data-serv]"))) { const d = +el.dataset.serv; dlgServ = Math.max(0.5, Math.min(20, dlgServ + d * (dlgServ < 1 || (dlgServ === 1 && d < 0) ? 0.5 : 1))); openRecipe(dlgId, true); $("#dlg-live").textContent="Ingredients updated for "+nice(dlgServ)+" servings. Cooking time does not scale automatically."; return; }
   if ((el = c("[data-ntot]"))) { dlgTotal = el.dataset.ntot === "1"; openRecipe(dlgId, true); return; }
+  if (c("#dlg-add") && /^w[0-6]$/.test($("#dlg-date").value)) { const note = addFixed(+$("#dlg-date").value.slice(1), $("#dlg-slot").value, dlgId, $("#dlg-how").value); $("#dlg-added").textContent = note; return; }
   if (c("#dlg-add")) { const id = dlgId, r = R[id], sl = $("#dlg-slot").value, ds = $("#dlg-date").value, how = $("#dlg-how").value, k = Math.max(0.5, dlgServ / (mealServings(planOf(ds), sl, r, 1) || 1)); const note = planDish(ds, sl, id, Math.round(k * 2) / 2, how); selDate = ds; const t = new Date(); t.setDate(t.getDate() + 1); cookWhen = ds === todayStr() ? "today" : ds === ymd(t) ? "tomorrow" : ""; $("#dlg-added").textContent = note; return; }
   if ((el = c("[data-setp]"))) { const d = +el.dataset.setp; apply(s => { s.set.people = Math.max(1, Math.min(12, setv("people") + d)); }); return; }
   if ((el = c("[data-setsess]"))) { const v = +el.dataset.setsess; apply(s => { s.set.sessions = v; }); return; }

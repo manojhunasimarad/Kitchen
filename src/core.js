@@ -141,6 +141,9 @@
     if (x.set.reminders != null && (!object(x.set.reminders) || typeof x.set.reminders.on !== "boolean" || !Array.isArray(x.set.reminders.times) || x.set.reminders.times.length > 4 || x.set.reminders.times.some(h => !hmRe.test(h)))) return "Invalid reminders.";
     if (x.set.pricey != null && (!Array.isArray(x.set.pricey) || x.set.pricey.some(k => !pantryKeys.includes(k)))) return "Invalid pricey list.";
     if (x.set.budget != null && typeof x.set.budget !== "boolean") return "Invalid budget setting.";
+    if (x.set.varietyGap != null && ![0,2,3,4,5,7].includes(x.set.varietyGap)) return "Invalid variety setting.";
+    if (x.set.fixed != null && (!Array.isArray(x.set.fixed) || x.set.fixed.length > 40 || x.set.fixed.some(f => !object(f) || !Number.isInteger(f.dow) || f.dow < 0 || f.dow > 6 || !["b","l","d"].includes(f.sl) || !recipeIds.includes(f.id) || !["replace","add"].includes(f.how)))) return "Invalid fixed dishes.";
+    if (x.set.cooked != null && (!object(x.set.cooked) || Object.entries(x.set.cooked).some(([d,l]) => !ymdRe.test(d) || !Array.isArray(l) || l.length > 30 || l.some(id => !recipeIds.includes(id))))) return "Invalid cooking log.";
     if(x.set.nutritionPerson&&!['v1','v2','e1','n1','n2'].includes(x.set.nutritionPerson))return 'Invalid nutrition person.';
     if (x.set.household) {
       const H=typeof module!=='undefined'&&module.exports ? require('./household.js') : root.KitchenHousehold;
