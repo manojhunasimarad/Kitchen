@@ -87,6 +87,19 @@ Regional additions: Andhra/Telangana variety rices (capsicum, sweet corn, tomato
 carrot), pachi pulusu and pesarattu; Karnataka ragi mudde, akki rotti, neer dosa, uppittu, ragi ambali (ganji), bele
 holige, kattina saaru, North Karnataka madli and Muharram chonge; Maharashtrian misal; Kerala avial; poori and atta bhatura.
 
+## Variety and fixed dishes
+
+Untouched days no longer repeat a breakfast or main you cooked, ate or have on the menu within **4 days**
+(change it, or switch it off, under Today → *Variety and fixed dishes*). A repeat is swapped for the closest fit:
+same diet and meal, same cuisine and need for rice or rotis where possible, and still right for how often you cook.
+The ticket says what changed and why ("Moong dal chilla → … (cooked on Sat 28)"). Signals: **Cooked today /
+Cooked yesterday** in any recipe, *I've cooked this*, meals ticked as eaten, and the menus of the days before.
+Shuffle, Surprise and ⟳ avoid recent dishes too. **📌 Pin** a dish to keep it on its day; on days you edited, a
+repeat is only marked. **Fixed dishes**: in a recipe choose a meal and *Every Sunday* (any weekday) and Cook this;
+that dish is on that meal every week and the rest of the week adjusts around it. Ticking a meal as eaten settles
+that day's menu. Rules live in `src/variety.js` (tested in `tests/variety.test.cjs`); days before 30 Nov 2026 keep
+the menu shown then.
+
 ## Pantry check, use-it-first and budget mode
 
 Twice a day (08:00 and 19:30 by default; change in Settings) the Android app shows a **Pantry check** notification.

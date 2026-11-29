@@ -35,28 +35,32 @@ function breakfastFits(r, s) { if (!isMain(r, 'b')) return true; if (s === 1) re
 const lunchFits = (r, s) => !isMain(r, 'l') || s === 3 || !!r.holds;
 const sameRows = (a, b) => JSON.stringify(a || []) === JSON.stringify(b || []);
 const linkedDinner = q => q.s === 1 && (q.m.l || []).length > 0 && sameRows(q.m.l, q.m.d);
-function chooseDish(sl, diet, sessions, rng, avoid, preferReady, prefer) {
+/* soft: dishes to skip when anything else fits (cooked or planned too recently). Fitting how often you
+   cook still comes first; freshness comes before budget and pantry. */
+function chooseDish(sl, diet, sessions, rng, avoid, preferReady, prefer, soft) {
   const h = household(), holds = (sl === 'l' && sessions <= 2) || (sl === 'd' && sessions === 1);
   const base = D.recipes.filter(r => isMain(r, sl) && dishDiet(r) === diet && !(avoid || []).includes(r.id) && !H.equipmentIssues(r, h).length);
   const fits = r => (!holds || r.holds) && (sl !== 'b' || breakfastFits(r, sessions));
   const liked = prefer || (() => true);
   const tiers = [r => fits(r) && liked(r) && budgetOk(r) && (!preferReady || !status(r).missing.length), r => fits(r) && liked(r) && budgetOk(r), r => fits(r) && liked(r), fits, r => !holds || r.holds, () => true];
-  for (const f of tiers) { const l = base.filter(f); if (l.length) return pickWeighted(l, rng); }
+  const fresh = (soft || []).length ? base.filter(r => !soft.includes(r.id)) : base;
+  const order = [[0, fresh], [1, fresh], [2, fresh], [3, fresh], [0, base], [1, base], [2, base], [3, base], [4, fresh], [4, base], [5, fresh], [5, base]];
+  for (const [t, pool] of order) { const l = pool.filter(tiers[t]); if (l.length) return pickWeighted(l, rng); }
   return null;
 }
 /* A meal everyone present can eat: a shared veg base, plus egg and meat additions when Settings asks for them. */
-function buildMeal(p, sl, rng, avoid, preferReady) {
+function buildMeal(p, sl, rng, avoid, preferReady, soft) {
   const h = household(), people = H.attendees(p, sl, h), rows = [], assign = {};
   if (!people.length) return { rows, assign };
   const used = [...(avoid || [])], add = (r, who) => { rows.push([r.id, 1]); used.push(r.id); if (who) assign[r.id] = who.map(m => m.id); };
-  const base = chooseDish(sl, 'veg', p.s, rng, used, preferReady);
+  const base = chooseDish(sl, 'veg', p.s, rng, used, preferReady, null, soft);
   if (base) add(base);
   if (h.approach === 'mixed') {
     const eggs = people.filter(m => m.diet === 'egg'), meat = people.filter(m => m.diet === 'nonveg');
-    const m = meat.length && chooseDish(sl, 'nonveg', p.s, rng, used, preferReady);
+    const m = meat.length && chooseDish(sl, 'nonveg', p.s, rng, used, preferReady, null, soft);
     if (m) add(m, meat);
     const eggFor = eggs.concat(m ? [] : meat);
-    const e = eggFor.length && chooseDish(sl, 'egg', p.s, rng, used, preferReady);
+    const e = eggFor.length && chooseDish(sl, 'egg', p.s, rng, used, preferReady, null, soft);
     if (e) add(e, eggFor);
   }
   if (rows.some(([id]) => needsCarb(R[id]))) rows.push([CARBS[rng() < 0.5 ? 0 : 1], 1]);
@@ -69,33 +73,150 @@ function addPairs(rows) {
   rows.slice().forEach(([id]) => { const mate = PAIRS[id]; if (mate && R[mate] && !rows.some(r => r[0] === mate)) rows.push([mate, 1]); });
   return rows;
 }
-/* Default day: the book's weekly menu, completed so vegetarians and the eggetarian always get a main. */
+/* Default day: the book's weekly menu, with your fixed dishes for that weekday, completed so vegetarians
+   and the eggetarian always get a main, fitted to how often you cook, and with any breakfast or main you
+   cooked, ate or have planned within the variety gap swapped for a similar dish. */
 const defaultCache = {};
 function defaultMenu(ds, sessions) {
-  const h = household(), key = ds + '|' + sessions + '|' + JSON.stringify(h);
-  if (defaultCache[key]) return JSON.parse(defaultCache[key]);
-  const w = D.week[dayIdx(parseYmd(ds))], rng = seeded(ds), m = {}, probe = { s: sessions, m: {} };
-  const weekIds = SLOTS.flatMap(sl => (w.dishes[sl] || []).map(x => x[0]));
+  const h = household(), near = recentAround(ds), rules = V.rulesOn(ds, fixedRules());
+  const key = ds + '|' + sessions + '|' + JSON.stringify(h) + '|' + JSON.stringify(near) + '|' + JSON.stringify(rules);
+  const memo = varietyMemo();
+  if (defaultCache[key]) { const c = JSON.parse(defaultCache[key]); memo.notes[ds + '|' + sessions] = c.notes; return c.m; }
+  const w = D.week[dayIdx(parseYmd(ds))], rng = seeded(ds), m = {}, probe = { s: sessions, m: {} }, keep = {};
+  const weekIds = SLOTS.flatMap(sl => (w.dishes[sl] || []).map(x => x[0])), soft = Object.keys(near);
+  SLOTS.forEach(sl => { m[sl] = JSON.parse(JSON.stringify(w.dishes[sl] || [])).filter(([id]) => dish(id)); });
+  // fixed dishes go in first; cooking once, a fixed dinner is cooked in lunch's pot
+  rules.forEach(x => {
+    const sl = sessions === 1 && x.sl === 'd' ? 'l' : x.sl;
+    if (!(m[sl] || []).some(row => row[0] === x.id)) m[sl] = placeRows(m[sl] || [], sl, x.id, 1, x.how).rows;
+    (keep[sl] ||= []).push(x.id); weekIds.push(x.id);
+  });
   SLOTS.forEach(sl => {
-    const rows = JSON.parse(JSON.stringify(w.dishes[sl] || [])).filter(([id]) => dish(id));
+    const rows = m[sl];
     const mains = rows.map(([id]) => dish(id)).filter(r => isMain(r, sl));
     const uncovered = H.attendees(probe, sl, h).filter(mem => !mains.some(r => H.compatible(mem, r)));
     if (uncovered.length) {
       // a meal that already has rice or rotis gets a curry or dal, not another rice dish
       const hasCarb = rows.some(([id]) => CARBS.includes(id) || (R[id] && R[id].course === 'side' && /rice|phulka|roti|chapati|paratha/i.test(R[id].title)));
-      const r = chooseDish(sl, 'veg', sessions, rng, weekIds, false, hasCarb ? (x => needsCarb(x)) : null);
+      const r = chooseDish(sl, 'veg', sessions, rng, weekIds, false, hasCarb ? (x => needsCarb(x)) : null, soft);
       if (r) {
         rows.unshift([r.id, 1]); weekIds.push(r.id);
         if (needsCarb(r) && !rows.some(([id]) => CARBS.includes(id))) rows.push([CARBS[rng() < 0.5 ? 0 : 1], 1]);
       }
     }
-    m[sl] = rows;
   });
-  const q = { s: sessions, m, assignments: {} };
+  const q = { s: sessions, m, assignments: {}, pin: keep };
   fitToSessions(q, ds, null);
-  defaultCache[key] = JSON.stringify(q.m);
+  const notes = diversify(q, ds, keep);
+  defaultCache[key] = JSON.stringify({ m: q.m, notes });
+  memo.notes[ds + '|' + sessions] = notes;
   return q.m;
 }
+
+/* ---------- variety: don't repeat what you just cooked ---------- */
+const V = KitchenVariety, VARIETY_FROM = '2026-11-30';
+let VM = null;
+const varietyMemo = () => (VM ||= { near: {}, notes: {} });
+/* Called whenever the saved data changes (apply, render): what counts as recent may have changed. */
+function resetVariety() { VM = null; }
+const varietyGap = () => V.gapOf(S.set.varietyGap);
+const fixedRules = () => V.cleanRules(S.set.fixed, null).filter(x => R[x.id]);
+const mainCourse = r => !!r && ['breakfast', 'main', 'soup'].includes(r.course);
+/* Breakfasts and mains near a day: cooked (log or "I've cooked this"), eaten or on the menu on the days
+   before it, and pinned or fixed on the days after it. Earlier days are worked out first, so a day only
+   ever looks back at plans that are already settled. */
+/* Days before the rule existed (VARIETY_FROM) keep the menu that was shown then. */
+function recentAround(ds) {
+  const gap = varietyGap(); if (gap < 2 || ds < VARIETY_FROM) return {};
+  const memo = varietyMemo();
+  if (memo.near[ds]) return memo.near[ds];
+  memo.near[ds] = {};
+  const today = todayStr(), floor = V.addDays(today, -14), out = [];
+  for (let i = 1; i < gap; i++) {
+    const back = V.addDays(ds, -i);
+    if (back >= floor) {
+      const q = planOf(back);
+      SLOTS.forEach(sl => (q.m[sl] || []).forEach(([id, k]) => {
+        const r = R[id]; if (!isMain(r, sl) || !(mealServings(q, sl, r, k) > 0)) return;
+        out.push({ id, date: back, src: eaten(back, sl) ? 'ate' : back < today ? 'menu' : 'plan' });
+      }));
+    }
+    const ahead = V.addDays(ds, i), q = S.plan[ahead];
+    if (q && !q.auto) SLOTS.forEach(sl => (q.pin?.[sl] || []).forEach(id => { if (R[id]) out.push({ id, date: ahead, src: 'plan' }); }));
+    else V.rulesOn(ahead, fixedRules()).forEach(x => out.push({ id: x.id, date: ahead, src: 'plan' }));
+  }
+  out.push(...V.logEntries(S.set.cooked).filter(e => mainCourse(R[e.id])));
+  Object.entries(S.done).forEach(([k, ts]) => {
+    const id = k.slice(2);
+    if (k.startsWith('r-') && mainCourse(R[id]) && Number.isFinite(ts)) out.push({ id, date: ymd(new Date(ts > 1e12 ? ts : ts * 1000)), src: 'cooked' });
+  });
+  return (memo.near[ds] = V.nearby(ds, gap, out));
+}
+const isPinned = (p, sl, id) => (p.pin?.[sl] || []).includes(id);
+/* Swap repeats for the closest fit: same course and diet, same cuisine and need for rice or rotis where
+   possible, and still right for how often you cook. Seeded by the date, so a day's menu stays put. */
+function diversify(q, ds, keep) {
+  const near = recentAround(ds), notes = [], h = household(), rng = seeded(ds + '|variety' + q.s);
+  if (!Object.keys(near).length) return notes;
+  (q.s === 1 ? ['b', 'l'] : SLOTS).forEach(sl => {
+    const rows = q.m[sl] || [], gone = []; let carbChange = false;
+    rows.forEach((row, i) => {
+      const r = R[row[0]], seen = near[row[0]];
+      if (!seen || !isMain(r, sl) || (keep[sl] || []).includes(row[0])) return;
+      const used = SLOTS.flatMap(x => (q.m[x] || []).map(y => y[0])), carb = needsCarb(r);
+      const list = D.recipes.filter(x => x.id !== r.id && x.course === r.course && dishDiet(x) === dishDiet(r) && !near[x.id] && !used.includes(x.id) &&
+        !H.equipmentIssues(x, h).length && (sl !== 'b' || breakfastFits(x, q.s)) && (sl !== 'l' || lunchFits(x, q.s)) && (sl !== 'd' || q.s !== 1 || x.holds));
+      let alt = null;
+      for (const f of [x => x.cuisine === r.cuisine && needsCarb(x) === carb, x => needsCarb(x) === carb, () => true]) { const l = list.filter(f); if (l.length) { alt = pickWeighted(l, rng); break; } }
+      if (!alt) return;
+      notes.push({ sl, from: r.id, to: alt.id, seen });
+      if (needsCarb(alt) !== carb) carbChange = true;
+      if (PAIRS[r.id]) gone.push(PAIRS[r.id]);
+      rows[i] = [alt.id, row[1]];
+    });
+    // a swapped-out dish's usual partner (saaru with mudde, chole with poori) goes with it
+    q.m[sl] = rows.filter(([id]) => !gone.includes(id) || rows.some(([x]) => PAIRS[x] === id));
+    if (carbChange) tidyCarbs(q.m[sl], rng);
+    addPairs(q.m[sl]);
+  });
+  if (q.s === 1) q.m.d = H.clone(q.m.l || []);
+  return notes;
+}
+function tidyCarbs(rows, rng) {
+  const need = rows.some(([id]) => R[id] && needsCarb(R[id]));
+  if (!need) { for (let i = rows.length - 1; i >= 0; i--) if (CARBS.includes(rows[i][0])) rows.splice(i, 1); }
+  else if (!rows.some(([id]) => CARBS.includes(id))) rows.push([CARBS[rng() < 0.5 ? 0 : 1], 1]);
+}
+/* Put a dish into a meal: instead of the main for the same diet, or alongside; rice or rotis follow. */
+function placeRows(rows0, sl, id, k, how) {
+  const r = R[id], d = dishDiet(r); let rows = rows0.slice(), replaced = [];
+  if (how === 'replace' && isMain(r, sl)) {
+    const same = rows.map((row, i) => [row, i]).filter(([row]) => R[row[0]] && isMain(R[row[0]], sl) && dishDiet(R[row[0]]) === d);
+    if (same.length) {
+      replaced = same.map(([x]) => x[0]);
+      rows = rows.filter((x, i) => !same.slice(1).some(([, j]) => j === i)); rows[same[0][1]] = [id, k];
+    } else rows.push([id, k]);
+    const left = rows.map(x => R[x[0]]).filter(Boolean);
+    if (!left.some(needsCarb)) rows = rows.filter(x => !CARBS.includes(x[0]));
+    else if (!rows.some(x => CARBS.includes(x[0]))) rows.push([CARBS[0], 1]);
+  } else { rows.push([id, k]); if (needsCarb(r) && !rows.some(x => CARBS.includes(x[0]))) rows.push([CARBS[0], 1]); }
+  addPairs(rows);
+  return { rows, replaced };
+}
+const shortDate = ds => { const d = parseYmd(ds); return DAYS[dayIdx(d)] + ' ' + d.getDate(); };
+function seenText(seen) {
+  const when = seen.days === -1 ? 'yesterday' : seen.days === 1 ? 'tomorrow' : shortDate(seen.date);
+  if (seen.days > 0) return 'planned for ' + when;
+  return { cooked: 'cooked ', ate: 'eaten ', menu: 'on the menu ', plan: 'planned ' }[seen.src] + (seen.days === -1 ? when : 'on ' + when);
+}
+/* The swaps behind a day's default menu, for the note on Today. */
+function varietyNotes(ds, p) {
+  if (S.plan[ds] && !S.plan[ds].auto) return [];
+  defaultMenu(ds, p.s);
+  const notes = (varietyMemo().notes[ds + '|' + p.s] || []);
+  return notes.filter(n => SLOTS.some(sl => (p.m[sl] || []).some(([id]) => id === n.to)));
+}
+
 /* Swap any dish that doesn't suit how often you cook; when cooking once, dinner is lunch's batch. */
 function fitToSessions(q, ds, fallback) {
   const s = q.s, rng = seeded(ds + '|sessions' + s), h = household(), clone = H.clone;
@@ -103,7 +224,8 @@ function fitToSessions(q, ds, fallback) {
   const swapUnfit = (sl, ok) => {
     q.m[sl] = (q.m[sl] || []).map(row => {
       const r = R[row[0]]; if (!r || ok(r, s) || (q.pin?.[sl] || []).includes(row[0])) return row;
-      const here = used(), alt = pickWeighted(D.recipes.filter(x => x.course === r.course && dishDiet(x) === dishDiet(r) && ok(x, s) && !here.includes(x.id) && !H.equipmentIssues(x, h).length), rng);
+      const here = used(), near = recentAround(ds), list = D.recipes.filter(x => x.course === r.course && dishDiet(x) === dishDiet(r) && ok(x, s) && !here.includes(x.id) && !H.equipmentIssues(x, h).length);
+      const fresh = list.filter(x => !near[x.id]), alt = pickWeighted(fresh.length ? fresh : list, rng);
       if (!alt) return row;
       const a = q.assignments?.[sl]; if (a && a[r.id]) { a[alt.id] = a[r.id]; delete a[r.id]; }
       return [alt.id, row[1]];
@@ -156,6 +278,11 @@ function followDefault(q, ds) {
   const s = setv('sessions');
   // sDefault marks a plan that was only stored because of an attendance tick, not a chosen mode
   if (q && q.auto && !q.sChosen && q.sDefault === q.s && q.s !== s) { q.s = q.sDefault = s; q.m = defaultMenu(ds, s); q.assignments = {}; }
+  // a day you haven't edited follows what you cook around it and your fixed dishes, until you eat from it
+  else if (q && q.auto && ds >= todayStr() && !SLOTS.some(sl => eaten(ds, sl))) {
+    const m = defaultMenu(ds, q.s);
+    if (JSON.stringify(m) !== JSON.stringify(q.m)) { q.m = m; q.assignments = {}; }
+  }
   return q;
 }
 function makeUsualSessions() {
@@ -216,8 +343,9 @@ function fitToNow(left) {
         !H.equipmentIssues(x, h).length && (sl !== 'b' || breakfastFits(x, p.s)) && (sl !== 'l' || lunchFits(x, p.s)) &&
         (free || estMinutes(x) <= budget) && (!checkPantry || !status(x).missing.length) && budgetOk(x));
       // closest swap first: same cuisine and the same need for rice or rotis on the side
-      const near = list.filter(x => x.cuisine === r.cuisine && needsCarb(x) === needsCarb(r));
-      const pick = pickWeighted(near.length ? near : list, Math.random);
+      const recent = recentAround(ds), freshList = list.filter(x => !recent[x.id]), pool = freshList.length ? freshList : list;
+      const near = pool.filter(x => x.cuisine === r.cuisine && needsCarb(x) === needsCarb(r));
+      const pick = pickWeighted(near.length ? near : pool, Math.random);
       if (!pick) { stuck.push(r.title + (slow ? ' needs about ' + estMinutes(r) + ' min' : ' needs ' + short.map(tokLabel).join(', ').toLowerCase())); return; }
       here.push(pick.id);
       changes.push({ sl, i, from: id, to: pick.id, why: slow ? 'ready in ~' + estMinutes(pick) + ' min' : 'uses what you have' });
@@ -250,17 +378,17 @@ function editMeal(sl, fn) {
 function shuffleMeal(sl) {
   const p = planOf(selDate), together = linkedDinner(p) && (sl === 'l' || sl === 'd'), from = together ? 'l' : sl;
   const avoid = SLOTS.flatMap(s => (p.m[s] || []).map(x => x[0]));
-  const meal = buildMeal(p, from, Math.random, avoid, true);
+  const meal = buildMeal(p, from, Math.random, avoid, true, Object.keys(recentAround(selDate)));
   editPlan(selDate, q => {
     delete q.auto; q.m[from] = meal.rows; (q.assignments ||= {})[from] = meal.assign;
     if (together) { q.m.d = H.clone(meal.rows); q.assignments.d = H.clone(meal.assign); }
   });
 }
 function surpriseDay() {
-  const p = planOf(selDate), used = [], menu = {}, assign = {};
+  const p = planOf(selDate), used = [], menu = {}, assign = {}, soft = Object.keys(recentAround(selDate));
   SLOTS.forEach(sl => {
     if (sl === 'd' && p.s === 1) { menu.d = H.clone(menu.l); assign.d = H.clone(assign.l); return; }
-    const meal = buildMeal(p, sl, Math.random, used, true); menu[sl] = meal.rows; assign[sl] = meal.assign; used.push(...meal.rows.map(x => x[0]));
+    const meal = buildMeal(p, sl, Math.random, used, true, soft); menu[sl] = meal.rows; assign[sl] = meal.assign; used.push(...meal.rows.map(x => x[0]));
   });
   editPlan(selDate, q => { q.m = menu; q.assignments = assign; delete q.auto; });
 }
@@ -271,8 +399,9 @@ function swapDish(sl, i) {
   if (X[row[0]]) list = D.extras.filter(x => x.id !== row[0] && dishDiet(x) === dishDiet(old) && !here.includes(x.id));
   else if (CARBS.includes(row[0])) list = CARBS.filter(id => id !== row[0]).map(id => R[id]);
   else list = D.recipes.filter(r => r.id !== row[0] && r.course === old.course && dishDiet(r) === dishDiet(old) && !here.includes(r.id) && !H.equipmentIssues(r, h).length && (sl !== 'b' || breakfastFits(r, p.s)) && (sl !== 'l' || lunchFits(r, p.s)));
-  const ready = list.filter(r => !R[r.id] || (!status(r).missing.length && budgetOk(r)));
-  const pick = pickWeighted(ready.length ? ready : list, Math.random); if (!pick) return;
+  const near = recentAround(selDate), ready = list.filter(r => !R[r.id] || (!status(r).missing.length && budgetOk(r)));
+  const pools = [ready.filter(r => !near[r.id]), list.filter(r => !near[r.id]), ready, list].filter(l => l.length);
+  const pick = pools.length ? pickWeighted(pools[0], Math.random) : null; if (!pick) return;
   editMeal(sl, q => {
     const it = q.m[sl][i]; if (!it) return; const from = it[0]; it[0] = pick.id;
     const a = q.assignments?.[sl]; if (a && a[from]) { a[pick.id] = a[from]; delete a[from]; }
@@ -315,9 +444,12 @@ function dishHTML(p, sl, id, k, i) {
   const h = household(), attending = H.attendees(p, sl, h), people = H.recipients(p, sl, r, h), n = mealServings(p, sl, r, k);
   const forTxt = !people.length ? 'nobody' : people.length === attending.length && attending.length > 1 ? 'everyone' : people.map(m => shortName(m.name)).join(', ');
   const title = R[id] ? '<button type="button" class="linkish" data-hh-open="' + sl + '|' + id + '">' + esc(r.title) + '</button>' : '<span>' + esc(r.title) + '</span>';
-  return '<li class="hd"><i class="dd d-' + dishDiet(r) + '" aria-hidden="true" title="' + DIETNAME[dishDiet(r)] + '"></i><div class="hd-t">' + title + '</div>' +
+  const main = isMain(R[id], sl), pinned = main && isPinned(p, sl, id), seen = main && !pinned ? recentAround(selDate)[id] : null;
+  return '<li class="hd"><i class="dd d-' + dishDiet(r) + '" aria-hidden="true" title="' + DIETNAME[dishDiet(r)] + '"></i><div class="hd-t">' + title +
+    (seen ? ' <span class="rep" title="Tap ⟳ to swap it, or 📌 to keep it">repeat · ' + esc(seenText(seen)) + '</span>' : '') + '</div>' +
     recipientsHTML(p, sl, r, nice(n) + (n === 1 ? ' serving' : ' servings') + ' · ' + esc(forTxt)) +
     '<div class="hd-c"><span class="cnt"><button type="button" data-dish="' + sl + '|' + i + '|-1" aria-label="Smaller portions of ' + esc(r.title) + '">−</button>×' + nice(k) + '<button type="button" data-dish="' + sl + '|' + i + '|1" aria-label="Bigger portions of ' + esc(r.title) + '">+</button></span>' +
+    (main ? '<button type="button" class="x pin" data-pin="' + sl + '|' + i + '" aria-pressed="' + pinned + '" aria-label="' + (pinned ? 'Unpin ' : 'Pin ') + esc(r.title) + (pinned ? '' : ' to this day') + '" title="' + (pinned ? 'Pinned: variety and cooking-mode changes leave it here' : 'Pin to this day') + '">📌</button>' : '') +
     '<button type="button" class="x" data-swap="' + sl + '|' + i + '" aria-label="Swap ' + esc(r.title) + ' for another dish" title="Swap">⟳</button><button type="button" class="x" data-rm="' + sl + '|' + i + '" aria-label="Remove ' + esc(r.title) + '" title="Remove">×</button></div></li>';
 }
 function mealHTML(p, sl, me) {
@@ -399,14 +531,69 @@ function renderToday() {
   $('#kot').innerHTML = '<div class="kot-head"><span>Kitchen order · ' + esc(fmtDay(date)) + '</span>' + (selDate === todayStr() ? '<span class="stamp">Today</span>' : '') + '</div>' +
     '<p class="kot-title">' + esc(date.toLocaleDateString('en-IN', { weekday: 'long' })) + '</p>' +
     '<p class="kot-sub">' + ['', 'Cooking once: quick breakfast, one pot for lunch and dinner', 'Cooking twice: quick breakfast and a packable lunch in the morning, dinner fresh', 'Cooking three times: everything fresh'][p.s] + ' · ' + h.members.length + ' people (' + ['veg', 'egg', 'nonveg'].filter(d => counts[d]).map(d => counts[d] + ' ' + { veg: 'veg', egg: 'egg', nonveg: 'non-veg' }[d]).join(', ') + ') · ' + (S.plan[selDate] && !S.plan[selDate].auto ? 'your plan' : 'default menu') + '. Tap names to mark who is eating.</p>' +
+    varietyLineHTML(selDate, p) +
     sessions +
     '<div class="kot-foot"><span class="mono"><b>Protein</b>~' + Math.round(eat.p) + ' eaten of ~' + Math.round(plan.p) + ' g planned for ' + esc(shortName(me.name)) + ' (target ' + target('p') + ' g)</span>' +
     (tonight ? '<span><b>Tonight</b>' + esc(tonight) + '</span>' : '') +
     (night ? '<span><b>Night before</b>' + esc(night) + '</span>' : '') + '</div>';
   $('#day-reset').hidden = !S.plan[selDate] || !!S.plan[selDate].auto;
+  const vc = $('#variety-card'); if (vc) vc.innerHTML = varietyCardHTML();
   $('#day-nutri').innerHTML = dayPanelHTML(p, selDate);
   $('#check-card').innerHTML = checkCardHTML();
   const pc = $('#prep-card'); if (pc) { const open = $('#batch-prep')?.open; pc.innerHTML = prepCardHTML(); if (open) $('#batch-prep').open = true; }
+}
+
+/* ---------- Today: variety and fixed dishes ---------- */
+function varietyLineHTML(ds, p) {
+  const notes = varietyNotes(ds, p); if (!notes.length) return '';
+  return '<p class="var-line"><b>For variety</b> ' + notes.map(n => SLOT[n.sl].toLowerCase() + ': ' + esc(R[n.from].title) + ' → ' + esc(R[n.to].title) + ' (' + esc(seenText(n.seen)) + ')').join('; ') + '. Tap 📌 on a dish to keep it.</p>';
+}
+const WEEKDAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+function varietyCardHTML() {
+  const gap = varietyGap(), rules = fixedRules(), log = S.set.cooked || {}, today = todayStr();
+  const days = Object.keys(log).filter(d => d >= V.addDays(today, -7)).sort().reverse();
+  return '<details class="recipe-details" id="variety-box"><summary>Variety and fixed dishes' + (rules.length ? ' · ' + rules.length + ' fixed' : '') + '</summary>' +
+    '<label class="f">Don’t repeat a breakfast or main within<select id="set-gap">' + V.GAPS.map(g => '<option value="' + g + '"' + (g === gap ? ' selected' : '') + '>' + (g ? g + ' days' : 'Off (follow the weekly menu)') + '</option>').join('') + '</select>' +
+    '<span class="hint">Days you haven’t edited swap a dish you cooked, ate or have on the menu that close for a similar one (same diet and meal, same cuisine where possible). Dishes you pin 📌 or fix below never move; on days you edited, a repeat is only marked.</span></label>' +
+    '<h3 class="var-h">Fixed dishes</h3>' + (rules.length ? '<ul class="plain var-list">' + rules.map(x => {
+      const i = (S.set.fixed || []).findIndex(f => f.dow === x.dow && f.sl === x.sl && f.id === x.id);
+      return '<li>Every ' + WEEKDAY[x.dow] + ' · ' + SLOT[x.sl] + ': <button type="button" class="linkish" data-open="' + esc(x.id) + '">' + esc(R[x.id].title) + '</button> <span class="small">' + (x.how === 'add' ? 'alongside' : 'as the main') + '</span> <button type="button" class="x" data-fixed-rm="' + i + '" aria-label="Stop fixing ' + esc(R[x.id].title) + ' on ' + WEEKDAY[x.dow] + '">×</button></li>';
+    }).join('') + '</ul>' : '<p class="small">None yet. Open any recipe, pick the meal and <b>Every Sunday</b> (or any day) under the day list, then <b>Cook this</b>.</p>') +
+    '<h3 class="var-h">Cooked this week</h3>' + (days.length ? '<ul class="plain var-list">' + days.map(d => '<li><b>' + esc(d === today ? 'Today' : shortDate(d)) + '</b> ' + log[d].filter(id => R[id]).map(id => '<span class="var-dish">' + esc(R[id].title) + ' <button type="button" class="x" data-cooked-rm="' + d + '|' + esc(id) + '" aria-label="Remove ' + esc(R[id].title) + ' from ' + esc(shortDate(d)) + '">×</button></span>').join(' ') + '</li>').join('') + '</ul>' :
+      '<p class="small">Nothing logged. In a recipe, tap <b>Cooked today</b> or <b>Cooked yesterday</b>; ticking a meal as eaten here counts too.</p>') + '</details>';
+}
+/* Add a fixed weekly dish; a new main for a meal replaces an older fixed main of the same diet there. */
+function addFixed(dow, sl, id, how) {
+  const r = R[id];
+  apply(s => {
+    const old = V.cleanRules(s.set.fixed, null).filter(x => !(x.dow === dow && x.sl === sl && (x.id === id || (how === 'replace' && x.how === 'replace' && R[x.id] && dishDiet(R[x.id]) === dishDiet(r)))));
+    s.set.fixed = V.cleanRules(old.concat([{ dow, sl, id, how }]), null);
+  });
+  const next = new Date(); next.setDate(next.getDate() + ((dow - dayIdx(next) + 7) % 7));
+  return r.title + ' is now fixed for every ' + WEEKDAY[dow] + '’s ' + SLOT[sl].toLowerCase() + (how === 'add' ? ', alongside what’s planned' : ', instead of the main') +
+    '. It starts ' + (ymd(next) === todayStr() ? 'today' : fmtDay(next)) + '; days you already edited keep their dishes. Remove it under Today → Variety and fixed dishes.';
+}
+function togglePin(sl, i) {
+  editMeal(sl, q => {
+    const row = (q.m[sl] || [])[i]; if (!row) return;
+    const list = ((q.pin ||= {})[sl] ||= []), at = list.indexOf(row[0]);
+    if (at >= 0) list.splice(at, 1); else list.push(row[0]);
+  });
+}
+function logCooked(id, daysAgo) {
+  const d = new Date(); d.setDate(d.getDate() - daysAgo); const ds = ymd(d);
+  apply(s => {
+    s.set.cooked = V.logAdd(s.set.cooked, ds, id, todayStr());
+    if (!s.done['r-' + id]) s.done['r-' + id] = Math.floor(d.getTime() / 1000);
+    s.days[ds] = 1;
+  });
+  return 'Logged for ' + (daysAgo ? 'yesterday' : 'today') + '. Untouched days within ' + varietyGap() + ' days now suggest something else.';
+}
+function cookedLine(id) {
+  const last = V.lastCooked(S.set.cooked, id), ts = S.done['r-' + id];
+  const legacy = Number.isFinite(ts) ? ymd(new Date(ts > 1e12 ? ts : ts * 1000)) : null;
+  const d = [last, legacy].filter(Boolean).sort().pop();
+  return d ? 'Last cooked ' + (d === todayStr() ? 'today' : shortDate(d)) : 'Not logged yet';
 }
 
 /* ---------- Settings: household ---------- */
@@ -447,19 +634,10 @@ function toggleAttendance(sl, id) {
 function planDish(ds, sl, id, k, how) {
   const r = R[id], before = H.clone(planOf(ds)), h = household(); let replaced = [];
   editPlan(ds, q => {
-    const rows = (q.m[sl] = q.m[sl] || []), d = dishDiet(r);
-    if (how === 'replace' && isMain(r, sl)) {
-      const same = rows.map((row, i) => [row, i]).filter(([row]) => R[row[0]] && isMain(R[row[0]], sl) && dishDiet(R[row[0]]) === d);
-      if (same.length) {
-        const [row] = same[0]; replaced = same.map(([x]) => x[0]);
-        const a = q.assignments?.[sl]; if (a) { if (a[row[0]]) a[id] = a[row[0]]; replaced.forEach(x => delete a[x]); }
-        q.m[sl] = rows.filter((x, i) => !same.slice(1).some(([, j]) => j === i)); q.m[sl][same[0][1]] = [id, k];
-      } else q.m[sl].push([id, k]);
-      const left = q.m[sl].map(x => R[x[0]]).filter(Boolean);
-      if (!left.some(needsCarb)) q.m[sl] = q.m[sl].filter(x => !CARBS.includes(x[0]));
-      else if (!q.m[sl].some(x => CARBS.includes(x[0]))) q.m[sl].push([CARBS[0], 1]);
-    } else { q.m[sl].push([id, k]); if (needsCarb(r) && !q.m[sl].some(x => CARBS.includes(x[0]))) q.m[sl].push([CARBS[0], 1]); }
-    addPairs(q.m[sl]);
+    const placed = placeRows(q.m[sl] || [], sl, id, k, how), a = q.assignments?.[sl];
+    replaced = placed.replaced;
+    if (a && replaced.length) { if (a[replaced[0]]) a[id] = a[replaced[0]]; replaced.forEach(x => { if (x !== id) delete a[x]; }); }
+    q.m[sl] = placed.rows;
     ((q.pin ||= {})[sl] ||= []).includes(id) || q.pin[sl].push(id);
     if (q.s === 1 && sl === 'l' && sameRows(before.m.l, before.m.d)) { q.m.d = H.clone(q.m.l); (q.assignments ||= {}).d = H.clone(q.assignments?.l || {}); }
     delete q.auto;
