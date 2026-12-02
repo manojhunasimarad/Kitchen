@@ -57,3 +57,26 @@ test('household backup validates attendance, recipients and equipment',()=>{
  x.plan['2026-11-11'].attendance={d:{e1:{eating:true,portions:1,time:'25:00'}}};assert.match(C.validImport(x,ids,[]),/member meal/);
  delete x.plan['2026-11-11'].attendance;x.set.household.cooks=0;assert.match(C.validImport(x,ids,[]),/capacity/);
 });
+// Audit B14: a fresh visit showed ~3,300 minutes ("start by previous day 13:00") for rajma and phulka for five.
+test('soaking is a start-ahead reminder, not hands-on work; a pot dish scales in one pot',()=>{
+ const h=H.clone(H.defaults),ph=data.recipes.find(r=>/^Phulka/.test(r.title)).id;
+ const p={m:{d:[['rajma-masala',1],[ph,1]]}},w=H.workload(p,'d',recipes,h,'2026-12-02');
+ assert.ok(w.minutes!==null&&w.minutes<=240,'hands-on minutes: '+w.minutes);
+ const rajma=w.tasks.find(t=>t.id==='rajma-masala');
+ assert.equal(rajma.batches,1);assert.equal(rajma.end-rajma.start,recipes['rajma-masala'].timing.cookMinutes[1]);
+ const soak=w.ahead.find(a=>a.id==='rajma-masala');assert.ok(soak,'soak reminder');
+ assert.deepEqual(soak.hours,[8,10]);
+ assert.match(w.startBy,/^Wed 2 Dec, \d\d:\d\d$/);
+ assert.match(soak.startBy,/^(Tue 1|Wed 2) Dec, \d\d:\d\d$/);
+ assert.equal(w.tasks.find(t=>t.id===ph).upperBound,true,'one-at-a-time batches are labelled as an upper bound');
+ assert.match(w.basis,/2 cooks/);assert.match(w.basis,/6 servings/);
+});
+test('an overnight soak for breakfast gets a real date the day before, not just "previous day"',()=>{
+ const h=H.clone(H.defaults),p={m:{b:[['rajma-masala',1]]}},w=H.workload(p,'b',recipes,h,'2026-12-03');
+ assert.match(w.ahead[0].startBy,/^Wed 2 Dec, 2\d:\d\d$/);
+});
+test('a schedule over five hours of hands-on cooking is reported as needing review, never as a number',()=>{
+ const h=H.clone(H.defaults),big={...recipes['rajma-masala'],id:'huge',timing:{...recipes['rajma-masala'].timing,cookMinutes:[400,400]}};
+ const w=H.workload({m:{d:[['huge',1]]}},'d',{huge:big},h);
+ assert.equal(w.minutes,null);assert.ok(w.unknown.some(u=>/over 5 hours/.test(u)));
+});

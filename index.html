@@ -908,42 +908,82 @@ label.who-chip input { width: 16px; height: 16px; }
     if(!h.fridge&&/refrigerat|fridge/.test((r.steps||[]).join(' ').toLowerCase()))issues.push('recipe requires refrigeration');
     return issues;
   }
-  function workload(plan,slot,recipes,h){
+  // Preparation that waits on its own (soaking, sprouting, marinating, fermenting, resting, chilling, straining
+  // curd) does not occupy a cook, a burner or a cooker: it becomes a "start by" reminder. Only cooking work and
+  // equipment are scheduled. (Audit B14: soaking was counted as hands-on work, repeated per serving, and held a
+  // cooker, so rajma and phulka for five showed ~3,300 minutes.)
+  const PASSIVE=/\b(soak|sprout|marinat|ferment|rest|chill|cool|strain|hung|hang)/i;
+  const ACTIVE=/\b(boil|pressure-cook|fry|roast|bake|grill|steam|toast|knead|saut[eé])/i;
+  function prepKind(t){
+    const hi=t?.prerequisiteMinutes?.[1]||0,text=(t?.prerequisites||[]).join(' ');
+    if(!hi)return 'none';
+    const passive=PASSIVE.test(text),active=ACTIVE.test(text);
+    if(passive&&!active)return 'passive';
+    if(passive&&hi>180)return 'mixed-long';   // e.g. soak overnight, then pressure-cook: the soak is the long part
+    return 'active';
+  }
+  // Assumed pot sizes, in servings, for dishes cooked in one pot. Shown to the person with the estimate.
+  const POT_SERVINGS={cooker3:6,cooker5:10,burner:8};
+  const ONE_AT_A_TIME=/tawa|sandwich maker|air fryer|griddle|dosa|phulka|roti/i;
+  const fmt=m=>String(Math.floor(((m%1440)+1440)%1440/60)).padStart(2,'0')+':'+String(((m%60)+60)%60).padStart(2,'0');
+  const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  // A minute offset from midnight of `date` (YYYY-MM-DD) as words. Without a date, days are counted.
+  function when(date,minute){
+    const days=Math.floor(minute/1440);
+    if(!date)return (days===0?'':days===-1?'previous day ':(-days)+' days before ')+fmt(minute);
+    const [y,mo,d]=date.split('-').map(Number),t=new Date(y,mo-1,d+days,12);
+    return DAYS[t.getDay()]+' '+t.getDate()+' '+MONTHS[t.getMonth()]+', '+fmt(minute);
+  }
+  function workload(plan,slot,recipes,h,date){
     const slots=Array.isArray(slot)?slot:[slot];
     const amounts=totals(plan,recipes,h,slots),cookFree=Array(h.cooks).fill(0);
     const resources={burner:Array(h.burners+h.induction).fill(0),airfryer:Array(h.airfryer).fill(0),sandwich:Array(h.sandwich).fill(0),
       cooker3:Array(h.cooker3).fill(0),cooker5:Array(h.cooker5).fill(0)};
-    const tasks=[],unknown=[];
+    const tasks=[],unknown=[],ahead=[],notes=[];
     Object.entries(amounts).forEach(([id,n])=>{
       const r=recipes[id],t=r.timing,issues=equipmentIssues(r,h);
       if(issues.length){unknown.push(r.title+': '+issues.join(', '));return;}
       if(!t?.cookMinutes||!t.prerequisiteMinutes){unknown.push(r.title+': preparation time not reviewed');return;}
-      // Conservative batches, never assume a larger pot halves work or two cooks halve time.
-      const batches=Math.ceil(n/(r.yield||1)),duration=(t.cookMinutes[1]+t.prerequisiteMinutes[1])*batches;
       const uses=(r.uses||'').toLowerCase();
       const required=/air fryer/.test(uses)&&!/optional| or /.test(uses)?['airfryer']:
         /sandwich maker/.test(uses)&&!/optional| or /.test(uses)?['sandwich']:['burner'];
-      if(/pressure cooker/.test(uses)){
+      if(/pressure cooker|cooker/.test(uses)){
         const choices=['cooker3','cooker5'].filter(k=>resources[k].length);
-        choices.sort((a,b)=>Math.min(...resources[a])-Math.min(...resources[b]));required.push(choices[0]);
+        choices.sort((a,b)=>Math.min(...resources[a])-Math.min(...resources[b]));if(choices[0])required.push(choices[0]);else required.push('cooker3');
       }
       if(required.some(k=>!resources[k].length)){unknown.push(r.title+': equipment unavailable');return;}
+      // Batches: a pot dish scales in one pot up to the assumed size; items made one at a time repeat the whole
+      // recipe per batch (an upper bound: shared resting and set-up usually make extra batches quicker).
+      const kind=prepKind(t),each=ONE_AT_A_TIME.test(uses+' '+r.title);
+      const potSize=Math.min(...required.map(k=>POT_SERVINGS[k]||Infinity));
+      const perBatch=each?(r.yield||1):Math.max(r.yield||1,Number.isFinite(potSize)?potSize:(r.yield||1));
+      const batches=Math.max(1,Math.ceil(n/perBatch));
+      const activePrep=kind==='active'?t.prerequisiteMinutes[1]:0;
+      const duration=t.cookMinutes[1]*batches+activePrep;
       const resourceIndices=required.map(k=>resources[k].indexOf(Math.min(...resources[k])));
       const choices=dietOf(r)==='veg'?cookFree.map((_,i)=>i):[h.cooks-1];
       let cook=choices.sort((a,b)=>cookFree[a]-cookFree[b])[0];
       const start=Math.max(cookFree[cook],...required.map((k,i)=>resources[k][resourceIndices[i]]));
       const end=start+duration;cookFree[cook]=end;
       required.forEach((k,i)=>resources[k][resourceIndices[i]]=end);
-      tasks.push({id,cook:cook+1,start,end,batches,servings:n,resources:required});
+      tasks.push({id,cook:cook+1,start,end,batches,servings:n,resources:required,perBatch,upperBound:each&&batches>1});
+      if(kind==='passive'||kind==='mixed-long')ahead.push({id,title:r.title,text:(t.prerequisites||[])[0]||'',minutes:t.prerequisiteMinutes.slice(),taskStart:start});
+      if(kind==='mixed-long')notes.push(r.title+': the step before cooking also involves cooking that is not separated in the recipe; check it.');
     });
     const eaterTimes=slots.flatMap(sl=>attendees(plan,sl,h).map(m=>m.time));
     if(new Set(eaterTimes).size>1)unknown.push('Different eating times: plan fresh portions or safe refrigeration/reheating separately.');
-    const minutes=unknown.length?null:Math.max(0,...cookFree);
-    const target=eaterTimes[0];let startBy=null;
-    if(minutes!==null&&target){const [hours,mins]=target.split(':').map(Number),start=hours*60+mins-minutes;
-      startBy=(start<0?'previous day ':'')+String(Math.floor(((start%1440)+1440)%1440/60)).padStart(2,'0')+':'+String(((start%60)+60)%60).padStart(2,'0');}
-    return {tasks,unknown,minutes,startBy,
-      basis:'Conservative resource estimate: each cook is occupied for a full recipe; repeats the base batch when scaling. Larger-pot yields and actual kitchen timings are not tested.'};
+    let minutes=unknown.length?null:Math.max(0,...cookFree);
+    // A hands-on session this long is not a plan, it is a data problem: say so instead of printing a number.
+    if(minutes!==null&&minutes>300){unknown.push('The estimate came out over 5 hours of cooking; the recipe timings need review before this can be planned.');minutes=null;}
+    const target=eaterTimes[0];let startBy=null,cookStart=null;
+    if(minutes!==null&&target){const [hours,mins]=target.split(':').map(Number);cookStart=hours*60+mins-minutes;startBy=when(date,cookStart);}
+    const startAhead=minutes!==null&&target?ahead.map(a=>{
+      const begin=cookStart+a.taskStart,lead=a.minutes[1];
+      return {id:a.id,title:a.title,text:a.text,hours:a.minutes.map(m=>Math.round(m/6)/10),startBy:when(date,begin-lead),latest:when(date,begin-a.minutes[0])};
+    }):[];
+    const upper=tasks.some(t=>t.upperBound);
+    return {tasks,unknown,minutes,startBy,ahead:startAhead,notes,upperBound:upper,
+      basis:'Hands-on time only: soaking, sprouting and marinating happen on their own beforehand (see "Start ahead"). Assumes '+h.cooks+(h.cooks===1?' cook':' cooks')+' and pots of about '+POT_SERVINGS.cooker3+' servings (3 L cooker), '+POT_SERVINGS.cooker5+' (5 L cooker) or '+POT_SERVINGS.burner+' (pan on a burner); items made one at a time repeat the recipe time per batch'+(upper?', so this is an upper bound':'')+'. Recipe timings are estimates, not measured in a kitchen.'};
   }
   function validateProfile(h){
     if(!h||!Array.isArray(h.members)||h.members.length!==5)return 'Household needs five members.';
@@ -1729,12 +1769,14 @@ function mealHTML(p, sl, me) {
       '<div class="meal-acts"><button type="button" class="btn sm" data-add="' + sl + '">+ Add</button><button type="button" class="btn sm" data-shuffle="' + sl + '">Shuffle</button></div>') + '</div>';
 }
 function workloadHTML(p, slots) {
-  const h = household(), w = H.workload(p, slots, allDishes(), h), id = 'workload-' + slots.join('');
+  const h = household(), w = H.workload(p, slots, allDishes(), h, selDate), id = 'workload-' + slots.join('');
   if (!slots.some(sl => H.attendees(p, sl, h).length)) return '';
-  const head = w.minutes === null ? 'timing needs review' : '~' + w.minutes + ' min' + (w.startBy ? ' · start by ' + w.startBy : '');
-  return '<details class="wl" id="' + id + '"><summary>' + h.cooks + (h.cooks === 1 ? ' cook' : ' cooks') + ' · ' + esc(head) + '</summary><p class="small">' + esc(w.basis) + '</p>' +
-    w.tasks.map(t => '<p>Cook ' + t.cook + ': ' + esc(dish(t.id).title) + ' · ' + nice(t.servings) + ' servings · ' + t.batches + (t.batches === 1 ? ' batch' : ' batches') + ' · minute ' + t.start + '–' + t.end + ' · ' + esc(t.resources.join(', ')) + '</p>').join('') +
-    w.unknown.map(x => '<p class="small">• ' + esc(x) + '</p>').join('') +
+  const head = w.minutes === null ? 'timing needs review' : (w.upperBound ? 'up to ~' : '~') + w.minutes + ' min hands-on' + (w.startBy ? ' · start cooking by ' + w.startBy : '');
+  return '<details class="wl" id="' + id + '"><summary>' + h.cooks + (h.cooks === 1 ? ' cook' : ' cooks') + ' · ' + esc(head) + '</summary>' +
+    (w.ahead.length ? '<p><b>Start ahead</b></p>' + w.ahead.map(a => '<p>' + esc(a.title) + ': ' + esc(a.text) + ' Start by <b>' + esc(a.startBy) + '</b> (' + a.hours[0] + (a.hours[1] !== a.hours[0] ? '–' + a.hours[1] : '') + ' h before cooking; at the latest ' + esc(a.latest) + ').</p>').join('') : '') +
+    '<p class="small">' + esc(w.basis) + '</p>' +
+    w.tasks.map(t => '<p>Cook ' + t.cook + ': ' + esc(dish(t.id).title) + ' · ' + nice(t.servings) + ' servings · ' + (t.batches === 1 ? 'one pot' : t.batches + ' batches') + ' · minute ' + t.start + '–' + t.end + ' · ' + esc(t.resources.join(', ')) + '</p>').join('') +
+    w.unknown.concat(w.notes).map(x => '<p class="small">• ' + esc(x) + '</p>').join('') +
     (w.minutes !== null && w.minutes > h.maxMinutes ? '<p class="warn-line">Over your ' + h.maxMinutes + '-minute target. Drop a dish or prepare ahead.</p>' : '') +
     '<p class="small">Keep vegetarian utensils separate. Wash hands and equipment between raw meat and other food.</p></details>';
 }

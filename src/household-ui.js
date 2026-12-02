@@ -467,12 +467,14 @@ function mealHTML(p, sl, me) {
       '<div class="meal-acts"><button type="button" class="btn sm" data-add="' + sl + '">+ Add</button><button type="button" class="btn sm" data-shuffle="' + sl + '">Shuffle</button></div>') + '</div>';
 }
 function workloadHTML(p, slots) {
-  const h = household(), w = H.workload(p, slots, allDishes(), h), id = 'workload-' + slots.join('');
+  const h = household(), w = H.workload(p, slots, allDishes(), h, selDate), id = 'workload-' + slots.join('');
   if (!slots.some(sl => H.attendees(p, sl, h).length)) return '';
-  const head = w.minutes === null ? 'timing needs review' : '~' + w.minutes + ' min' + (w.startBy ? ' · start by ' + w.startBy : '');
-  return '<details class="wl" id="' + id + '"><summary>' + h.cooks + (h.cooks === 1 ? ' cook' : ' cooks') + ' · ' + esc(head) + '</summary><p class="small">' + esc(w.basis) + '</p>' +
-    w.tasks.map(t => '<p>Cook ' + t.cook + ': ' + esc(dish(t.id).title) + ' · ' + nice(t.servings) + ' servings · ' + t.batches + (t.batches === 1 ? ' batch' : ' batches') + ' · minute ' + t.start + '–' + t.end + ' · ' + esc(t.resources.join(', ')) + '</p>').join('') +
-    w.unknown.map(x => '<p class="small">• ' + esc(x) + '</p>').join('') +
+  const head = w.minutes === null ? 'timing needs review' : (w.upperBound ? 'up to ~' : '~') + w.minutes + ' min hands-on' + (w.startBy ? ' · start cooking by ' + w.startBy : '');
+  return '<details class="wl" id="' + id + '"><summary>' + h.cooks + (h.cooks === 1 ? ' cook' : ' cooks') + ' · ' + esc(head) + '</summary>' +
+    (w.ahead.length ? '<p><b>Start ahead</b></p>' + w.ahead.map(a => '<p>' + esc(a.title) + ': ' + esc(a.text) + ' Start by <b>' + esc(a.startBy) + '</b> (' + a.hours[0] + (a.hours[1] !== a.hours[0] ? '–' + a.hours[1] : '') + ' h before cooking; at the latest ' + esc(a.latest) + ').</p>').join('') : '') +
+    '<p class="small">' + esc(w.basis) + '</p>' +
+    w.tasks.map(t => '<p>Cook ' + t.cook + ': ' + esc(dish(t.id).title) + ' · ' + nice(t.servings) + ' servings · ' + (t.batches === 1 ? 'one pot' : t.batches + ' batches') + ' · minute ' + t.start + '–' + t.end + ' · ' + esc(t.resources.join(', ')) + '</p>').join('') +
+    w.unknown.concat(w.notes).map(x => '<p class="small">• ' + esc(x) + '</p>').join('') +
     (w.minutes !== null && w.minutes > h.maxMinutes ? '<p class="warn-line">Over your ' + h.maxMinutes + '-minute target. Drop a dish or prepare ahead.</p>' : '') +
     '<p class="small">Keep vegetarian utensils separate. Wash hands and equipment between raw meat and other food.</p></details>';
 }
