@@ -20,7 +20,7 @@ PANTRY = [
     ("noodles", "Hakka noodles", "Grains and flours", 2),
     ("toor", "Toor dal", "Dals, beans and nuts", 0), ("moongdal", "Split yellow moong dal", "Dals, beans and nuts", 0),
     ("wmoong", "Whole green moong", "Dals, beans and nuts", 0), ("chanadal", "Chana dal", "Dals, beans and nuts", 0),
-    ("uraddal", "Urad dal", "Dals, beans and nuts", 0), ("rajma", "Rajma", "Dals, beans and nuts", 2),
+    ("uraddal", "Urad dal", "Dals, beans and nuts", 0), ("wurad", "Whole black urad (sabut urad)", "Dals, beans and nuts", 2), ("rajma", "Rajma", "Dals, beans and nuts", 2),
     ("gpeas", "Dried green peas (vatana)", "Dals, beans and nuts", 2), ("kalachana", "Kala chana (black chickpeas)", "Dals, beans and nuts", 2),
     ("lobia", "Alasande (black-eyed beans)", "Dals, beans and nuts", 2), ("hurali", "Horse gram (hurali)", "Dals, beans and nuts", 2),
     ("masoor", "Masoor dal (red lentils)", "Dals, beans and nuts", 2), ("matki", "Matki (moth beans)", "Dals, beans and nuts", 2),
@@ -77,7 +77,7 @@ PANTRY = [
     ("saffron", "Saffron", "Spices and masalas", 2), ("kewra", "Kewra or rose water", "Spices and masalas", 2),
     ("tamarind", "Tamarind", "Spices and masalas", 0), ("jaggery", "Jaggery", "Spices and masalas", 0),
     ("sugar", "Sugar", "Spices and masalas", 0), ("oil", "Cooking oil", "Spices and masalas", 0),
-    ("honey", "Honey", "Sauces and packets", 0), ("cocoa", "Cocoa powder (unsweetened)", "Sauces and packets", 0), ("soysauce", "Soy sauce", "Sauces and packets", 2),
+    ("honey", "Honey", "Sauces and packets", 0), ("cocoa", "Cocoa powder (unsweetened)", "Sauces and packets", 0), ("tea", "Tea leaves (CTC)", "Sauces and packets", 2), ("soysauce", "Soy sauce", "Sauces and packets", 2),
     ("vinegar", "Vinegar", "Sauces and packets", 2), ("chillisauce", "Red chilli sauce", "Sauces and packets", 2),
     ("ketchup", "Tomato ketchup", "Sauces and packets", 2), ("herbs", "Oregano or mixed herbs", "Sauces and packets", 2),
     ("currypaste", "Thai red curry paste", "Sauces and packets", 2),
@@ -97,7 +97,7 @@ BUY = {"jowar": "jowar flour", "maida": "maida", "shavige": "vermicelli", "sabud
        "moongdal": "moong dal", "kchana": "kabuli chana", "redchilli": "dry red chilli", "kewra": "kewra water",
        "bbbpowder": "bisi bele bath powder", "oil": "sunflower oil", "curryleaves": "curry leaves",
        "coriander": "coriander leaves", "chilli": "red chilli powder", "kashmiri": "kashmiri chilli powder",
-       "cumin": "jeera", "cocoa": "cocoa powder", "shahijeera": "shahi jeera", "methi_s": "methi seeds", "hing": "hing", "peanuts": "groundnut"}
+       "cumin": "jeera", "cocoa": "cocoa powder", "tea": "tea powder", "wurad": "whole black urad", "shahijeera": "shahi jeera", "methi_s": "methi seeds", "hing": "hing", "peanuts": "groundnut"}
 
 # "Where to use" notes shown under the item in the Pantry tab, with links to recipes that use it.
 USES = {
@@ -343,6 +343,7 @@ for r in recipes:
 # ------------------------------------------------------------------ cuisine, course and nutrition (book recipes)
 from nutrition import recipe_total, rounded, scaled, add, FIELDS  # noqa: E402
 from world_recipes import WORLD, EXTRAS  # noqa: E402
+from gap_recipes import GAP  # noqa: E402
 from audit import AUDIT, HEALTH_SOURCES  # noqa: E402
 
 COURSE_BY_CHAPTER = {"Breads and rice": "side", "Breakfasts": "breakfast", "Dals and beans": "main",
@@ -416,7 +417,7 @@ for r in recipes:
 
 # ------------------------------------------------------------------ world recipes
 SAND = re.compile(r"sandwich maker", re.I)
-for w in WORLD:
+for w in WORLD + GAP:
     groups, needs, tot = [], [], {}
     for gname, items in w["ing"]:
         rows = []
@@ -443,7 +444,7 @@ for w in WORLD:
     if mins and mins <= 20 and "soak" not in w["time"]:
         tags.append("quick")
     r = {"id": w["id"], "book": 0, "page": None, "chapter": w["cuisine"], "title": w["title"], "sub": "",
-         "cuisine": w["cuisine"], "region": "", "course": w["course"], "diet": w["diet"], "time": w["time"],
+         "cuisine": w["cuisine"], "region": w.get("region", ""), "course": w["course"], "diet": w["diet"], "time": w["time"],
          "minutes": mins, "serving": w["serving"], "servingLabel": w["serving"], "uses": w["uses"],
          "keeps": w["keeps"], "oil": "", "intro": w["intro"], "ingredients": groups, "steps": w["steps"],
          "tips": [{"title": a, "text": b} for a, b in w.get("tips", [])], "var": w.get("var", []), "cues": [],

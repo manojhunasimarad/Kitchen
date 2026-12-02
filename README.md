@@ -266,7 +266,7 @@ python3 tools/build_data.py
 python3 tools/build_page.py
 ```
 
-To add a recipe, append an entry to `WORLD` in `tools/world_recipes.py`. Give each ingredient a pantry or nutrition key, a display quantity and its weight in grams, then rebuild.
+To add a recipe, append an entry to `WORLD` in `tools/world_recipes.py` (or `GAP` in `tools/gap_recipes.py` for Indian home staples: chai, lassi, naan, dal makhani, kadhi, keema, rasam, kheer, halwa and more, written for this kitchen, not copied from any cookbook). Give each ingredient a pantry or nutrition key, a display quantity and its weight in grams, then rebuild.
 
 To re-extract from the books, put the PDFs in `books/` (git-ignored) or pass their paths:
 
