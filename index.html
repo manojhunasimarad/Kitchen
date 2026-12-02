@@ -672,7 +672,7 @@ label.who-chip input { width: 16px; height: 16px; }
 
   <section class="panel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup" hidden><div class="form" id="setup"></div></section>
 
-  <footer>B1 is Restaurant-Grade Biryani at Home, B2 is Everyday Indian Meals at Home; other cuisines are app recipes written for the same kitchen. Nutrition is approximate, calculated from ingredient weights (USDA and Indian food composition tables). On this website, your data stays in this browser on this device. Export a backup in Settings before clearing browser data. Only a connected Claude artifact can offer account sync. Recipe times and nutrition are estimates; preparation reviews are still in progress.</footer>
+  <footer>Your data stays on this device. Back it up in Settings before clearing browser data. Cooking times and nutrition are estimates (from USDA and Indian food tables).</footer>
 </div>
 
 <nav class="bnav" id="bnav" aria-label="Sections"><button type="button" data-go="today"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Today</span></button><button type="button" data-go="cook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10.5h15v5a4.5 4.5 0 0 1-4.5 4.5H9a4.5 4.5 0 0 1-4.5-4.5z"/><path d="M2.5 10.5h19M9 7c0-1.4 1.3-2.5 3-2.5s3 1.1 3 2.5"/></svg><span>Cook</span></button><button type="button" data-go="recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h10l4 4v13H5z"/><path d="M9 10h6M9 13.5h6M9 17h4"/></svg><span>Recipes</span></button><button type="button" data-go="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1.2 12.5H6.7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Shopping</span></button><button type="button" data-go="menu" id="bnav-more" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></nav>
@@ -1771,7 +1771,7 @@ function mealHTML(p, sl, me) {
 function workloadHTML(p, slots) {
   const h = household(), w = H.workload(p, slots, allDishes(), h, selDate), id = 'workload-' + slots.join('');
   if (!slots.some(sl => H.attendees(p, sl, h).length)) return '';
-  const head = w.minutes === null ? 'timing needs review' : (w.upperBound ? 'up to ~' : '~') + w.minutes + ' min hands-on' + (w.startBy ? ' · start cooking by ' + w.startBy : '');
+  const head = w.minutes === null ? 'time not estimated yet' : (w.upperBound ? 'up to ~' : '~') + w.minutes + ' min hands-on' + (w.startBy ? ' · start cooking by ' + w.startBy : '');
   return '<details class="wl" id="' + id + '"><summary>' + h.cooks + (h.cooks === 1 ? ' cook' : ' cooks') + ' · ' + esc(head) + '</summary>' +
     (w.ahead.length ? '<p><b>Start ahead</b></p>' + w.ahead.map(a => '<p>' + esc(a.title) + ': ' + esc(a.text) + ' Start by <b>' + esc(a.startBy) + '</b> (' + a.hours[0] + (a.hours[1] !== a.hours[0] ? '–' + a.hours[1] : '') + ' h before cooking; at the latest ' + esc(a.latest) + ').</p>').join('') : '') +
     '<p class="small">' + esc(w.basis) + '</p>' +

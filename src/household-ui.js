@@ -469,7 +469,7 @@ function mealHTML(p, sl, me) {
 function workloadHTML(p, slots) {
   const h = household(), w = H.workload(p, slots, allDishes(), h, selDate), id = 'workload-' + slots.join('');
   if (!slots.some(sl => H.attendees(p, sl, h).length)) return '';
-  const head = w.minutes === null ? 'timing needs review' : (w.upperBound ? 'up to ~' : '~') + w.minutes + ' min hands-on' + (w.startBy ? ' · start cooking by ' + w.startBy : '');
+  const head = w.minutes === null ? 'time not estimated yet' : (w.upperBound ? 'up to ~' : '~') + w.minutes + ' min hands-on' + (w.startBy ? ' · start cooking by ' + w.startBy : '');
   return '<details class="wl" id="' + id + '"><summary>' + h.cooks + (h.cooks === 1 ? ' cook' : ' cooks') + ' · ' + esc(head) + '</summary>' +
     (w.ahead.length ? '<p><b>Start ahead</b></p>' + w.ahead.map(a => '<p>' + esc(a.title) + ': ' + esc(a.text) + ' Start by <b>' + esc(a.startBy) + '</b> (' + a.hours[0] + (a.hours[1] !== a.hours[0] ? '–' + a.hours[1] : '') + ' h before cooking; at the latest ' + esc(a.latest) + ').</p>').join('') : '') +
     '<p class="small">' + esc(w.basis) + '</p>' +
