@@ -448,7 +448,7 @@ for w in WORLD + GAP:
          "minutes": mins, "serving": w["serving"], "servingLabel": w["serving"], "uses": w["uses"],
          "keeps": w["keeps"], "oil": "", "intro": w["intro"], "ingredients": groups, "steps": w["steps"],
          "tips": [{"title": a, "text": b} for a, b in w.get("tips", [])], "var": w.get("var", []), "cues": [],
-         "why": "", "serve": w.get("serve", ""), "note": "", "batch": False, "yield": y, "needs": needs,
+         "why": "", "links": w.get("links", []), "serve": w.get("serve", ""), "note": "", "batch": False, "yield": y, "needs": needs,
          "tags": tags, "nutr": rounded(scaled(tot, 1 / y))}
     r["strict"] = [n for n in needs if n not in SOFT]
     recipes.append(r)

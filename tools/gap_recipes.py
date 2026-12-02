@@ -403,3 +403,33 @@ GAP = [
                           "the rest of the milk; saves about 15 minutes."),
                ("Less sweet", "60 g sugar is enough with sweet winter carrots.")]),
 ]
+
+# Free versions of these dishes published online by the cookbook authors (or their publishers) and by well-known
+# Indian recipe sites. Shown under "Recipe review and sources" so you can compare methods. Links only: no text
+# from these pages is copied into the app.
+CHECKED = "2026-12-02"
+LINKS = {
+    "masala-chai": [("Dishoom: Masala chai (official recipe)", "https://www.dishoom.com/journal/recipes/masala-chai/",
+                     "The Dishoom cookbook's own chai, published free on dishoom.com; more spices, longer brew.")],
+    "dal-makhani": [("Dishoom: House black daal (book recipe, via Foodism)", "https://foodism.co.uk/recipes/dishoom-black-daal",
+                     "Dishoom's signature dal from their cookbook; a 4–5 hour stovetop version without rajma."),
+                    ("Meera Sodha: Black dal makhani (extract from Made in India)",
+                     "https://uk.news.yahoo.com/meera-sodhas-black-dal-makhani-070008779.html",
+                     "Published extract from Made in India; a home-kitchen version.")],
+    "kadai-paneer": [("Dassana Amit: Kadai paneer", "https://www.vegrecipesofindia.com/kadai-paneer-recipe-kadai-paneer/",
+                      "Restaurant-style semi-dry version with a freshly ground kadai masala; uses more oil.")],
+    "baingan-bharta": [("Dassana Amit: Baingan bharta", "https://www.vegrecipesofindia.com/baingan-bharta-recipe/",
+                        "Family-style Punjabi bharta with step photos of flame-roasting."),
+                       ("Swasthi: Baingan bharta", "https://www.indianhealthyrecipes.com/baingan-bharta",
+                        "Three ways to roast the brinjal, including stovetop and air fryer.")],
+    "gajar-halwa": [("Dassana Amit: Gajar ka halwa", "https://www.vegrecipesofindia.com/gajar-halwa-recipe-gajar-ka-halwa/",
+                     "Traditional milk method plus khoya, condensed-milk and pressure-cooker shortcuts.")],
+    "kadhi-pakora": [("Hebbars Kitchen: Kadhi pakora", "https://hebbarskitchen.com/kadhi-pakora-recipe-punjabi-kadhi-recipe/",
+                      "Punjabi kadhi with deep-fried besan pakoras; video included.")],
+    "instant-rava-idli": [("Hebbars Kitchen: Rava idli", "https://hebbarskitchen.com/rava-idli-recipe-instant-semolina-idli/",
+                           "MTR-style instant rava idli with a video; same no-ferment method.")],
+    "tomato-rasam": [("Hebbars Kitchen: Tomato rasam in the cooker", "https://hebbarskitchen.com/rasam-recipe-easy-tomato-rasam-recipe/",
+                      "Udupi-style tomato saaru with a homemade rasam powder; video included.")],
+}
+for _g in GAP:
+    _g["links"] = [{"title": t, "url": u, "checked": CHECKED, "scope": s} for t, u, s in LINKS.get(_g["id"], [])]

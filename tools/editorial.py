@@ -42,14 +42,14 @@ def enrich(recipes):
             r["methodSteps"] = [{"id": f"step-{i+1}", "instruction": text} for i,text in enumerate(r["steps"])]
             continue
         r["review"] = {"status": "Needs cooking validation", "version": 1, "kitchenTested": False}
-        r["sources"] = []
+        r["sources"] = list(r.pop("links", []))  # links to free versions of the dish, if any
         r["dependencies"] = DEPENDENCIES.get(r["id"], [])
         r["methodSteps"] = [{"id": f"step-{i+1}", "instruction": text} for i,text in enumerate(r["steps"])]
         if r["id"] in PILOT:
             wait, prerequisites, sources, note = PILOT[r["id"]]
             r["timing"] = {"cookMinutes": [r["minutes"],r["minutes"]], "prerequisiteMinutes": wait,
                            "prerequisites": prerequisites, "basis": "Existing recipe estimate; not measured", "note": note}
-            r["sources"] = [SOURCES[k] for k in sources]
+            r["sources"] = r["sources"] + [SOURCES[k] for k in sources]
             r["review"]["status"] = "Preparation pilot · not kitchen-tested"
         else:
             # Unknown raw-start time must not become a confident quick-filter match.
