@@ -433,7 +433,10 @@ function whoHTML(p, sl) {
     const a = p.attendance?.[sl]?.[m.id] || { eating: true, portions: 1, time: H.times[sl] };
     return '<div class="member-row"><span class="mr-n">' + esc(shortName(m.name)) + '</span><label>Portions <select aria-label="' + esc(SLOT[sl] + ' portions for ' + m.name) + '" data-portion="' + sl + '|' + m.id + '">' + [0.5, 1, 1.5, 2].map(n => '<option value="' + n + '"' + (a.portions === n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label><label>Eats at <input type="time" aria-label="' + esc(SLOT[sl] + ' time for ' + m.name) + '" data-mealtime="' + sl + '|' + m.id + '" value="' + esc(a.time || H.times[sl]) + '"></label></div>';
   }).join('');
-  return '<div class="who" role="group" aria-label="Who is eating ' + SLOT[sl].toLowerCase() + '">' + chips + '</div><details class="pt" id="pt-' + sl + '"><summary>Portions and eating times</summary>' + rows + '</details>';
+  const eatingN = h.members.filter(m => (p.attendance?.[sl]?.[m.id] || { eating: true }).eating).length;
+  const open = document.getElementById('who-box-' + sl)?.open ? ' open' : '';
+  return '<details class="who-box" id="who-box-' + sl + '"' + open + '><summary>Eating: ' + (eatingN === h.members.length ? 'everyone (' + eatingN + ')' : eatingN + ' of ' + h.members.length) + ' <span class="muted small">change</span></summary>' +
+    '<div class="who" role="group" aria-label="Who is eating ' + SLOT[sl].toLowerCase() + '">' + chips + '</div><details class="pt" id="pt-' + sl + '"><summary>Portions and eating times</summary>' + rows + '</details></details>';
 }
 function recipientsHTML(p, sl, r, label) {
   const h = household(), eligible = H.attendees(p, sl, h).filter(m => H.compatible(m, r)), ids = H.recipients(p, sl, r, h).map(m => m.id);
@@ -452,19 +455,20 @@ function dishHTML(p, sl, id, k, i) {
     (main ? '<button type="button" class="x pin" data-pin="' + sl + '|' + i + '" aria-pressed="' + pinned + '" aria-label="' + (pinned ? 'Unpin ' : 'Pin ') + esc(r.title) + (pinned ? '' : ' to this day') + '" title="' + (pinned ? 'Pinned: variety and cooking-mode changes leave it here' : 'Pin to this day') + '">📌</button>' : '') +
     '<button type="button" class="x" data-swap="' + sl + '|' + i + '" aria-label="Swap ' + esc(r.title) + ' for another dish" title="Swap">⟳</button><button type="button" class="x" data-rm="' + sl + '|' + i + '" aria-label="Remove ' + esc(r.title) + '" title="Remove">×</button></div></li>';
 }
+const editingMeals = new Set();   // meals whose dish controls (− + 📌 ⟳ ×, add, shuffle) are showing
 function mealHTML(p, sl, me) {
   const h = household(), attending = H.attendees(p, sl, h), rows = p.m[sl] || [], on = eaten(selDate, sl);
   const g = Math.round(H.personNutrition(p, sl, me.id, allDishes(), h).p || 0);
   const covered = m => rows.some(([id, k]) => dish(id) && isMain(dish(id), sl) && H.recipients(p, sl, dish(id), h).some(x => x.id === m.id));
   const uncovered = rows.length ? attending.filter(m => !covered(m)) : [];
   const fromLunch = sl === 'd' && linkedDinner(p);
-  return '<div class="meal"><div class="meal-h"><input type="checkbox" id="eat-' + sl + '" data-eat="' + sl + '"' + (on ? ' checked' : '') + ' aria-label="' + SLOT[sl] + ' eaten"><span class="slot">' + SLOT[sl] + '</span><span class="g">' + (attending.some(m => m.id === me.id) ? '~' + g + ' g protein · ' + esc(shortName(me.name)) : attending.length + ' eating') + '</span></div>' +
+  return '<div class="meal' + (editingMeals.has(sl) ? ' editing' : '') + '"><div class="meal-h"><input type="checkbox" id="eat-' + sl + '" data-eat="' + sl + '"' + (on ? ' checked' : '') + ' aria-label="' + SLOT[sl] + ' eaten"><span class="slot">' + SLOT[sl] + '</span><span class="g">' + (attending.some(m => m.id === me.id) ? '~' + g + ' g protein · ' + esc(shortName(me.name)) : attending.length + ' eating') + '</span></div>' +
     whoHTML(p, sl) +
     (fromLunch ? '<p class="link-line">Same pot as lunch: cooked once in the morning, so its servings are in the morning cooking amounts. Changes to lunch apply here too.</p>' : '') +
     (!attending.length ? '<p class="small">Nobody is eating this meal, so nothing is cooked for it.</p>' :
       (rows.length ? '<ul class="dishes">' + rows.map(([id, k], i) => dishHTML(p, sl, id, k, i)).join('') + '</ul>' : '<p class="small">Nothing planned.</p>') +
       (uncovered.length ? '<p class="warn-line">No main dish for ' + uncovered.map(m => esc(shortName(m.name))).join(', ') + '. Shuffle or add one.</p>' : '') +
-      '<div class="meal-acts"><button type="button" class="btn sm" data-add="' + sl + '">+ Add</button><button type="button" class="btn sm" data-shuffle="' + sl + '">Shuffle</button></div>') + '</div>';
+      '<div class="meal-acts"><button type="button" class="btn sm edit-toggle" data-edit-meal="' + sl + '" aria-pressed="' + editingMeals.has(sl) + '">' + (editingMeals.has(sl) ? 'Done' : 'Edit dishes') + '</button><button type="button" class="btn sm" data-add="' + sl + '">+ Add</button><button type="button" class="btn sm" data-shuffle="' + sl + '">Shuffle</button></div>') + '</div>';
 }
 function workloadHTML(p, slots) {
   const h = household(), w = H.workload(p, slots, allDishes(), h, selDate), id = 'workload-' + slots.join('');
@@ -492,9 +496,11 @@ function dayPanelHTML(p, ds) {
   const per = m => { const n = {}; SLOTS.forEach(sl => Object.entries(H.personNutrition(p, sl, m.id, allDishes(), h)).forEach(([k, x]) => n[k] = (n[k] || 0) + x)); return n; };
   const ppl = h.members.map(m => { const n = per(m); return '<button type="button" class="pp" data-view-person="' + m.id + '" aria-pressed="' + (m.id === view.id) + '"><i class="dd d-' + m.diet + '" aria-hidden="true"></i><b>' + esc(shortName(m.name)) + '</b><span>' + Math.round(n.kcal || 0) + ' kcal · ' + Math.round(n.p || 0) + ' g</span></button>'; }).join('');
   const t = nsum([[per(view), 1]]);
-  return '<div class="ppl" role="group" aria-label="Whose nutrition to show">' + ppl + '</div>' +
+  const open = document.getElementById('nutri-box')?.open ? ' open' : '';
+  return '<details class="nutri-box" id="nutri-box"' + open + '><summary>Nutrition for ' + (ds === todayStr() ? 'today' : esc(fmtDay(parseYmd(ds)))) + ' <span class="muted small">' + Math.round(t.kcal || 0) + ' kcal · ' + Math.round(t.p || 0) + ' g protein · ' + esc(shortName(view.name)) + '</span></summary>' +
+    '<div class="ppl" role="group" aria-label="Whose nutrition to show">' + ppl + '</div>' +
     nutriHTML(t, 'Planned for ' + (ds === todayStr() ? 'today' : fmtDay(parseYmd(ds))) + ' · ' + view.name, true) +
-    (view.id !== me.id ? '<p class="small">Percentages use the targets in Me, which are set for ' + esc(me.name) + '. ' + esc(view.name) + '’s needs may differ.</p>' : '');
+    (view.id !== me.id ? '<p class="small">Percentages use the targets in Me, which are set for ' + esc(me.name) + '. ' + esc(view.name) + '’s needs may differ.</p>' : '') + '</details>';
 }
 
 /* ---------- Today ---------- */
@@ -532,7 +538,7 @@ function renderToday() {
   const night = nightBefore(selDate), counts = h.members.reduce((o, m) => (o[m.diet] = (o[m.diet] || 0) + 1, o), {});
   $('#kot').innerHTML = '<div class="kot-head"><span>Kitchen order · ' + esc(fmtDay(date)) + '</span>' + (selDate === todayStr() ? '<span class="stamp">Today</span>' : '') + '</div>' +
     '<p class="kot-title">' + esc(date.toLocaleDateString('en-IN', { weekday: 'long' })) + '</p>' +
-    '<p class="kot-sub">' + ['', 'Cooking once: quick breakfast, one pot for lunch and dinner', 'Cooking twice: quick breakfast and a packable lunch in the morning, dinner fresh', 'Cooking three times: everything fresh'][p.s] + ' · ' + h.members.length + ' people (' + ['veg', 'egg', 'nonveg'].filter(d => counts[d]).map(d => counts[d] + ' ' + { veg: 'veg', egg: 'egg', nonveg: 'non-veg' }[d]).join(', ') + ') · ' + (S.plan[selDate] && !S.plan[selDate].auto ? 'your plan' : 'default menu') + '. Tap names to mark who is eating.</p>' +
+    '<p class="kot-sub">' + ['', 'Cooking once: quick breakfast, one pot for lunch and dinner', 'Cooking twice: quick breakfast and a packable lunch in the morning, dinner fresh', 'Cooking three times: everything fresh'][p.s] + ' · ' + h.members.length + ' people (' + ['veg', 'egg', 'nonveg'].filter(d => counts[d]).map(d => counts[d] + ' ' + { veg: 'veg', egg: 'egg', nonveg: 'non-veg' }[d]).join(', ') + ') · ' + (S.plan[selDate] && !S.plan[selDate].auto ? 'your plan' : 'default menu') + '.</p>' +
     varietyLineHTML(selDate, p) +
     sessions +
     '<div class="kot-foot"><span class="mono"><b>Protein</b>~' + Math.round(eat.p) + ' eaten of ~' + Math.round(plan.p) + ' g planned for ' + esc(shortName(me.name)) + ' (target ' + target('p') + ' g)</span>' +

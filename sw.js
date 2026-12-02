@@ -2,9 +2,9 @@
    The app is one HTML file, so caching it (plus the icons and fonts) makes the whole app work offline.
    Pages: network first, falling back to the cache, so you get updates when online and the last copy offline.
    Icons and fonts: cache first. */
-const VERSION = "kfz-14c926e005";
+const VERSION = "kfz-dd04adfb29";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png",
-  "./icons/maskable-512.png", "./icons/icon-180.png", "./icons/icon-32.png"];
+  "./icons/maskable-512.png", "./icons/icon-180.png", "./icons/icon-32.png", "./fonts/AtkinsonHyperlegibleNext.woff"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

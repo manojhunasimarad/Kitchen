@@ -13,16 +13,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kitchen">
 <script>(function () { try { var t = localStorage.getItem("kfz.theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Mobile-first: one column up to 960px, a sticky scrolling tab bar, dialogs go full screen on phones. */
 :root {
   --bg: #e8ecec; --surface: #fbfcfb; --ink: #172024; --muted: #56636a; --line: #ccd5d8;
   --accent: #9a5b00; --accent-fill: #f0b43a; --done: #2a7649; --low: #9c6200; --out: #b3372a; --paper: #fffdf6;
   --strong: #172024; --on-strong: #fbfcfb; --veg: #2a7649; --egg: #c58a00; --nonveg: #b3372a;
-  --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
-  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light;
 }
@@ -524,6 +522,29 @@ label.who-chip input { width: 16px; height: 16px; }
 .ai-row{display:flex;gap:8px;justify-content:space-between;margin-top:6px}.ai-photo{cursor:pointer}.ai-found .toggle{display:block;margin:4px 0}
 .ai-ctx{margin:4px 0}.linkish{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
 .ai-setup input{width:100%;box-sizing:border-box;margin:6px 0;padding:8px}
+
+/* ===== Review pass, Dec 2026: one self-hosted font, calmer Today ===== */
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fonts/AtkinsonHyperlegibleNext.woff") format("woff"); font-weight: 200 800; font-style: normal; font-display: swap; }
+.eyebrow, .lbl-s, .tag { font-family: var(--font-body); }
+.eyebrow { font-size: 12px; }
+.lbl-s { font-size: 13px; }
+.tag { font-size: 12px; }
+.small { font-size: 14px; }
+@media (max-width: 959px) { .top .meters .meter:nth-child(n+2) { display: none; } .top .meters { grid-template-columns: 1fr; } }
+details.plan-opts { margin: 8px 0; }
+details.plan-opts > summary, details.nutri-box > summary, details.adv-more > summary { cursor: pointer; font-weight: 700; padding: 10px 0; min-height: 44px; }
+details.plan-opts > summary .muted, details.nutri-box > summary .muted { font-weight: 400; margin-left: 6px; }
+details.how { margin: 4px 0 0; }
+details.how > summary { cursor: pointer; color: var(--accent, #b4561d); font-weight: 700; font-size: 14px; padding: 6px 0; }
+.adv-task .safety { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; }
+.meal:not(.editing) .hd-c, .meal:not(.editing) [data-add], .meal:not(.editing) [data-shuffle] { display: none; }
+.meal-acts .edit-toggle[aria-pressed="true"] { font-weight: 800; }
+.hd-c button, .x { min-width: 40px; min-height: 40px; }
+details > summary { min-height: 40px; box-sizing: border-box; padding-top: 6px; padding-bottom: 6px; }
+input[type="checkbox"] { width: 22px; height: 22px; }
+details.who-box { margin: 4px 0; }
+details.who-box > summary { cursor: pointer; font-size: 14px; font-weight: 700; padding: 6px 0; min-height: 36px; }
+details.who-box > summary .muted { font-weight: 400; text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -560,6 +581,7 @@ label.who-chip input { width: 16px; height: 16px; }
 
   <section class="panel" id="panel-today" role="tabpanel" aria-labelledby="tab-today" hidden>
     <div class="dates" id="dates"></div>
+    <details class="plan-opts" id="plan-opts"><summary>Plan options <span class="muted small">who you cook for, and how often</span></summary>
     <div class="toolbar">
       <span class="toolbar" style="gap:8px"><span class="lbl-s">Cooking for</span>
       <span class="seg" role="group" aria-label="When you are cooking" id="seg-when">
@@ -570,6 +592,7 @@ label.who-chip input { width: 16px; height: 16px; }
         <button type="button" data-sess="1">Once</button><button type="button" data-sess="2">Twice</button><button type="button" data-sess="3">3 times</button>
       </span><button type="button" class="btn sm" id="sess-usual" hidden></button></span>
     </div>
+    </details>
     <p class="plan-note" id="plan-note" role="status" hidden></p>
     <div id="check-card"></div>
     <div id="prep-card"></div>
@@ -1735,7 +1758,10 @@ function whoHTML(p, sl) {
     const a = p.attendance?.[sl]?.[m.id] || { eating: true, portions: 1, time: H.times[sl] };
     return '<div class="member-row"><span class="mr-n">' + esc(shortName(m.name)) + '</span><label>Portions <select aria-label="' + esc(SLOT[sl] + ' portions for ' + m.name) + '" data-portion="' + sl + '|' + m.id + '">' + [0.5, 1, 1.5, 2].map(n => '<option value="' + n + '"' + (a.portions === n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label><label>Eats at <input type="time" aria-label="' + esc(SLOT[sl] + ' time for ' + m.name) + '" data-mealtime="' + sl + '|' + m.id + '" value="' + esc(a.time || H.times[sl]) + '"></label></div>';
   }).join('');
-  return '<div class="who" role="group" aria-label="Who is eating ' + SLOT[sl].toLowerCase() + '">' + chips + '</div><details class="pt" id="pt-' + sl + '"><summary>Portions and eating times</summary>' + rows + '</details>';
+  const eatingN = h.members.filter(m => (p.attendance?.[sl]?.[m.id] || { eating: true }).eating).length;
+  const open = document.getElementById('who-box-' + sl)?.open ? ' open' : '';
+  return '<details class="who-box" id="who-box-' + sl + '"' + open + '><summary>Eating: ' + (eatingN === h.members.length ? 'everyone (' + eatingN + ')' : eatingN + ' of ' + h.members.length) + ' <span class="muted small">change</span></summary>' +
+    '<div class="who" role="group" aria-label="Who is eating ' + SLOT[sl].toLowerCase() + '">' + chips + '</div><details class="pt" id="pt-' + sl + '"><summary>Portions and eating times</summary>' + rows + '</details></details>';
 }
 function recipientsHTML(p, sl, r, label) {
   const h = household(), eligible = H.attendees(p, sl, h).filter(m => H.compatible(m, r)), ids = H.recipients(p, sl, r, h).map(m => m.id);
@@ -1754,19 +1780,20 @@ function dishHTML(p, sl, id, k, i) {
     (main ? '<button type="button" class="x pin" data-pin="' + sl + '|' + i + '" aria-pressed="' + pinned + '" aria-label="' + (pinned ? 'Unpin ' : 'Pin ') + esc(r.title) + (pinned ? '' : ' to this day') + '" title="' + (pinned ? 'Pinned: variety and cooking-mode changes leave it here' : 'Pin to this day') + '">📌</button>' : '') +
     '<button type="button" class="x" data-swap="' + sl + '|' + i + '" aria-label="Swap ' + esc(r.title) + ' for another dish" title="Swap">⟳</button><button type="button" class="x" data-rm="' + sl + '|' + i + '" aria-label="Remove ' + esc(r.title) + '" title="Remove">×</button></div></li>';
 }
+const editingMeals = new Set();   // meals whose dish controls (− + 📌 ⟳ ×, add, shuffle) are showing
 function mealHTML(p, sl, me) {
   const h = household(), attending = H.attendees(p, sl, h), rows = p.m[sl] || [], on = eaten(selDate, sl);
   const g = Math.round(H.personNutrition(p, sl, me.id, allDishes(), h).p || 0);
   const covered = m => rows.some(([id, k]) => dish(id) && isMain(dish(id), sl) && H.recipients(p, sl, dish(id), h).some(x => x.id === m.id));
   const uncovered = rows.length ? attending.filter(m => !covered(m)) : [];
   const fromLunch = sl === 'd' && linkedDinner(p);
-  return '<div class="meal"><div class="meal-h"><input type="checkbox" id="eat-' + sl + '" data-eat="' + sl + '"' + (on ? ' checked' : '') + ' aria-label="' + SLOT[sl] + ' eaten"><span class="slot">' + SLOT[sl] + '</span><span class="g">' + (attending.some(m => m.id === me.id) ? '~' + g + ' g protein · ' + esc(shortName(me.name)) : attending.length + ' eating') + '</span></div>' +
+  return '<div class="meal' + (editingMeals.has(sl) ? ' editing' : '') + '"><div class="meal-h"><input type="checkbox" id="eat-' + sl + '" data-eat="' + sl + '"' + (on ? ' checked' : '') + ' aria-label="' + SLOT[sl] + ' eaten"><span class="slot">' + SLOT[sl] + '</span><span class="g">' + (attending.some(m => m.id === me.id) ? '~' + g + ' g protein · ' + esc(shortName(me.name)) : attending.length + ' eating') + '</span></div>' +
     whoHTML(p, sl) +
     (fromLunch ? '<p class="link-line">Same pot as lunch: cooked once in the morning, so its servings are in the morning cooking amounts. Changes to lunch apply here too.</p>' : '') +
     (!attending.length ? '<p class="small">Nobody is eating this meal, so nothing is cooked for it.</p>' :
       (rows.length ? '<ul class="dishes">' + rows.map(([id, k], i) => dishHTML(p, sl, id, k, i)).join('') + '</ul>' : '<p class="small">Nothing planned.</p>') +
       (uncovered.length ? '<p class="warn-line">No main dish for ' + uncovered.map(m => esc(shortName(m.name))).join(', ') + '. Shuffle or add one.</p>' : '') +
-      '<div class="meal-acts"><button type="button" class="btn sm" data-add="' + sl + '">+ Add</button><button type="button" class="btn sm" data-shuffle="' + sl + '">Shuffle</button></div>') + '</div>';
+      '<div class="meal-acts"><button type="button" class="btn sm edit-toggle" data-edit-meal="' + sl + '" aria-pressed="' + editingMeals.has(sl) + '">' + (editingMeals.has(sl) ? 'Done' : 'Edit dishes') + '</button><button type="button" class="btn sm" data-add="' + sl + '">+ Add</button><button type="button" class="btn sm" data-shuffle="' + sl + '">Shuffle</button></div>') + '</div>';
 }
 function workloadHTML(p, slots) {
   const h = household(), w = H.workload(p, slots, allDishes(), h, selDate), id = 'workload-' + slots.join('');
@@ -1794,9 +1821,11 @@ function dayPanelHTML(p, ds) {
   const per = m => { const n = {}; SLOTS.forEach(sl => Object.entries(H.personNutrition(p, sl, m.id, allDishes(), h)).forEach(([k, x]) => n[k] = (n[k] || 0) + x)); return n; };
   const ppl = h.members.map(m => { const n = per(m); return '<button type="button" class="pp" data-view-person="' + m.id + '" aria-pressed="' + (m.id === view.id) + '"><i class="dd d-' + m.diet + '" aria-hidden="true"></i><b>' + esc(shortName(m.name)) + '</b><span>' + Math.round(n.kcal || 0) + ' kcal · ' + Math.round(n.p || 0) + ' g</span></button>'; }).join('');
   const t = nsum([[per(view), 1]]);
-  return '<div class="ppl" role="group" aria-label="Whose nutrition to show">' + ppl + '</div>' +
+  const open = document.getElementById('nutri-box')?.open ? ' open' : '';
+  return '<details class="nutri-box" id="nutri-box"' + open + '><summary>Nutrition for ' + (ds === todayStr() ? 'today' : esc(fmtDay(parseYmd(ds)))) + ' <span class="muted small">' + Math.round(t.kcal || 0) + ' kcal · ' + Math.round(t.p || 0) + ' g protein · ' + esc(shortName(view.name)) + '</span></summary>' +
+    '<div class="ppl" role="group" aria-label="Whose nutrition to show">' + ppl + '</div>' +
     nutriHTML(t, 'Planned for ' + (ds === todayStr() ? 'today' : fmtDay(parseYmd(ds))) + ' · ' + view.name, true) +
-    (view.id !== me.id ? '<p class="small">Percentages use the targets in Me, which are set for ' + esc(me.name) + '. ' + esc(view.name) + '’s needs may differ.</p>' : '');
+    (view.id !== me.id ? '<p class="small">Percentages use the targets in Me, which are set for ' + esc(me.name) + '. ' + esc(view.name) + '’s needs may differ.</p>' : '') + '</details>';
 }
 
 /* ---------- Today ---------- */
@@ -1834,7 +1863,7 @@ function renderToday() {
   const night = nightBefore(selDate), counts = h.members.reduce((o, m) => (o[m.diet] = (o[m.diet] || 0) + 1, o), {});
   $('#kot').innerHTML = '<div class="kot-head"><span>Kitchen order · ' + esc(fmtDay(date)) + '</span>' + (selDate === todayStr() ? '<span class="stamp">Today</span>' : '') + '</div>' +
     '<p class="kot-title">' + esc(date.toLocaleDateString('en-IN', { weekday: 'long' })) + '</p>' +
-    '<p class="kot-sub">' + ['', 'Cooking once: quick breakfast, one pot for lunch and dinner', 'Cooking twice: quick breakfast and a packable lunch in the morning, dinner fresh', 'Cooking three times: everything fresh'][p.s] + ' · ' + h.members.length + ' people (' + ['veg', 'egg', 'nonveg'].filter(d => counts[d]).map(d => counts[d] + ' ' + { veg: 'veg', egg: 'egg', nonveg: 'non-veg' }[d]).join(', ') + ') · ' + (S.plan[selDate] && !S.plan[selDate].auto ? 'your plan' : 'default menu') + '. Tap names to mark who is eating.</p>' +
+    '<p class="kot-sub">' + ['', 'Cooking once: quick breakfast, one pot for lunch and dinner', 'Cooking twice: quick breakfast and a packable lunch in the morning, dinner fresh', 'Cooking three times: everything fresh'][p.s] + ' · ' + h.members.length + ' people (' + ['veg', 'egg', 'nonveg'].filter(d => counts[d]).map(d => counts[d] + ' ' + { veg: 'veg', egg: 'egg', nonveg: 'non-veg' }[d]).join(', ') + ') · ' + (S.plan[selDate] && !S.plan[selDate].auto ? 'your plan' : 'default menu') + '.</p>' +
     varietyLineHTML(selDate, p) +
     sessions +
     '<div class="kot-foot"><span class="mono"><b>Protein</b>~' + Math.round(eat.p) + ' eaten of ~' + Math.round(plan.p) + ' g planned for ' + esc(shortName(me.name)) + ' (target ' + target('p') + ' g)</span>' +
@@ -2307,6 +2336,12 @@ function fridgeSwitchHTML() {
     '<button type="button" data-fridge="off" aria-pressed="' + (off === "off") + '">Off</button></div>' +
     (on ? "" : '<p class="small warn">Fridge off' + (fridgeBackLabel() ? ", back " + esc(fridgeBackLabel()) : "") + ': marinate for at most 2 hours, cook close to eating, and no leftovers.</p>') + "</div>";
 }
+// A prep note mixes a safety warning with the method. The warning stays visible in one short line; the method
+// (how to rinse, the quick-soak fallback…) opens with "How".
+const SAFETY_RE = /\b(upset|unsafe|toxic|poison|danger|severe|food poisoning|never|must|raw meat|bacteria|spoil)/i;
+const noteParts = note => { const s = String(note || "").split(/(?<=[.!?])\s+/).filter(Boolean); return { safe: s.filter(x => SAFETY_RE.test(x)), rest: s.filter(x => !SAFETY_RE.test(x)) }; };
+function noteSafety(note) { const p = noteParts(note); return p.safe.length ? '<span class="safety warn">⚠ ' + esc(p.safe.join(" ")) + "</span>" : ""; }
+function noteHow(note) { const p = noteParts(note); return p.rest.length ? '<details class="how"><summary>How</summary><p class="small">' + esc(p.rest.join(" ")) + "</p></details>" : ""; }
 function taskHTML(t, now) {
   const done = advDone(t), meal = (t.ds === todayStr() ? "today’s " : DAYS[dayIdx(parseYmd(t.ds))] + " ") + SLOT[t.sl].toLowerCase();
   let when;
@@ -2317,7 +2352,7 @@ function taskHTML(t, now) {
     '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(calLink(t.s.at, t.what, t.r ? t.r.title : "Kitchen")) + '">⏰ Calendar</a>') : "";
   const late = t.s.state === "late" && !done ? '<p class="small">' + esc(t.t.quick || t.t.noQuick || "Too late for this step now: swap the dish or move it to a later meal.") + '</p><div class="actbar"><button type="button" class="btn sm" data-adv-swap="' + t.ds + "|" + t.sl + "|" + (t.idx ?? -1) + '">Swap ' + esc(t.r ? t.r.title : "dish") + "</button></div>" : "";
   return '<li class="adv-task' + (done ? " done" : "") + (t.s.state === "late" && !done ? " late" : "") + '"><label class="step-check"><input type="checkbox" data-adv-done="' + esc(t.key) + '"' + (done ? " checked" : "") + '><span><b>' + esc(t.what) + "</b> " +
-    '<span class="small">For ' + esc(meal) + (t.r ? " · " + '<button type="button" class="linkish" data-open="' + t.id + '">' + esc(t.r.title) + "</button>" : "") + "</span><br>" + when + (t.s.long && !done ? '<br><span class="small">That makes a slightly longer soak than the recipe’s limit: change the water once when you wake up.</span>' : "") + (t.t.note && !done && (t.t.kind !== "marinate" || !t.fridge) ? '<br><span class="small">' + esc(t.t.note) + "</span>" : "") + "</span></label>" + alarm + late + "</li>";
+    '<span class="small">For ' + esc(meal) + (t.r ? " · " + '<button type="button" class="linkish" data-open="' + t.id + '">' + esc(t.r.title) + "</button>" : "") + "</span><br>" + when + (t.s.long && !done ? '<br><span class="small">That makes a slightly longer soak than the recipe’s limit: change the water once when you wake up.</span>' : "") + noteSafety(t.t.note && !done && (t.t.kind !== "marinate" || !t.fridge) ? t.t.note : "") + "</span></label>" + noteHow(t.t.note && !done && (t.t.kind !== "marinate" || !t.fridge) ? t.t.note : "") + alarm + late + "</li>";
 }
 function calLink(at, text, title) {
   const f = x => x.getFullYear() + String(x.getMonth() + 1).padStart(2, "0") + String(x.getDate()).padStart(2, "0") + "T" + String(x.getHours()).padStart(2, "0") + String(x.getMinutes()).padStart(2, "0") + "00";
@@ -2330,7 +2365,8 @@ function prepCardHTML() {
   const lateN = soon.filter(t => t.s.state === "late" && !advDone(t)).length;
   return '<section class="prep-card' + (lateN ? " has-late" : "") + '" aria-label="Prep ahead"><div class="prep-h"><h3>Prep ahead</h3><span class="small">' +
     (soon.length ? soon.filter(t => !advDone(t)).length + " to do in the next 36 hours" : "Nothing to soak or marinate in the next 36 hours") + "</span></div>" +
-    (soon.length ? '<ul class="plain adv-list">' + soon.map(t => taskHTML(t, now)).join("") + "</ul>" : "") +
+    (soon.length ? '<ul class="plain adv-list">' + soon.slice(0, 3).map(t => taskHTML(t, now)).join("") + "</ul>" : "") +
+    (soon.length > 3 ? '<details class="adv-more" id="adv-more"' + (document.getElementById("adv-more")?.open ? " open" : "") + '><summary>' + (soon.length - 3) + ' more in the next 36 hours</summary><ul class="plain adv-list">' + soon.slice(3).map(t => taskHTML(t, now)).join("") + "</ul></details>" : "") +
     (later.length ? '<details class="recipe-details"><summary>Later this week (' + later.length + ")</summary><ul class=\"plain adv-list\">" + later.map(t => taskHTML(t, now)).join("") + "</ul></details>" : "") +
     fridgeSwitchHTML() +
     '<details class="recipe-details" id="batch-prep"><summary>Batch and prep ideas</summary>' + batchHTML(now) + "</details></section>";
@@ -3355,6 +3391,7 @@ document.addEventListener("click", e => {
   if (c("#theme-btn")) { const order = ["auto", "light", "dark"]; applyTheme(order[(order.indexOf(themeNow()) + 1) % 3]); return; }
   if ((el = c("[data-attend-toggle]"))) { const [sl, id] = el.dataset.attendToggle.split("|"); toggleAttendance(sl, id); return; }
   if ((el = c("[data-swap]"))) { const [sl, i] = el.dataset.swap.split("|"); swapDish(sl, +i); return; }
+  if ((el = c("[data-edit-meal]"))) { const sl = el.dataset.editMeal, on = !editingMeals.has(sl); if (on) editingMeals.add(sl); else editingMeals.delete(sl); const m = el.closest(".meal"); if (m) m.classList.toggle("editing", on); el.setAttribute("aria-pressed", String(on)); el.textContent = on ? "Done" : "Edit dishes"; return; }
   if ((el = c("[data-view-person]"))) { viewPerson = el.dataset.viewPerson; $("#day-nutri").innerHTML = dayPanelHTML(planOf(selDate), selDate); return; }
   if ((el=c('[data-hh-open]'))) {const [sl,id]=el.dataset.hhOpen.split('|'),p=planOf(selDate),r=dish(id),k=(p.m[sl]||[]).find(x=>x[0]===id)?.[1]||1,n=mealServings(p,sl,r,k);if(!n)return;openRecipe(id);dlgServ=n;openRecipe(id,true);$('#dlg-slot').value=sl;$('#dlg-date').value=selDate;return;}
   if (c("#r-clear")) { ["r-q","r-cuis","r-course","r-diet","r-app","r-sort","r-time"].forEach(id => $("#"+id).value=""); $("#r-hide").checked=false; renderRecipes(); return; }

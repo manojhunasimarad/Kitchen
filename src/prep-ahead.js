@@ -195,6 +195,12 @@ function fridgeSwitchHTML() {
     '<button type="button" data-fridge="off" aria-pressed="' + (off === "off") + '">Off</button></div>' +
     (on ? "" : '<p class="small warn">Fridge off' + (fridgeBackLabel() ? ", back " + esc(fridgeBackLabel()) : "") + ': marinate for at most 2 hours, cook close to eating, and no leftovers.</p>') + "</div>";
 }
+// A prep note mixes a safety warning with the method. The warning stays visible in one short line; the method
+// (how to rinse, the quick-soak fallback…) opens with "How".
+const SAFETY_RE = /\b(upset|unsafe|toxic|poison|danger|severe|food poisoning|never|must|raw meat|bacteria|spoil)/i;
+const noteParts = note => { const s = String(note || "").split(/(?<=[.!?])\s+/).filter(Boolean); return { safe: s.filter(x => SAFETY_RE.test(x)), rest: s.filter(x => !SAFETY_RE.test(x)) }; };
+function noteSafety(note) { const p = noteParts(note); return p.safe.length ? '<span class="safety warn">⚠ ' + esc(p.safe.join(" ")) + "</span>" : ""; }
+function noteHow(note) { const p = noteParts(note); return p.rest.length ? '<details class="how"><summary>How</summary><p class="small">' + esc(p.rest.join(" ")) + "</p></details>" : ""; }
 function taskHTML(t, now) {
   const done = advDone(t), meal = (t.ds === todayStr() ? "today’s " : DAYS[dayIdx(parseYmd(t.ds))] + " ") + SLOT[t.sl].toLowerCase();
   let when;
@@ -205,7 +211,7 @@ function taskHTML(t, now) {
     '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(calLink(t.s.at, t.what, t.r ? t.r.title : "Kitchen")) + '">⏰ Calendar</a>') : "";
   const late = t.s.state === "late" && !done ? '<p class="small">' + esc(t.t.quick || t.t.noQuick || "Too late for this step now: swap the dish or move it to a later meal.") + '</p><div class="actbar"><button type="button" class="btn sm" data-adv-swap="' + t.ds + "|" + t.sl + "|" + (t.idx ?? -1) + '">Swap ' + esc(t.r ? t.r.title : "dish") + "</button></div>" : "";
   return '<li class="adv-task' + (done ? " done" : "") + (t.s.state === "late" && !done ? " late" : "") + '"><label class="step-check"><input type="checkbox" data-adv-done="' + esc(t.key) + '"' + (done ? " checked" : "") + '><span><b>' + esc(t.what) + "</b> " +
-    '<span class="small">For ' + esc(meal) + (t.r ? " · " + '<button type="button" class="linkish" data-open="' + t.id + '">' + esc(t.r.title) + "</button>" : "") + "</span><br>" + when + (t.s.long && !done ? '<br><span class="small">That makes a slightly longer soak than the recipe’s limit: change the water once when you wake up.</span>' : "") + (t.t.note && !done && (t.t.kind !== "marinate" || !t.fridge) ? '<br><span class="small">' + esc(t.t.note) + "</span>" : "") + "</span></label>" + alarm + late + "</li>";
+    '<span class="small">For ' + esc(meal) + (t.r ? " · " + '<button type="button" class="linkish" data-open="' + t.id + '">' + esc(t.r.title) + "</button>" : "") + "</span><br>" + when + (t.s.long && !done ? '<br><span class="small">That makes a slightly longer soak than the recipe’s limit: change the water once when you wake up.</span>' : "") + noteSafety(t.t.note && !done && (t.t.kind !== "marinate" || !t.fridge) ? t.t.note : "") + "</span></label>" + noteHow(t.t.note && !done && (t.t.kind !== "marinate" || !t.fridge) ? t.t.note : "") + alarm + late + "</li>";
 }
 function calLink(at, text, title) {
   const f = x => x.getFullYear() + String(x.getMonth() + 1).padStart(2, "0") + String(x.getDate()).padStart(2, "0") + "T" + String(x.getHours()).padStart(2, "0") + String(x.getMinutes()).padStart(2, "0") + "00";
@@ -218,7 +224,8 @@ function prepCardHTML() {
   const lateN = soon.filter(t => t.s.state === "late" && !advDone(t)).length;
   return '<section class="prep-card' + (lateN ? " has-late" : "") + '" aria-label="Prep ahead"><div class="prep-h"><h3>Prep ahead</h3><span class="small">' +
     (soon.length ? soon.filter(t => !advDone(t)).length + " to do in the next 36 hours" : "Nothing to soak or marinate in the next 36 hours") + "</span></div>" +
-    (soon.length ? '<ul class="plain adv-list">' + soon.map(t => taskHTML(t, now)).join("") + "</ul>" : "") +
+    (soon.length ? '<ul class="plain adv-list">' + soon.slice(0, 3).map(t => taskHTML(t, now)).join("") + "</ul>" : "") +
+    (soon.length > 3 ? '<details class="adv-more" id="adv-more"' + (document.getElementById("adv-more")?.open ? " open" : "") + '><summary>' + (soon.length - 3) + ' more in the next 36 hours</summary><ul class="plain adv-list">' + soon.slice(3).map(t => taskHTML(t, now)).join("") + "</ul></details>" : "") +
     (later.length ? '<details class="recipe-details"><summary>Later this week (' + later.length + ")</summary><ul class=\"plain adv-list\">" + later.map(t => taskHTML(t, now)).join("") + "</ul></details>" : "") +
     fridgeSwitchHTML() +
     '<details class="recipe-details" id="batch-prep"><summary>Batch and prep ideas</summary>' + batchHTML(now) + "</details></section>";

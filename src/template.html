@@ -7,16 +7,14 @@
 <meta name="description" content="A personal cooking companion with recipes, preparation checklists, precise serving quantities and meal planning.">
 <!--PWA-->
 <script>(function () { try { var t = localStorage.getItem("kfz.theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Mobile-first: one column up to 960px, a sticky scrolling tab bar, dialogs go full screen on phones. */
 :root {
   --bg: #e8ecec; --surface: #fbfcfb; --ink: #172024; --muted: #56636a; --line: #ccd5d8;
   --accent: #9a5b00; --accent-fill: #f0b43a; --done: #2a7649; --low: #9c6200; --out: #b3372a; --paper: #fffdf6;
   --strong: #172024; --on-strong: #fbfcfb; --veg: #2a7649; --egg: #c58a00; --nonveg: #b3372a;
-  --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
-  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light;
 }
@@ -518,6 +516,29 @@ label.who-chip input { width: 16px; height: 16px; }
 .ai-row{display:flex;gap:8px;justify-content:space-between;margin-top:6px}.ai-photo{cursor:pointer}.ai-found .toggle{display:block;margin:4px 0}
 .ai-ctx{margin:4px 0}.linkish{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
 .ai-setup input{width:100%;box-sizing:border-box;margin:6px 0;padding:8px}
+
+/* ===== Review pass, Dec 2026: one self-hosted font, calmer Today ===== */
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fonts/AtkinsonHyperlegibleNext.woff") format("woff"); font-weight: 200 800; font-style: normal; font-display: swap; }
+.eyebrow, .lbl-s, .tag { font-family: var(--font-body); }
+.eyebrow { font-size: 12px; }
+.lbl-s { font-size: 13px; }
+.tag { font-size: 12px; }
+.small { font-size: 14px; }
+@media (max-width: 959px) { .top .meters .meter:nth-child(n+2) { display: none; } .top .meters { grid-template-columns: 1fr; } }
+details.plan-opts { margin: 8px 0; }
+details.plan-opts > summary, details.nutri-box > summary, details.adv-more > summary { cursor: pointer; font-weight: 700; padding: 10px 0; min-height: 44px; }
+details.plan-opts > summary .muted, details.nutri-box > summary .muted { font-weight: 400; margin-left: 6px; }
+details.how { margin: 4px 0 0; }
+details.how > summary { cursor: pointer; color: var(--accent, #b4561d); font-weight: 700; font-size: 14px; padding: 6px 0; }
+.adv-task .safety { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; }
+.meal:not(.editing) .hd-c, .meal:not(.editing) [data-add], .meal:not(.editing) [data-shuffle] { display: none; }
+.meal-acts .edit-toggle[aria-pressed="true"] { font-weight: 800; }
+.hd-c button, .x { min-width: 40px; min-height: 40px; }
+details > summary { min-height: 40px; box-sizing: border-box; padding-top: 6px; padding-bottom: 6px; }
+input[type="checkbox"] { width: 22px; height: 22px; }
+details.who-box { margin: 4px 0; }
+details.who-box > summary { cursor: pointer; font-size: 14px; font-weight: 700; padding: 6px 0; min-height: 36px; }
+details.who-box > summary .muted { font-weight: 400; text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -554,6 +575,7 @@ label.who-chip input { width: 16px; height: 16px; }
 
   <section class="panel" id="panel-today" role="tabpanel" aria-labelledby="tab-today" hidden>
     <div class="dates" id="dates"></div>
+    <details class="plan-opts" id="plan-opts"><summary>Plan options <span class="muted small">who you cook for, and how often</span></summary>
     <div class="toolbar">
       <span class="toolbar" style="gap:8px"><span class="lbl-s">Cooking for</span>
       <span class="seg" role="group" aria-label="When you are cooking" id="seg-when">
@@ -564,6 +586,7 @@ label.who-chip input { width: 16px; height: 16px; }
         <button type="button" data-sess="1">Once</button><button type="button" data-sess="2">Twice</button><button type="button" data-sess="3">3 times</button>
       </span><button type="button" class="btn sm" id="sess-usual" hidden></button></span>
     </div>
+    </details>
     <p class="plan-note" id="plan-note" role="status" hidden></p>
     <div id="check-card"></div>
     <div id="prep-card"></div>
@@ -1565,6 +1588,7 @@ document.addEventListener("click", e => {
   if (c("#theme-btn")) { const order = ["auto", "light", "dark"]; applyTheme(order[(order.indexOf(themeNow()) + 1) % 3]); return; }
   if ((el = c("[data-attend-toggle]"))) { const [sl, id] = el.dataset.attendToggle.split("|"); toggleAttendance(sl, id); return; }
   if ((el = c("[data-swap]"))) { const [sl, i] = el.dataset.swap.split("|"); swapDish(sl, +i); return; }
+  if ((el = c("[data-edit-meal]"))) { const sl = el.dataset.editMeal, on = !editingMeals.has(sl); if (on) editingMeals.add(sl); else editingMeals.delete(sl); const m = el.closest(".meal"); if (m) m.classList.toggle("editing", on); el.setAttribute("aria-pressed", String(on)); el.textContent = on ? "Done" : "Edit dishes"; return; }
   if ((el = c("[data-view-person]"))) { viewPerson = el.dataset.viewPerson; $("#day-nutri").innerHTML = dayPanelHTML(planOf(selDate), selDate); return; }
   if ((el=c('[data-hh-open]'))) {const [sl,id]=el.dataset.hhOpen.split('|'),p=planOf(selDate),r=dish(id),k=(p.m[sl]||[]).find(x=>x[0]===id)?.[1]||1,n=mealServings(p,sl,r,k);if(!n)return;openRecipe(id);dlgServ=n;openRecipe(id,true);$('#dlg-slot').value=sl;$('#dlg-date').value=selDate;return;}
   if (c("#r-clear")) { ["r-q","r-cuis","r-course","r-diet","r-app","r-sort","r-time"].forEach(id => $("#"+id).value=""); $("#r-hide").checked=false; renderRecipes(); return; }
