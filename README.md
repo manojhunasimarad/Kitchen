@@ -29,8 +29,18 @@ no overnight step. Each dish shows which main items you're out of (tap to order 
 recipes it relies on (Ginger Paste, Ghee, Whole Milk Solids…, with their pages), ☆ **Want to try** and **Cooked it**
 (synced with the rest of your data), and **Ask Claude**, which opens a chat to adapt the dish to your kitchen.
 
-The book is a published, copyrighted cookbook and this site is public, so the app keeps only an index: no ingredient
-lines, quantities, method or headnotes. Open your copy at the page shown for the recipe. Dishes needing beef, pork
+**Read it inside the app.** Tap *Add my PDF* once: your copy is saved on that device only (IndexedDB) and never
+uploaded or added to the website. Every dish then has **Open**, which shows its pages in a full-screen reader
+(‹ › or swipe to turn, A− A+ to resize) with Want to try, Cooked it, Ask Claude and the base recipes it uses one tap
+away. It works offline. Pages are drawn by pdf.js (`vendor/pdfjs`, Apache-2.0). Add the PDF on each device you use.
+
+**What the book teaches** (top of the Bookshelf) sums up the cooking principles in our own words, each linked to
+dishes and to your pantry: balancing the tastes, making pastes and blends ahead, the order things go into the pan,
+how far to brown onions, adding sour things after dal is soft, keeping curd from splitting, regional tadkas, reading
+an American cookbook in an Indian kitchen, and what to use instead of an oven.
+
+The book is a published, copyrighted cookbook and this site is public, so the app itself keeps only an index: no
+ingredient lines, quantities, method or headnotes. Dishes needing beef, pork
 or alcohol are left out under the food rules below; lamb dishes work with mutton. To rebuild the index, put the PDF
 in `books/660_Curries.pdf` (not committed) and run `python tools/book3_index.py`, then `tools/build_data.py` and
 `tools/build_page.py`. `tests/test_kitchen.py` checks that the index holds no recipe text.

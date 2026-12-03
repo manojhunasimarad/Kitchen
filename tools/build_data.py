@@ -713,7 +713,9 @@ data = {"recipes": recipes,
         "advance": json.loads((ROOT / "data" / "advance_prep.json").read_text(encoding="utf-8")),
         "batch": json.loads((ROOT / "data" / "batch_prep.json").read_text(encoding="utf-8")),
         # Book 3 (660 Curries): an index of your own copy (titles, pages, tags). No recipe text is stored.
-        "book3": json.loads((ROOT / "data" / "b3_index.json").read_text(encoding="utf-8"))}
+        "book3": {**json.loads((ROOT / "data" / "b3_index.json").read_text(encoding="utf-8")),
+                  # what the book teaches, in our own words, linked to its dishes
+                  **json.loads((ROOT / "data" / "b3_lessons.json").read_text(encoding="utf-8"))}}
 _ids = {r["id"] for r in recipes}
 assert set(data["advance"]["recipes"]) <= _ids, set(data["advance"]["recipes"]) - _ids
 json.dump(data, open(ROOT / "data" / "data.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, separators=(",", ":"))

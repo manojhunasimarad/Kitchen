@@ -202,7 +202,6 @@
     "curd"
    ],
    "flags": [
-    "oven",
     "overnight"
    ],
    "uses": []
@@ -523,9 +522,7 @@
    "main": [
     "potato"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -546,9 +543,7 @@
     "rice",
     "besan"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-red-chile-garlic-and-shallot-sauce",
     "b3-sweet-tart-tamarind-date-sauce"
@@ -679,7 +674,6 @@
     "jaggery"
    ],
    "flags": [
-    "oven",
     "overnight",
     "cooker"
    ],
@@ -699,9 +693,7 @@
     "kchana",
     "tamarind"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-fried-onion-paste",
     "b3-garlic-paste"
@@ -722,9 +714,7 @@
     "mustardoil",
     "jaggery"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -741,9 +731,7 @@
     "curd",
     "besan"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-garlic-paste",
     "b3-ghee"
@@ -764,9 +752,7 @@
     "besan",
     "jaggery"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-toasted-chickpea-flour"
    ]
@@ -784,9 +770,7 @@
     "potato",
     "peanuts"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -803,9 +787,7 @@
     "chanadal",
     "curd"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -825,9 +807,7 @@
     "rice",
     "jaggery"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -846,9 +826,7 @@
     "cashews",
     "jaggery"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -866,9 +844,7 @@
     "coconut",
     "curryleaves"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -889,9 +865,7 @@
     "rice",
     "besan"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -963,9 +937,7 @@
     "rice",
     "besan"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -985,9 +957,7 @@
     "curryleaves",
     "rice"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -1023,9 +993,7 @@
     "curryleaves",
     "rice"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -1278,9 +1246,7 @@
     "rice",
     "besan"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -1299,9 +1265,7 @@
     "curd",
     "rava"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-toasted-cumin-coriander-blend"
    ]
@@ -1342,9 +1306,7 @@
     "besan",
     "peanuts"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -1484,7 +1446,6 @@
     "rice"
    ],
    "flags": [
-    "oven",
     "overnight"
    ],
    "uses": []
@@ -1525,7 +1486,6 @@
     "peanuts"
    ],
    "flags": [
-    "oven",
     "overnight"
    ],
    "uses": []
@@ -1548,7 +1508,6 @@
     "curryleaves"
    ],
    "flags": [
-    "oven",
     "overnight"
    ],
    "uses": []
@@ -1585,9 +1544,7 @@
     "methi",
     "cashews"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -1605,7 +1562,6 @@
     "mustardoil"
    ],
    "flags": [
-    "oven",
     "overnight"
    ],
    "uses": [
@@ -1686,7 +1642,6 @@
     "curd"
    ],
    "flags": [
-    "oven",
     "overnight"
    ],
    "uses": [
@@ -1787,7 +1742,6 @@
     "curd"
    ],
    "flags": [
-    "oven",
     "overnight"
    ],
    "uses": []
@@ -1841,9 +1795,7 @@
     "chicken",
     "coconutmilk"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -2255,7 +2207,6 @@
     "curryleaves"
    ],
    "flags": [
-    "oven",
     "overnight"
    ],
    "uses": []
@@ -2680,7 +2631,6 @@
     "methi"
    ],
    "flags": [
-    "oven",
     "overnight"
    ],
    "uses": [
@@ -2987,7 +2937,6 @@
     "tamarind"
    ],
    "flags": [
-    "oven",
     "overnight"
    ],
    "uses": []
@@ -3041,7 +2990,6 @@
     "mustardoil"
    ],
    "flags": [
-    "oven",
     "overnight"
    ],
    "uses": []
@@ -3060,9 +3008,7 @@
     "coconut",
     "rice"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -3190,9 +3136,7 @@
     "coconutmilk",
     "curryleaves"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-garlic-paste",
     "b3-ginger-paste"
@@ -3903,9 +3847,7 @@
    "yield": "Makes 1¼ pounds",
    "diet": "veg",
    "main": [],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -4325,9 +4267,7 @@
     "cream",
     "curryleaves"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-ghee"
    ]
@@ -5739,9 +5679,7 @@
     "masoor",
     "coconut"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-ghee"
    ]
@@ -5782,9 +5720,7 @@
     "curryleaves",
     "jaggery"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-ghee"
    ]
@@ -5805,9 +5741,7 @@
     "rice",
     "besan"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -6067,7 +6001,6 @@
     "curryleaves"
    ],
    "flags": [
-    "oven",
     "cooker"
    ],
    "uses": [
@@ -6810,9 +6743,7 @@
     "toor",
     "curryleaves"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-ghee"
    ]
@@ -7750,9 +7681,7 @@
    "main": [
     "brinjal"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -7961,9 +7890,7 @@
    "main": [
     "potato"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-ghee"
    ]
@@ -8920,9 +8847,7 @@
     "besan",
     "cashews"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-ghee"
    ]
@@ -9512,9 +9437,7 @@
     "besan",
     "cashews"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-ghee"
    ]
@@ -9912,9 +9835,7 @@
     "besan",
     "peanuts"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -10915,9 +10836,7 @@
     "capsicum",
     "rice"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -10934,9 +10853,7 @@
     "rice",
     "besan"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-toasted-cumin-coriander-blend"
    ]
@@ -11524,9 +11441,7 @@
    "yield": "Makes 10 breads",
    "diet": "veg",
    "main": [],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -11539,9 +11454,7 @@
    "yield": "Makes 12 breads",
    "diet": "veg",
    "main": [],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-ghee"
    ]
@@ -11626,9 +11539,7 @@
     "paneer",
     "spinach"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-ghee"
    ]
@@ -11644,7 +11555,6 @@
    "diet": "veg",
    "main": [],
    "flags": [
-    "oven",
     "grill"
    ],
    "uses": [
@@ -11663,9 +11573,7 @@
    "main": [
     "peas"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-toasted-cumin-coriander-blend"
    ]
@@ -11832,9 +11740,7 @@
    "main": [
     "mustardoil"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": []
   },
   {
@@ -11867,9 +11773,7 @@
     "brinjal",
     "cashews"
    ],
-   "flags": [
-    "oven"
-   ],
+   "flags": [],
    "uses": [
     "b3-garlic-paste",
     "b3-ginger-paste"

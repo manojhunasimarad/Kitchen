@@ -47,6 +47,9 @@ class RecipeTests(unittest.TestCase):
             self.assertEqual(set(r),{'id','page','title','sub','alt','chapter','yield','diet','main','flags','uses'},r['id'])
             self.assertIn(r['chapter'],b3['chapters']); self.assertTrue(set(r['main'])<=pantry,r['id'])
             self.assertTrue(set(r['uses'])<=ids,r['id']); self.assertLess(len(r['title']+r['sub']),140,r['id'])
+        for l in b3['lessons']:
+            self.assertTrue(set(l['dishes'])<=ids,l['id']); self.assertTrue(set(l['pantry'])<=pantry,l['id'])
+        for f in ('pdf.min.js','pdf.worker.min.js','LICENSE'): self.assertTrue((ROOT/'vendor'/'pdfjs'/f).exists(),f)
     def test_prep_guides(self):
         import re
         guides=self.data['prep']; self.assertGreaterEqual(len(guides),9)

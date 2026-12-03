@@ -127,7 +127,9 @@ def main():
         nonveg = nonveg or ch not in VEG_CHAPTERS and bool(set(main_keys) & MEAT) or bool(OTHER_NONVEG.search(title + " " + sub + " " + ing))
         diet = "nonveg" if nonveg else ("egg" if "eggs" in main_keys else "veg")
         flags = []
-        if re.search(r"\b(oven|bake|baking dish|broil)", text, re.I):
+        # an oven only "to keep warm" (about 200 °F) doesn't count; baking, broiling or a hot oven does
+        temps = [int(t) for t in re.findall(r"oven to (\d{3})", text)]
+        if any(t >= 300 for t in temps) or re.search(r"\b(bake[sd]?|broil\w*)\b", text, re.I):
             flags.append("oven")
         if re.search(r"overnight|\b(8|12|24) hours", text, re.I):
             flags.append("overnight")

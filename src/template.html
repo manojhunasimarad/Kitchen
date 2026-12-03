@@ -171,6 +171,21 @@ a.chip { text-decoration: none; color: inherit; }
 .row .lbl { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .row .lbl .sm { font-size: 13px; color: var(--muted); }
 .row.done .lbl > .linkish, .row.done .lbl > .plain { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+.b3-copy { margin: 8px 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.b3-copy .toolbar { margin-top: 6px; }
+#b3-lessons .lesson { margin: 12px 0; }
+#b3-lessons .lesson h3 { margin: 0 0 4px; }
+#b3-lessons .lesson ul { margin: 4px 0 6px; padding-left: 20px; }
+dialog.b3read { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: var(--bg); color: inherit; }
+dialog.b3read[open] { display: flex; flex-direction: column; }
+.b3r-bar .btn.sm { min-width: 36px; padding: 0 8px; }
+.b3r-bar, .b3r-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.b3r-bar { flex-wrap: nowrap; }
+.b3r-foot { border-bottom: 0; border-top: 1px solid var(--line); }
+.b3r-t { flex: 1 1 0; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.b3r-n { flex: none; font: 600 12px var(--font-mono); white-space: nowrap; text-align: center; }
+.b3r-pages { flex: 1; overflow: auto; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; background: color-mix(in srgb, var(--line) 40%, transparent); }
+.b3r-pages canvas { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.2); max-width: none; }
 .row.flash { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .row .meta { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin-left: auto; }
 .next { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 10px 14px; border: 1px solid var(--line); border-left: 4px solid var(--accent-fill); background: var(--surface); }
@@ -658,6 +673,8 @@ details.who-box > summary .muted { font-weight: 400; text-decoration: underline;
 
   <section class="panel" id="panel-books" role="tabpanel" aria-labelledby="tab-books" hidden>
     <div class="intro-p" id="b3-head"></div>
+    <div class="b3-copy" id="b3-copy"></div>
+    <details class="filters" id="b3-learn"><summary>What the book teaches</summary><div id="b3-lessons"></div></details>
     <div class="toolbar">
       <input type="search" id="b3-q" placeholder="Search 660 Curries: dish, Indian name or ingredient" aria-label="Search 660 Curries">
       <button class="btn" type="button" id="b3-clear">Clear</button>
@@ -721,6 +738,19 @@ details.who-box > summary .muted { font-weight: 400; text-decoration: underline;
 <dialog id="checkdlg" class="sheet" aria-labelledby="check-title"><div class="dlg-in" id="check-in"></div></dialog>
 <dialog id="aidlg" class="sheet" aria-labelledby="ai-title"><div class="dlg-in" id="ai-in"></div></dialog>
 <dialog id="prepdlg" class="sheet" aria-labelledby="prep-title"><div class="dlg-in" id="prep-in"></div></dialog>
+<dialog id="b3read" class="b3read" aria-label="Your copy of the book">
+  <div class="b3r-bar">
+    <button type="button" class="btn sm" id="b3r-x" aria-label="Close">✕</button>
+    <span class="b3r-t" id="b3r-t"></span>
+    <button type="button" class="btn sm" id="b3r-prev" aria-label="Previous page">‹</button>
+    <span class="b3r-n" id="b3r-n"></span>
+    <button type="button" class="btn sm" id="b3r-next" aria-label="Next page">›</button>
+    <button type="button" class="btn sm" id="b3r-zo" aria-label="Smaller">A−</button>
+    <button type="button" class="btn sm" id="b3r-zi" aria-label="Larger">A+</button>
+  </div>
+  <div class="b3r-pages" id="b3r-pages"></div>
+  <div class="b3r-foot" id="b3r-foot"></div>
+</dialog>
 <dialog id="pick" aria-labelledby="pick-title"><div class="dlg-in" id="pick-in"></div></dialog>
 
 <script>
@@ -1543,6 +1573,7 @@ function b3Toggle(what, id) {
     if (m[id]) delete m[id]; else m[id] = what === "cooked" ? todayStr() : now();
     if (what === "cooked" && m[id] && b.want) delete b.want[id];
   });
+  if (b3Reading && $("#b3read").open) b3ReaderFoot();
 }
 function b3Missing(r) { return r.main.filter(k => PDEF[k] && pstate(k) === 2); }
 function b3Ask(r) {
@@ -1555,9 +1586,12 @@ function renderBooks() {
   const B = D.book3; if (!B) { $("#b3-rows").innerHTML = '<li class="empty">No books indexed yet.</li>'; return; }
   const st = b3State();
   $("#b3-head").innerHTML = "<b>" + esc(B.book.title) + "</b> · " + esc(B.book.author) + " · " + esc(B.book.publisher) +
-    '<br><span class="small">' + esc(B.book.note) + " The app lists " + B.recipes.length + " dishes so you can find, plan and track them; open your copy for the recipe. " +
+    '<br><span class="small">' + esc(B.book.note) + " The app lists " + B.recipes.length + " dishes so you can find, plan and track them, and opens your own copy at the right page. " +
     B.leftOut + " pages with beef, pork or alcohol (and the book's front and back matter) are left out. Lamb dishes work with mutton.</span>" +
     '<br><span class="small">' + Object.keys(st.want).filter(id => B3[id]).length + " want to try · " + Object.keys(st.cooked).filter(id => B3[id]).length + " cooked</span>";
+  b3Check();
+  $("#b3-copy").innerHTML = b3CopyHTML();
+  $("#b3-lessons").innerHTML = b3LessonsHTML();
   const ch = $("#b3-ch");
   if (!ch.options.length) ch.innerHTML = '<option value="">All chapters</option>' + B.chapters.map(c => "<option>" + esc(c) + "</option>").join("");
   const q = $("#b3-q").value.trim().toLowerCase(), chv = ch.value, diet = $("#b3-diet").value, show = $("#b3-show").value;
@@ -1589,11 +1623,130 @@ function renderBooks() {
       (r.uses.length ? '<span class="sm">Book base recipes: ' + r.uses.filter(u => B3[u]).map(u => '<button type="button" class="linkish" data-b3go="' + esc(u) + '">' + esc(B3[u].title) + " (p. " + B3[u].page + ")</button>").join(", ") + "</span>" : "") +
       '</span><span class="meta"><span class="chip">p. ' + r.page + "</span>" + r.flags.map(f => '<span class="chip">' + esc(B3FLAG[f]) + "</span>").join("") +
       miss.map(k => '<button type="button" class="chip out" data-get="' + k + '">Get ' + esc(PDEF[k].label) + "</button>").join("") +
+      (b3HasCopy ? '<button type="button" class="chip p" data-b3read="' + esc(r.id) + '">Open</button>' : "") +
       '<button type="button" class="chip' + (want ? " on" : "") + '" data-b3="want|' + esc(r.id) + '" aria-pressed="' + !!want + '">' + (want ? "★ Want to try" : "☆ Want to try") + "</button>" +
       '<button type="button" class="chip' + (done ? " on" : "") + '" data-b3="cooked|' + esc(r.id) + '" aria-pressed="' + !!done + '">' + (done ? "✓ Cooked" : "Cooked it") + "</button>" +
       '<a class="chip" href="' + b3Ask(r) + '" target="_blank" rel="noopener">Ask Claude</a></span></li>';
   }).join("") + (list.length > b3Limit ? '<li class="row"><button type="button" class="btn" id="b3-more">Show more (' + (list.length - b3Limit) + " left)</button></li>" : "") ||
     '<li class="empty">No dish matches. Clear a filter or the search.</li>';
+}
+
+
+/* ---------- your own copy of the book, kept on this device only (IndexedDB), shown with pdf.js ---------- */
+const B3_PAGES = 1942;  // pages in the copy the index was built from
+let b3Pdf = null, b3HasCopy = null, b3Msg = "", b3Reading = null, b3Zoom = 1;
+function b3Idb(mode, fn) {
+  return new Promise((res, rej) => {
+    const o = indexedDB.open("kfz-books", 1);
+    o.onupgradeneeded = () => o.result.createObjectStore("files");
+    o.onerror = () => rej(o.error);
+    o.onsuccess = () => { const tx = o.result.transaction("files", mode), st = tx.objectStore("files"); const q = fn(st); tx.oncomplete = () => res(q && q.result); tx.onerror = () => rej(tx.error); };
+  });
+}
+async function b3Lib() {
+  const lib = await import(new URL("vendor/pdfjs/pdf.min.js", location.href).href);
+  lib.GlobalWorkerOptions.workerSrc = new URL("vendor/pdfjs/pdf.worker.min.js", location.href).href;
+  return lib;
+}
+async function b3Check() {
+  if (b3HasCopy !== null) return;
+  try { const k = await b3Idb("readonly", st => st.getAllKeys()); b3HasCopy = !!(k && k.includes("b3")); } catch (e) { b3HasCopy = false; b3Msg = "This browser can't keep files, so the reader isn't available here."; }
+  if (currentTab === "books") renderBooks();
+}
+async function b3Open() {
+  if (b3Pdf) return b3Pdf;
+  const buf = await b3Idb("readonly", st => st.get("b3"));
+  if (!buf) throw new Error("No copy saved on this device.");
+  const lib = await b3Lib();
+  b3Pdf = await lib.getDocument({ data: new Uint8Array(buf) }).promise;
+  return b3Pdf;
+}
+async function b3Add(file) {
+  if (!file) return;
+  b3Msg = "Reading " + file.name + "…"; renderBooks();
+  try {
+    const buf = await file.arrayBuffer();
+    const lib = await b3Lib();
+    const doc = await lib.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise;
+    await b3Idb("readwrite", st => st.put(buf, "b3"));
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+    b3Pdf = doc; b3HasCopy = true;
+    b3Msg = doc.numPages === B3_PAGES ? "Saved on this device. Tap Open on any dish." :
+      "Saved, but this copy has " + doc.numPages + " pages, not " + B3_PAGES + ", so the page numbers may not line up.";
+  } catch (e) { b3Msg = "Couldn't save that file: " + (e && e.message ? e.message : e); }
+  renderBooks();
+}
+async function b3Remove() {
+  try { await b3Idb("readwrite", st => st.delete("b3")); } catch (e) {}
+  if (b3Pdf) { try { b3Pdf.destroy(); } catch (e) {} } b3Pdf = null; b3HasCopy = false; b3Msg = "Removed from this device."; renderBooks();
+}
+// a dish runs from its page to the page before the next dish (capped, so chapter ends don't run on)
+function b3Span(r) {
+  const L = D.book3.recipes, i = L.indexOf(r), nx = L[i + 1];
+  return [r.page, Math.max(r.page, Math.min(nx && nx.page > r.page ? nx.page - 1 : r.page + 3, r.page + 7))];
+}
+async function b3Read(id, page) {
+  const r = B3[id]; if (!r) return;
+  const d = $("#b3read");
+  b3Reading = { id, page: page || r.page, span: b3Span(r) };
+  $("#b3r-t").textContent = r.title + (r.sub ? " " + r.sub.toLowerCase() : "");
+  if (!d.open) { if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", ""); }
+  b3ReaderFoot();
+  await b3Draw();
+}
+function b3ReaderFoot() {
+  const r = B3[b3Reading.id], st = b3State(), [a, b] = b3Reading.span;
+  $("#b3r-foot").innerHTML = '<span class="small">' + (b > a ? "Recipe on pages " + a + "–" + b : "Recipe on page " + a) + "</span>" +
+    '<button type="button" class="chip' + (st.want[r.id] ? " on" : "") + '" data-b3="want|' + esc(r.id) + '">' + (st.want[r.id] ? "★ Want to try" : "☆ Want to try") + "</button>" +
+    '<button type="button" class="chip' + (st.cooked[r.id] ? " on" : "") + '" data-b3="cooked|' + esc(r.id) + '">' + (st.cooked[r.id] ? "✓ Cooked" : "Cooked it") + "</button>" +
+    '<a class="chip" href="' + b3Ask(r) + '" target="_blank" rel="noopener">Ask Claude</a>' +
+    r.uses.filter(u => B3[u]).map(u => '<button type="button" class="chip" data-b3read="' + esc(u) + '">' + esc(B3[u].title) + "</button>").join("");
+}
+async function b3Draw() {
+  const box = $("#b3r-pages"), pg = b3Reading.page;
+  box.innerHTML = '<p class="small">Opening page ' + pg + "…</p>";
+  try {
+    const doc = await b3Open();
+    const page = await doc.getPage(Math.min(Math.max(1, pg), doc.numPages));
+    const base = page.getViewport({ scale: 1 }), w = Math.min(box.clientWidth - 16, 900) * b3Zoom;
+    const scale = w / base.width, dpr = Math.min(window.devicePixelRatio || 1, 3), vp = page.getViewport({ scale: scale * dpr });
+    const c = document.createElement("canvas"); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+    c.style.width = Math.floor(vp.width / dpr) + "px"; c.style.height = Math.floor(vp.height / dpr) + "px";
+    c.setAttribute("aria-label", "Page " + pg + " of your copy");
+    await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    if (b3Reading.page !== pg) return;  // a newer page was asked for while this one drew
+    box.innerHTML = ""; box.appendChild(c); box.scrollTop = 0;
+    $("#b3r-n").textContent = pg + "/" + doc.numPages;
+  } catch (e) {
+    box.innerHTML = '<p class="small">' + esc(e && e.message ? e.message : String(e)) + "</p>";
+  }
+}
+// swipe left or right on the page to turn it (only at normal size, so zoomed pages can still be panned)
+(function () {
+  let x0 = null, y0 = 0;
+  document.addEventListener("touchstart", e => { if (e.target.closest && e.target.closest("#b3r-pages") && e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } else x0 = null; }, { passive: true });
+  document.addEventListener("touchend", e => {
+    if (x0 === null || b3Zoom > 1.01) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) b3Turn(dx < 0 ? 1 : -1);
+  }, { passive: true });
+})();
+function b3Turn(d) { if (!b3Reading) return; b3Reading.page = Math.max(1, b3Reading.page + d); b3Draw(); }
+function b3CopyHTML() {
+  if (b3HasCopy === null) return '<span class="small">Checking for your copy…</span>';
+  const pick = '<label class="btn sm">' + (b3HasCopy ? "Replace" : "Add my PDF") + '<input type="file" id="b3-file" accept="application/pdf,.pdf" hidden></label>';
+  return (b3HasCopy
+    ? "<b>Your copy is on this device.</b> Tap <b>Open</b> on a dish to read its pages here, offline too."
+    : "<b>Read the recipes inside the app.</b> Add your PDF once; it stays on this phone and is never uploaded or put on the website.") +
+    '<div class="toolbar">' + pick + (b3HasCopy ? '<button type="button" class="btn sm" id="b3-rm">Remove from this device</button>' : "") +
+    (b3Msg ? '<span class="small">' + esc(b3Msg) + "</span>" : "") + "</div>";
+}
+function b3LessonsHTML() {
+  const B = D.book3; if (!B.lessons) return "";
+  return '<p class="small">' + esc(B.intro) + "</p>" + B.lessons.map(l => '<div class="lesson"><h3>' + esc(l.title) + "</h3><ul>" + l.points.map(p => "<li>" + esc(p) + "</li>").join("") + "</ul>" +
+    (l.pantry.length ? '<div class="needs">' + l.pantry.filter(k => PDEF[k]).map(k => pstate(k) === 2 ? '<button type="button" class="chip out" data-get="' + k + '">Get ' + esc(PDEF[k].label) + "</button>" : '<span class="chip have">' + esc(PDEF[k].label) + "</span>").join("") + "</div>" : "") +
+    (l.dishes.length ? '<div class="needs"><span class="lbl-s">Try it in</span>' + l.dishes.filter(id => B3[id]).map(id => '<button type="button" class="chip" data-b3' + (b3HasCopy ? "read" : "go") + '="' + id + '">' + esc(B3[id].title + (B3[id].sub ? " " + B3[id].sub.toLowerCase() : "")) + " · p. " + B3[id].page + "</button>").join("") + "</div>" : "") +
+    "</div>").join("");
 }
 
 /* ---------- render ---------- */
@@ -1638,6 +1791,7 @@ document.addEventListener("change", e => {
   const t = e.target;
   if (changeHousehold(t)) return;
   // the search box re-renders on "input"; re-rendering again on its "change" (fired on blur) would swallow the next tap
+  if (t.id === "b3-file") { b3Add(t.files && t.files[0]); t.value = ""; return; }
   if (t.id && t.id.startsWith("b3-")) { if (t.id !== "b3-q") { b3Limit = 60; renderBooks(); } return; }
   if (t.id === "nutrition-person") { viewPerson = null; apply(s => { s.set.nutritionPerson = t.value; }); return; }
   if (t.dataset.step != null) { const steps = checkedSteps[dlgId] || []; checkedSteps[dlgId] = t.checked ? [...new Set([...steps, +t.dataset.step])] : steps.filter(i => i !== +t.dataset.step); return; }
@@ -1683,6 +1837,13 @@ document.addEventListener("click", e => {
   if ((el = c("[data-view-person]"))) { viewPerson = el.dataset.viewPerson; $("#day-nutri").innerHTML = dayPanelHTML(planOf(selDate), selDate); return; }
   if ((el=c('[data-hh-open]'))) {const [sl,id]=el.dataset.hhOpen.split('|'),p=planOf(selDate),r=dish(id),k=(p.m[sl]||[]).find(x=>x[0]===id)?.[1]||1,n=mealServings(p,sl,r,k);if(!n)return;openRecipe(id);dlgServ=n;openRecipe(id,true);$('#dlg-slot').value=sl;$('#dlg-date').value=selDate;return;}
   if (c("#b3-clear")) { ["b3-q","b3-ch","b3-diet","b3-show"].forEach(id => $("#"+id).value=""); ["b3-now","b3-quick"].forEach(id => { $("#"+id).checked=false; }); $("#b3-oven").checked=true; b3Limit = 60; renderBooks(); return; }
+  if ((el = c("[data-b3read]"))) { b3Read(el.dataset.b3read); return; }
+  if (c("#b3r-x")) { closeD("b3read"); b3Reading = null; return; }
+  if (c("#b3r-prev")) { b3Turn(-1); return; }
+  if (c("#b3r-next")) { b3Turn(1); return; }
+  if (c("#b3r-zi")) { b3Zoom = Math.min(3, b3Zoom * 1.25); b3Draw(); return; }
+  if (c("#b3r-zo")) { b3Zoom = Math.max(0.6, b3Zoom / 1.25); b3Draw(); return; }
+  if (c("#b3-rm")) { b3Remove(); return; }
   if (c("#b3-more")) { b3Limit += 120; renderBooks(); return; }
   if ((el = c("[data-b3]"))) { const [what, id] = el.dataset.b3.split("|"); b3Toggle(what, id); return; }
   if ((el = c("[data-b3go]"))) { const row = document.getElementById("b3r-" + el.dataset.b3go); if (row) { row.scrollIntoView({ block: "center" }); row.classList.add("flash"); setTimeout(() => row.classList.remove("flash"), 1500); } else { $("#b3-q").value = B3[el.dataset.b3go].title; renderBooks(); } return; }
