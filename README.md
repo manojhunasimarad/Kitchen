@@ -20,6 +20,21 @@ the old one first (back up your data before you do). To sign every build with th
 add the repository secrets `ANDROID_KEYSTORE_B64` (the keystore, base64-encoded), `ANDROID_KEYSTORE_PASSWORD`,
 `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`.
 
+## Bookshelf: 660 Curries
+
+**Bookshelf** (in the menu, under Cook) indexes Raghavan Iyer's *660 Curries* (Workman, 2008), a gift. It lists
+656 dishes with the English title, the Indian name, the chapter, the page in your PDF copy and the yield, so you can
+search by dish, Indian name or ingredient and filter by chapter, diet, "main items in my pantry", no oven or grill, and
+no overnight step. Each dish shows which main items you're out of (tap to order or bring), the book's own base
+recipes it relies on (Ginger Paste, Ghee, Whole Milk Solids…, with their pages), ☆ **Want to try** and **Cooked it**
+(synced with the rest of your data), and **Ask Claude**, which opens a chat to adapt the dish to your kitchen.
+
+The book is a published, copyrighted cookbook and this site is public, so the app keeps only an index: no ingredient
+lines, quantities, method or headnotes. Open your copy at the page shown for the recipe. Dishes needing beef, pork
+or alcohol are left out under the food rules below; lamb dishes work with mutton. To rebuild the index, put the PDF
+in `books/660_Curries.pdf` (not committed) and run `python tools/book3_index.py`, then `tools/build_data.py` and
+`tools/build_page.py`. `tests/test_kitchen.py` checks that the index holds no recipe text.
+
 ## Prep ahead, batch prep and the fridge switch
 
 Today opens with a **Prep ahead** card covering the next four days of the plan: soaking (rajma, chole, kala chana,

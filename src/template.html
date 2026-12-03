@@ -95,6 +95,7 @@ input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var
 .chip.low { color: var(--low); border-color: color-mix(in srgb, var(--low) 50%, transparent); }
 .chip.have { color: var(--done); border-color: color-mix(in srgb, var(--done) 45%, transparent); }
 button.chip { cursor: pointer; background: none; }
+a.chip { text-decoration: none; color: inherit; }
 .ref { font: 400 12px var(--font-mono); color: var(--muted); }
 .empty { color: var(--muted); margin: 0; }
 .banner { margin: 0; padding: 10px 14px; border: 1px solid var(--line); border-left: 4px solid var(--accent-fill); background: var(--surface); max-width: 72ch; }
@@ -170,6 +171,7 @@ button.chip { cursor: pointer; background: none; }
 .row .lbl { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .row .lbl .sm { font-size: 13px; color: var(--muted); }
 .row.done .lbl > .linkish, .row.done .lbl > .plain { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+.row.flash { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .row .meta { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin-left: auto; }
 .next { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 10px 14px; border: 1px solid var(--line); border-left: 4px solid var(--accent-fill); background: var(--surface); }
 .next .k { font: 600 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -544,7 +546,7 @@ details.who-box > summary .muted { font-weight: 400; text-decoration: underline;
 <body>
 <header class="appbar" id="appbar"><button type="button" class="ab-btn" id="menu-btn" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="ab-title"><small>Kitchen From Zero</small><b id="appbar-title">Today</b></div><button type="button" class="ab-btn" data-open-ai aria-label="Ask Kitchen AI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg></button><button type="button" class="ab-btn" id="search-btn" aria-label="Search recipes" title="Search recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="ab-btn" id="theme-btn" aria-label="Theme">◐</button></header>
 <div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" aria-label="All sections"><div class="dr-brand"><b>Kitchen From Zero</b><span>Plan, cook and shop for the household</span></div><nav><a class="dr-item" id="dr-hub" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Dinachari: your whole day</span></a><p class="dr-group">Plan</p><button type="button" class="dr-item" data-go="today"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Today</span></button><button type="button" class="dr-item" data-go="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg><span>Surprise me</span></button><p class="dr-group">Cook</p><button type="button" class="dr-item" data-open-ai><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg><span>Ask Kitchen AI</span></button><button type="button" class="dr-item" data-go="cook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10.5h15v5a4.5 4.5 0 0 1-4.5 4.5H9a4.5 4.5 0 0 1-4.5-4.5z"/><path d="M2.5 10.5h19M9 7c0-1.4 1.3-2.5 3-2.5s3 1.1 3 2.5"/></svg><span>Cook from pantry</span></button><button type="button" class="dr-item" data-go="recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h10l4 4v13H5z"/><path d="M9 10h6M9 13.5h6M9 17h4"/></svg><span>Recipes</span></button><button type="button" class="dr-item" data-go="prep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5 15 9l2.5 2.5L8 21z"/><path d="M15 9l3.5-5.5c1.2.8 2 2.3 1.5 3.8L17.5 11.5"/></svg><span>Prep skills</span></button><button type="button" class="dr-item" data-go="track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5 9.5 13l3.5 3.5L20 9.5"/><path d="M15 9.5h5v5"/></svg><span>Learn to cook</span></button><p class="dr-group">Stock</p><button type="button" class="dr-item" data-open-check><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="m8 9 1.8 1.8L13 7.5M8 15.5l1.8 1.8L13 14"/></svg><span>Pantry check</span></button><button type="button" class="dr-item" data-go="pantry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10M8 3.5v3l-2 2.5v11.5h12V9l-2-2.5v-3"/><path d="M6 13h12"/></svg><span>Pantry</span></button><button type="button" class="dr-item" data-go="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1.2 12.5H6.7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Shopping</span></button><p class="dr-group">You</p><button type="button" class="dr-item" data-go="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg><span>Me & health</span></button><button type="button" class="dr-item" data-go="ref"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.5-1 5-1 8 1 3-2 5.5-2 8-1v14c-2.5-1-5-1-8 1-3-2-5.5-2-8-1z"/><path d="M12 6.5v14"/></svg><span>Reference</span></button><button type="button" class="dr-item" data-go="setup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>Settings</span></button></nav><div class="dr-foot"><span class="lbl-s">Appearance</span><div class="seg" role="group" aria-label="Appearance"><button type="button" data-theme-set="auto">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div></div></aside>
+<aside class="drawer" id="drawer" aria-label="All sections"><div class="dr-brand"><b>Kitchen From Zero</b><span>Plan, cook and shop for the household</span></div><nav><a class="dr-item" id="dr-hub" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Dinachari: your whole day</span></a><p class="dr-group">Plan</p><button type="button" class="dr-item" data-go="today"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Today</span></button><button type="button" class="dr-item" data-go="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg><span>Surprise me</span></button><p class="dr-group">Cook</p><button type="button" class="dr-item" data-open-ai><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg><span>Ask Kitchen AI</span></button><button type="button" class="dr-item" data-go="cook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10.5h15v5a4.5 4.5 0 0 1-4.5 4.5H9a4.5 4.5 0 0 1-4.5-4.5z"/><path d="M2.5 10.5h19M9 7c0-1.4 1.3-2.5 3-2.5s3 1.1 3 2.5"/></svg><span>Cook from pantry</span></button><button type="button" class="dr-item" data-go="recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h10l4 4v13H5z"/><path d="M9 10h6M9 13.5h6M9 17h4"/></svg><span>Recipes</span></button><button type="button" class="dr-item" data-go="books"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="m15 5.2 3.8-1 3.2 15.6-3.8 1z"/></svg><span>Bookshelf: 660 Curries</span></button><button type="button" class="dr-item" data-go="prep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5 15 9l2.5 2.5L8 21z"/><path d="M15 9l3.5-5.5c1.2.8 2 2.3 1.5 3.8L17.5 11.5"/></svg><span>Prep skills</span></button><button type="button" class="dr-item" data-go="track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5 9.5 13l3.5 3.5L20 9.5"/><path d="M15 9.5h5v5"/></svg><span>Learn to cook</span></button><p class="dr-group">Stock</p><button type="button" class="dr-item" data-open-check><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="m8 9 1.8 1.8L13 7.5M8 15.5l1.8 1.8L13 14"/></svg><span>Pantry check</span></button><button type="button" class="dr-item" data-go="pantry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10M8 3.5v3l-2 2.5v11.5h12V9l-2-2.5v-3"/><path d="M6 13h12"/></svg><span>Pantry</span></button><button type="button" class="dr-item" data-go="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1.2 12.5H6.7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Shopping</span></button><p class="dr-group">You</p><button type="button" class="dr-item" data-go="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg><span>Me & health</span></button><button type="button" class="dr-item" data-go="ref"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.5-1 5-1 8 1 3-2 5.5-2 8-1v14c-2.5-1-5-1-8 1-3-2-5.5-2-8-1z"/><path d="M12 6.5v14"/></svg><span>Reference</span></button><button type="button" class="dr-item" data-go="setup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>Settings</span></button></nav><div class="dr-foot"><span class="lbl-s">Appearance</span><div class="seg" role="group" aria-label="Appearance"><button type="button" data-theme-set="auto">Auto</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div></div></aside>
 <div class="wrap" id="app">
   <header class="top">
     <p class="eyebrow">Companion to Restaurant-Grade Biryani at Home and Everyday Indian Meals at Home</p>
@@ -565,6 +567,7 @@ details.who-box > summary .muted { font-weight: 400; text-decoration: underline;
     <button class="tab" role="tab" type="button" id="tab-surprise" aria-controls="panel-surprise">Surprise me</button>
     <button class="tab" role="tab" type="button" id="tab-me" aria-controls="panel-me">Me</button>
     <button class="tab" role="tab" type="button" id="tab-recipes" aria-controls="panel-recipes">Recipes</button>
+    <button class="tab" role="tab" type="button" id="tab-books" aria-controls="panel-books">Bookshelf</button>
     <button class="tab" role="tab" type="button" id="tab-prep" aria-controls="panel-prep">Prep skills</button>
     <button class="tab" role="tab" type="button" id="tab-pantry" aria-controls="panel-pantry">Pantry</button>
     <button class="tab" role="tab" type="button" id="tab-shop" aria-controls="panel-shop">Shopping</button>
@@ -653,6 +656,26 @@ details.who-box > summary .muted { font-weight: 400; text-decoration: underline;
     <ul class="rows" id="rec-rows"></ul>
   </section>
 
+  <section class="panel" id="panel-books" role="tabpanel" aria-labelledby="tab-books" hidden>
+    <div class="intro-p" id="b3-head"></div>
+    <div class="toolbar">
+      <input type="search" id="b3-q" placeholder="Search 660 Curries: dish, Indian name or ingredient" aria-label="Search 660 Curries">
+      <button class="btn" type="button" id="b3-clear">Clear</button>
+    </div>
+    <details class="filters" id="b3-filters"><summary>Filters</summary>
+    <div class="toolbar">
+      <select id="b3-ch" aria-label="Chapter"></select>
+      <select id="b3-diet" aria-label="Diet"><option value="">Veg, egg and non-veg</option><option value="veg">Veg</option><option value="egg">Egg</option><option value="nonveg">Non-veg</option></select>
+      <select id="b3-show" aria-label="Show"><option value="">All dishes</option><option value="want">Want to try</option><option value="cooked">Cooked</option><option value="new">Not cooked yet</option></select>
+      <label class="toggle"><input type="checkbox" id="b3-now"> Main items in my pantry</label>
+      <label class="toggle"><input type="checkbox" id="b3-oven" checked> No oven or grill</label>
+      <label class="toggle"><input type="checkbox" id="b3-quick"> No overnight step</label>
+    </div>
+    </details>
+    <p class="muted" id="b3-count"></p>
+    <ul class="rows" id="b3-rows"></ul>
+  </section>
+
   <section class="panel" id="panel-prep" role="tabpanel" aria-labelledby="tab-prep" hidden><div class="refs" id="prep-out"></div></section>
 
   <section class="panel" id="panel-pantry" role="tabpanel" aria-labelledby="tab-pantry" hidden>
@@ -706,7 +729,7 @@ const D = /*DATA*/;
 const R = {}; D.recipes.forEach(r => { R[r.id] = r; });
 const X = {}; D.extras.forEach(x => { X[x.id] = x; });
 const PDEF = {}; D.pantry.forEach(p => { PDEF[p.key] = p; });
-const TABS = ["today", "cook", "surprise", "me", "recipes", "prep", "pantry", "shop", "track", "ref", "setup"];
+const TABS = ["today", "cook", "surprise", "me", "recipes", "books", "prep", "pantry", "shop", "track", "ref", "setup"];
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const SLOT = { b: "Breakfast", l: "Lunch", d: "Dinner" }, SLOTS = ["b", "l", "d"];
 const CUIS = []; D.recipes.forEach(r => { if (!CUIS.includes(r.cuisine)) CUIS.push(r.cuisine); });
@@ -1507,9 +1530,75 @@ function renderPickList() {
     list.slice(0, 80).map(r => '<li><button type="button" data-pickadd="' + r.id + '"><span>' + esc(r.title) + ' <span class="small">· ' + esc(r.cuisine) + "</span></span><span>" + Math.round(r.nutr.p) + " g</span></button></li>").join("");
 }
 
+
+/* ---------- bookshelf: 660 Curries (an index of your own copy; the recipes stay in the book) ---------- */
+const B3 = {}; (D.book3 ? D.book3.recipes : []).forEach(r => { B3[r.id] = r; });
+let b3Limit = 60;
+const B3FLAG = { oven: "Oven", grill: "Grill", overnight: "Overnight step", cooker: "Pressure cooker" };
+function b3State() { const b = (S.set.book3 && typeof S.set.book3 === "object") ? S.set.book3 : {}; return { want: b.want || {}, cooked: b.cooked || {} }; }
+function b3Toggle(what, id) {
+  apply(s => {
+    const b = s.set.book3 = (s.set.book3 && typeof s.set.book3 === "object") ? s.set.book3 : {};
+    const m = b[what] = b[what] || {};
+    if (m[id]) delete m[id]; else m[id] = what === "cooked" ? todayStr() : now();
+    if (what === "cooked" && m[id] && b.want) delete b.want[id];
+  });
+}
+function b3Missing(r) { return r.main.filter(k => PDEF[k] && pstate(k) === 2); }
+function b3Ask(r) {
+  const txt = "I'm cooking \"" + r.title + (r.sub ? " " + r.sub.toLowerCase() : "") + "\"" + (r.alt ? " (" + r.alt + ")" : "") +
+    " from my copy of 660 Curries by Raghavan Iyer, PDF page " + r.page + ". I'll paste or describe the recipe. " +
+    "Help me cook it in my Bengaluru kitchen: gas stove, pressure cooker, air fryer, no oven. Give grams, flame, minutes and doneness cues, Indian names for American ingredients, and what I can prep ahead.";
+  return "https://claude.ai/new?q=" + encodeURIComponent(txt);
+}
+function renderBooks() {
+  const B = D.book3; if (!B) { $("#b3-rows").innerHTML = '<li class="empty">No books indexed yet.</li>'; return; }
+  const st = b3State();
+  $("#b3-head").innerHTML = "<b>" + esc(B.book.title) + "</b> · " + esc(B.book.author) + " · " + esc(B.book.publisher) +
+    '<br><span class="small">' + esc(B.book.note) + " The app lists " + B.recipes.length + " dishes so you can find, plan and track them; open your copy for the recipe. " +
+    B.leftOut + " pages with beef, pork or alcohol (and the book's front and back matter) are left out. Lamb dishes work with mutton.</span>" +
+    '<br><span class="small">' + Object.keys(st.want).filter(id => B3[id]).length + " want to try · " + Object.keys(st.cooked).filter(id => B3[id]).length + " cooked</span>";
+  const ch = $("#b3-ch");
+  if (!ch.options.length) ch.innerHTML = '<option value="">All chapters</option>' + B.chapters.map(c => "<option>" + esc(c) + "</option>").join("");
+  const q = $("#b3-q").value.trim().toLowerCase(), chv = ch.value, diet = $("#b3-diet").value, show = $("#b3-show").value;
+  const nowOnly = $("#b3-now").checked, noOven = $("#b3-oven").checked, noOvernight = $("#b3-quick").checked;
+  let list = B.recipes.filter(r => {
+    if (chv && r.chapter !== chv) return false;
+    if (diet && r.diet !== diet) return false;
+    if (show === "want" && !st.want[r.id]) return false;
+    if (show === "cooked" && !st.cooked[r.id]) return false;
+    if (show === "new" && st.cooked[r.id]) return false;
+    if (noOven && (r.flags.includes("oven") || r.flags.includes("grill"))) return false;
+    if (noOvernight && r.flags.includes("overnight")) return false;
+    if (nowOnly && (!r.main.length || b3Missing(r).length)) return false;
+    if (q) {
+      const hay = (r.title + " " + r.sub + " " + r.alt + " " + r.chapter + " " + r.main.map(k => PDEF[k] ? PDEF[k].label : k).join(" ")).toLowerCase();
+      if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
+    }
+    return true;
+  });
+  if (show === "want") list = list.slice().sort((a, b) => st.want[b.id] - st.want[a.id]);
+  $("#b3-count").textContent = list.length + " of " + B.recipes.length + " dishes";
+  const name = r => r.title + (r.sub ? " " + r.sub.toLowerCase() : "");
+  $("#b3-rows").innerHTML = list.slice(0, b3Limit).map(r => {
+    const miss = b3Missing(r), done = st.cooked[r.id], want = st.want[r.id];
+    const have = r.main.filter(k => PDEF[k] && pstate(k) !== 2);
+    return '<li class="row' + (done ? " done" : "") + '" id="b3r-' + esc(r.id) + '"><span class="lbl"><span class="plain"><b>' + esc(name(r)) + "</b>" + (r.alt ? ' <i class="small">' + esc(r.alt) + "</i>" : "") + "</span>" +
+      '<span class="sm">' + esc(r.chapter) + (r.yield ? " · " + esc(r.yield) : "") + " · " + (r.diet === "veg" ? "Veg" : r.diet === "egg" ? "Egg" : "Non-veg") + (done ? " · cooked " + esc(done) : "") + "</span>" +
+      (have.length ? '<span class="sm">Uses ' + esc(have.map(k => PDEF[k].label).join(", ")) + "</span>" : "") +
+      (r.uses.length ? '<span class="sm">Book base recipes: ' + r.uses.filter(u => B3[u]).map(u => '<button type="button" class="linkish" data-b3go="' + esc(u) + '">' + esc(B3[u].title) + " (p. " + B3[u].page + ")</button>").join(", ") + "</span>" : "") +
+      '</span><span class="meta"><span class="chip">p. ' + r.page + "</span>" + r.flags.map(f => '<span class="chip">' + esc(B3FLAG[f]) + "</span>").join("") +
+      miss.map(k => '<button type="button" class="chip out" data-get="' + k + '">Get ' + esc(PDEF[k].label) + "</button>").join("") +
+      '<button type="button" class="chip' + (want ? " on" : "") + '" data-b3="want|' + esc(r.id) + '" aria-pressed="' + !!want + '">' + (want ? "★ Want to try" : "☆ Want to try") + "</button>" +
+      '<button type="button" class="chip' + (done ? " on" : "") + '" data-b3="cooked|' + esc(r.id) + '" aria-pressed="' + !!done + '">' + (done ? "✓ Cooked" : "Cooked it") + "</button>" +
+      '<a class="chip" href="' + b3Ask(r) + '" target="_blank" rel="noopener">Ask Claude</a></span></li>';
+  }).join("") + (list.length > b3Limit ? '<li class="row"><button type="button" class="btn" id="b3-more">Show more (' + (list.length - b3Limit) + " left)</button></li>" : "") ||
+    '<li class="empty">No dish matches. Clear a filter or the search.</li>';
+}
+
 /* ---------- render ---------- */
 let currentTab = "today";
-const RENDER = { today: renderToday, cook: renderCook, surprise: renderSurprise, me: renderMe, recipes: renderRecipes, prep: renderPrep, pantry: renderPantry, shop: renderShop, track: renderTrack, ref: renderRef, setup: renderSetup };
+const RENDER = { today: renderToday, cook: renderCook, surprise: renderSurprise, me: renderMe, recipes: renderRecipes, books: renderBooks, prep: renderPrep, pantry: renderPantry, shop: renderShop, track: renderTrack, ref: renderRef, setup: renderSetup };
 function render() {
   resetVariety();
   const fid = document.activeElement && document.activeElement.id;
@@ -1548,6 +1637,8 @@ const now = () => Math.floor(Date.now() / 1000);
 document.addEventListener("change", e => {
   const t = e.target;
   if (changeHousehold(t)) return;
+  // the search box re-renders on "input"; re-rendering again on its "change" (fired on blur) would swallow the next tap
+  if (t.id && t.id.startsWith("b3-")) { if (t.id !== "b3-q") { b3Limit = 60; renderBooks(); } return; }
   if (t.id === "nutrition-person") { viewPerson = null; apply(s => { s.set.nutritionPerson = t.value; }); return; }
   if (t.dataset.step != null) { const steps = checkedSteps[dlgId] || []; checkedSteps[dlgId] = t.checked ? [...new Set([...steps, +t.dataset.step])] : steps.filter(i => i !== +t.dataset.step); return; }
   if (t.id === "set-gap") { const v = +t.value; apply(s => { s.set.varietyGap = v; }); return; }
@@ -1575,7 +1666,7 @@ document.addEventListener("change", e => {
   else if (["c-course", "c-diet", "c-time", "r-cuis", "r-course", "r-diet", "r-app", "r-hide", "r-sort", "r-time"].includes(t.id)) render();
   else if (["s-course", "s-cuis", "s-diet", "s-ready", "s-quick", "s-new"].includes(t.id)) shuffle();
 });
-document.addEventListener("input", e => { const id = e.target.id; if (id === "r-q" || id === "p-q" || id === "c-q") render(); else if (id === "pk-q") renderPickList(); });
+document.addEventListener("input", e => { const id = e.target.id; if (id === "r-q" || id === "p-q" || id === "c-q" || id === "b3-q") render(); else if (id === "pk-q") renderPickList(); });
 document.addEventListener("click", e => {
   const t = e.target; if (!t.closest) return;
   const c = sel => t.closest(sel);
@@ -1591,6 +1682,10 @@ document.addEventListener("click", e => {
   if ((el = c("[data-edit-meal]"))) { const sl = el.dataset.editMeal, on = !editingMeals.has(sl); if (on) editingMeals.add(sl); else editingMeals.delete(sl); const m = el.closest(".meal"); if (m) m.classList.toggle("editing", on); el.setAttribute("aria-pressed", String(on)); el.textContent = on ? "Done" : "Edit dishes"; return; }
   if ((el = c("[data-view-person]"))) { viewPerson = el.dataset.viewPerson; $("#day-nutri").innerHTML = dayPanelHTML(planOf(selDate), selDate); return; }
   if ((el=c('[data-hh-open]'))) {const [sl,id]=el.dataset.hhOpen.split('|'),p=planOf(selDate),r=dish(id),k=(p.m[sl]||[]).find(x=>x[0]===id)?.[1]||1,n=mealServings(p,sl,r,k);if(!n)return;openRecipe(id);dlgServ=n;openRecipe(id,true);$('#dlg-slot').value=sl;$('#dlg-date').value=selDate;return;}
+  if (c("#b3-clear")) { ["b3-q","b3-ch","b3-diet","b3-show"].forEach(id => $("#"+id).value=""); ["b3-now","b3-quick"].forEach(id => { $("#"+id).checked=false; }); $("#b3-oven").checked=true; b3Limit = 60; renderBooks(); return; }
+  if (c("#b3-more")) { b3Limit += 120; renderBooks(); return; }
+  if ((el = c("[data-b3]"))) { const [what, id] = el.dataset.b3.split("|"); b3Toggle(what, id); return; }
+  if ((el = c("[data-b3go]"))) { const row = document.getElementById("b3r-" + el.dataset.b3go); if (row) { row.scrollIntoView({ block: "center" }); row.classList.add("flash"); setTimeout(() => row.classList.remove("flash"), 1500); } else { $("#b3-q").value = B3[el.dataset.b3go].title; renderBooks(); } return; }
   if (c("#r-clear")) { ["r-q","r-cuis","r-course","r-diet","r-app","r-sort","r-time"].forEach(id => $("#"+id).value=""); $("#r-hide").checked=false; renderRecipes(); return; }
   if (c("#bk-download")) {
     const name = "kitchen-backup-" + todayStr() + ".json", txt = JSON.stringify(S, null, 2);
@@ -1719,7 +1814,7 @@ function applyTheme(mode) {
   syncThemeChrome();
 }
 if (darkQuery) { try { darkQuery.addEventListener("change", syncThemeChrome); } catch (e) { darkQuery.addListener && darkQuery.addListener(syncThemeChrome); } }
-const TAB_NAMES = { today: "Today", cook: "Cook from pantry", recipes: "Recipes", prep: "Prep skills", shop: "Shopping", surprise: "Surprise me", me: "Me & health", pantry: "Pantry", track: "Learn to cook", ref: "Reference", setup: "Settings" };
+const TAB_NAMES = { today: "Today", cook: "Cook from pantry", recipes: "Recipes", books: "Bookshelf", prep: "Prep skills", shop: "Shopping", surprise: "Surprise me", me: "Me & health", pantry: "Pantry", track: "Learn to cook", ref: "Reference", setup: "Settings" };
 const wideQuery = window.matchMedia ? window.matchMedia("(min-width: 1024px)") : null;
 const sidebarPinned = () => !!wideQuery && wideQuery.matches;
 function setDrawerInert() { const d = $("#drawer"); d.inert = !sidebarPinned() && !d.classList.contains("open"); }

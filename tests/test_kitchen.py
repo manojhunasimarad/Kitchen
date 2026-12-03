@@ -35,6 +35,18 @@ class RecipeTests(unittest.TestCase):
             if r['diet']=='veg': self.assertFalse(any(s<=meat|{'eggs'} for s in sole),r['id'])
             if r['diet']=='egg': self.assertFalse(any(s<=meat for s in sole),r['id'])
         for x in self.data['extras']: self.assertIsNone(banned.search(x['title']),x['id'])
+        for b in self.data['book3']['recipes']:
+            self.assertIsNone(banned.search(b['title']+' '+b['sub']+' '+b['alt']),b['id'])
+            if b['diet']!='nonveg': self.assertFalse(set(b['main'])&meat,b['id'])
+    def test_book3_is_an_index_only(self):
+        """660 Curries is a published book: the app keeps titles, pages and tags, never ingredient lines or method."""
+        b3=self.data['book3']; pantry={p['key'] for p in self.data['pantry']}
+        self.assertGreater(len(b3['recipes']),600)
+        ids={r['id'] for r in b3['recipes']}; self.assertEqual(len(ids),len(b3['recipes']))
+        for r in b3['recipes']:
+            self.assertEqual(set(r),{'id','page','title','sub','alt','chapter','yield','diet','main','flags','uses'},r['id'])
+            self.assertIn(r['chapter'],b3['chapters']); self.assertTrue(set(r['main'])<=pantry,r['id'])
+            self.assertTrue(set(r['uses'])<=ids,r['id']); self.assertLess(len(r['title']+r['sub']),140,r['id'])
     def test_prep_guides(self):
         import re
         guides=self.data['prep']; self.assertGreaterEqual(len(guides),9)
