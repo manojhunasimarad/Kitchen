@@ -45,6 +45,29 @@ or alcohol are left out under the food rules below; lamb dishes work with mutton
 in `books/660_Curries.pdf` (not committed) and run `python tools/book3_index.py`, then `tools/build_data.py` and
 `tools/build_page.py`. `tests/test_kitchen.py` checks that the index holds no recipe text.
 
+## Cookbook library: six books, about 2,000 recipes
+
+**Cookbook library** (in the menu, under Cook) lists 2,078 recipes from six of your cookbooks: *India: The Cookbook*
+(Pushpesh Pant), *660 Curries* (Raghavan Iyer), *Made in India* (Meera Sodha), *Rick Stein's India*, *Indian Cookery*
+(Madhur Jaffrey) and *Thali* (Maunika Gowardhan). Search by dish, Indian name, region or book; filter by book, dish type
+(dal, paneer, rice and biryani, breads, chicken, lamb and mutton, fish…), veg/egg/non-veg, Want to try, Cooked, or
+"with a photo". ☆ Want to try and Cooked it sync with the rest of your data, and **Ask Claude** opens a chat to adapt a
+dish to your kitchen.
+
+**Full recipes stay on your devices.** The website (public) carries only the index: titles, Indian names, book,
+chapter, pages, servings, region and times. Tap **Add my recipes** and pick your zips:
+`Indian_Recipes_3_index_and_reference.zip` gives the full text (ingredients, method, notes) and the book notes on
+spices, techniques and menus; `Indian_Recipes_1_veg.zip` and `Indian_Recipes_2_nonveg.zip` add the photos. They are read
+on the device, one file at a time, saved in the browser's storage and never uploaded. Then every dish has **Open**:
+the full recipe with photos, step ticks, ⏱ timers on timed steps, and *No oven or grill* filtering plus ingredient search.
+It works offline. Add the zips on each device (phone app, Chrome, laptop). Pushpesh Pant's recipes were read by OCR from
+a scanned book, so they show a warning and the page photo to check amounts against.
+
+Following the food rules below, the zips already leave out beef and pork dishes, and the index also leaves out 12
+dishes that need alcohol, pork or gelatine; "lamb or beef" dishes are listed as lamb. To rebuild the index after
+re-extracting, run `python tools/library_index.py path/to/Indian_Recipes_3_index_and_reference.zip`, then
+`tools/build_data.py` and `tools/build_page.py`. `tests/test_kitchen.py` checks that the index holds no recipe text.
+
 ## Prep ahead, batch prep and the fridge switch
 
 Today opens with a **Prep ahead** card covering the next four days of the plan: soaking (rajma, chole, kala chana,

@@ -715,7 +715,10 @@ data = {"recipes": recipes,
         # Book 3 (660 Curries): an index of your own copy (titles, pages, tags). No recipe text is stored.
         "book3": {**json.loads((ROOT / "data" / "b3_index.json").read_text(encoding="utf-8")),
                   # what the book teaches, in our own words, linked to its dishes
-                  **json.loads((ROOT / "data" / "b3_lessons.json").read_text(encoding="utf-8"))}}
+                  **json.loads((ROOT / "data" / "b3_lessons.json").read_text(encoding="utf-8"))},
+        # Cookbook library: an index of 2,090 recipes from your six cookbooks (built by tools/library_index.py).
+        # No recipe text: the full recipes are loaded from your own zips on each device.
+        "library": json.loads((ROOT / "data" / "library_index.json").read_text(encoding="utf-8"))}
 _ids = {r["id"] for r in recipes}
 assert set(data["advance"]["recipes"]) <= _ids, set(data["advance"]["recipes"]) - _ids
 json.dump(data, open(ROOT / "data" / "data.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, separators=(",", ":"))

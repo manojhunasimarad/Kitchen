@@ -50,6 +50,23 @@ class RecipeTests(unittest.TestCase):
         for l in b3['lessons']:
             self.assertTrue(set(l['dishes'])<=ids,l['id']); self.assertTrue(set(l['pantry'])<=pantry,l['id'])
         for f in ('pdf.min.js','pdf.worker.min.js','LICENSE'): self.assertTrue((ROOT/'vendor'/'pdfjs'/f).exists(),f)
+    def test_library_is_an_index_only(self):
+        """The cookbook library is from published books and this site is public: titles, pages and tags only.
+        The full recipes are loaded on each device from the owner's own zips (src/library.js)."""
+        import re
+        lib=self.data['library']; codes={b['code'] for b in lib['books']}
+        self.assertGreater(len(lib['recipes']),2000)
+        self.assertEqual(len({r['id'] for r in lib['recipes']}),len(lib['recipes']))
+        banned=re.compile(r'\b(beef|pork|bacon|ham|lard|sausages?|salami|veal|gelatine?|wine|beer|rum|brandy|whisky|vodka|feni|toddy|liqueur)\b',re.I)
+        for r in lib['recipes']:
+            self.assertTrue(set(r)<={'id','t','alt','d','ty','b','ch','sv','or','pg','ocr','img','bp','tm'},r['id'])
+            self.assertIn(r['b'],codes); self.assertIn(r['ty'],lib['types']); self.assertIn(r['d'],('veg','egg','nonveg'))
+            self.assertLess(len(r['t']),140,r['id']); self.assertLessEqual(len(r.get('sv','')+r.get('or','')+r.get('tm','')),140,r['id'])
+            self.assertIsNone(banned.search(r['t']+' '+' '.join(r.get('alt',[]))),r['id'])
+            if r['ty'] in ('chicken-poultry','lamb-mutton','fish-seafood','other-meat'): self.assertEqual(r['d'],'nonveg',r['id'])
+        js=(ROOT/'src'/'library.js').read_text(encoding='utf-8'); page=(ROOT/'index.html').read_text(encoding='utf-8')
+        self.assertIn('indexedDB.open("kfz-library"',js); self.assertNotIn('fetch(',js)
+        self.assertIn('id="panel-lib"',page); self.assertIn('function renderLib',page)
     def test_prep_guides(self):
         import re
         guides=self.data['prep']; self.assertGreaterEqual(len(guides),9)
