@@ -39,9 +39,9 @@ const linkedDinner = q => q.s === 1 && (q.m.l || []).length > 0 && sameRows(q.m.
    cook still comes first; freshness comes before budget and pantry. */
 function chooseDish(sl, diet, sessions, rng, avoid, preferReady, prefer, soft) {
   const h = household(), holds = (sl === 'l' && sessions <= 2) || (sl === 'd' && sessions === 1);
-  const base = D.recipes.filter(r => isMain(r, sl) && dishDiet(r) === diet && !(avoid || []).includes(r.id) && !H.equipmentIssues(r, h).length);
+  const base = D.recipes.filter(r => isMain(r, sl) && dishDiet(r) === diet && !(avoid || []).includes(r.id) && !H.equipmentIssues(r, h).length && !hardSkip(r.id));
   const fits = r => (!holds || r.holds) && (sl !== 'b' || breakfastFits(r, sessions));
-  const liked = prefer || (() => true);
+  const hl = healthLike(), liked = r => (!prefer || prefer(r)) && (!hl || hl(r));
   const tiers = [r => fits(r) && liked(r) && budgetOk(r) && (!preferReady || !status(r).missing.length), r => fits(r) && liked(r) && budgetOk(r), r => fits(r) && liked(r), fits, r => !holds || r.holds, () => true];
   const fresh = (soft || []).length ? base.filter(r => !soft.includes(r.id)) : base;
   const order = [[0, fresh], [1, fresh], [2, fresh], [3, fresh], [0, base], [1, base], [2, base], [3, base], [4, fresh], [4, base], [5, fresh], [5, base]];
@@ -79,6 +79,7 @@ function addPairs(rows) {
 const defaultCache = {};
 function defaultMenu(ds, sessions) {
   const h = household(), near = recentAround(ds), rules = V.rulesOn(ds, fixedRules());
+  if (isFastDay(ds)) { varietyMemo().notes[ds + '|' + sessions] = []; return fastMenu(ds, near); }
   const key = ds + '|' + sessions + '|' + JSON.stringify(h) + '|' + JSON.stringify(near) + '|' + JSON.stringify(rules);
   const memo = varietyMemo();
   if (defaultCache[key]) { const c = JSON.parse(defaultCache[key]); memo.notes[ds + '|' + sessions] = c.notes; return c.m; }
@@ -127,7 +128,7 @@ const mainCourse = r => !!r && ['breakfast', 'main', 'soup'].includes(r.course);
    ever looks back at plans that are already settled. */
 /* Days before the rule existed (VARIETY_FROM) keep the menu that was shown then. */
 function recentAround(ds) {
-  const gap = varietyGap(); if (gap < 2 || ds < VARIETY_FROM) return {};
+  const gap = planGap(); if (ds < VARIETY_FROM) return {};
   const memo = varietyMemo();
   if (memo.near[ds]) return memo.near[ds];
   memo.near[ds] = {};
@@ -150,7 +151,9 @@ function recentAround(ds) {
     const id = k.slice(2);
     if (k.startsWith('r-') && mainCourse(R[id]) && Number.isFinite(ts)) out.push({ id, date: ymd(new Date(ts > 1e12 ? ts : ts * 1000)), src: 'cooked' });
   });
-  return (memo.near[ds] = V.nearby(ds, gap, out));
+  const near = gap >= 2 ? V.nearby(ds, gap, out) : {}, blocks = choiceBlocks(ds);
+  Object.keys(blocks).forEach(id => { if (!near[id] || blocks[id].src === 'skip') near[id] = blocks[id]; });
+  return (memo.near[ds] = near);
 }
 const isPinned = (p, sl, id) => (p.pin?.[sl] || []).includes(id);
 /* Swap repeats for the closest fit: same course and diet, same cuisine and need for rice or rotis where
@@ -205,6 +208,8 @@ function placeRows(rows0, sl, id, k, how) {
 }
 const shortDate = ds => { const d = parseYmd(ds); return DAYS[dayIdx(d)] + ' ' + d.getDate(); };
 function seenText(seen) {
+  if (seen.src === 'skip') return seen.until === 'forever' ? 'skipped' : 'skipped until ' + shortDate(seen.until);
+  if (seen.used) return 'had on ' + shortDate(seen.date) + ' (no repeats)';
   const when = seen.days === -1 ? 'yesterday' : seen.days === 1 ? 'tomorrow' : shortDate(seen.date);
   if (seen.days > 0) return 'planned for ' + when;
   return { cooked: 'cooked ', ate: 'eaten ', menu: 'on the menu ', plan: 'planned ' }[seen.src] + (seen.days === -1 ? when : 'on ' + when);
@@ -398,7 +403,8 @@ function swapDish(sl, i) {
   let list;
   if (X[row[0]]) list = D.extras.filter(x => x.id !== row[0] && dishDiet(x) === dishDiet(old) && !here.includes(x.id));
   else if (CARBS.includes(row[0])) list = CARBS.filter(id => id !== row[0]).map(id => R[id]);
-  else list = D.recipes.filter(r => r.id !== row[0] && r.course === old.course && dishDiet(r) === dishDiet(old) && !here.includes(r.id) && !H.equipmentIssues(r, h).length && (sl !== 'b' || breakfastFits(r, p.s)) && (sl !== 'l' || lunchFits(r, p.s)));
+  else if (isFastDay(selDate) && old.fast) list = FASTDISH().filter(r => r.id !== row[0] && !hardSkip(r.id));
+  else list = D.recipes.filter(r => r.id !== row[0] && !hardSkip(r.id) && r.course === old.course && dishDiet(r) === dishDiet(old) && !here.includes(r.id) && !H.equipmentIssues(r, h).length && (sl !== 'b' || breakfastFits(r, p.s)) && (sl !== 'l' || lunchFits(r, p.s)));
   const near = recentAround(selDate), ready = list.filter(r => !R[r.id] || (!status(r).missing.length && budgetOk(r)));
   const pools = [ready.filter(r => !near[r.id]), list.filter(r => !near[r.id]), ready, list].filter(l => l.length);
   const pick = pools.length ? pickWeighted(pools[0], Math.random) : null; if (!pick) return;
@@ -453,7 +459,7 @@ function dishHTML(p, sl, id, k, i) {
     recipientsHTML(p, sl, r, nice(n) + (n === 1 ? ' serving' : ' servings') + ' · ' + esc(forTxt)) +
     '<div class="hd-c"><span class="cnt"><button type="button" data-dish="' + sl + '|' + i + '|-1" aria-label="Smaller portions of ' + esc(r.title) + '">−</button>×' + nice(k) + '<button type="button" data-dish="' + sl + '|' + i + '|1" aria-label="Bigger portions of ' + esc(r.title) + '">+</button></span>' +
     (main ? '<button type="button" class="x pin" data-pin="' + sl + '|' + i + '" aria-pressed="' + pinned + '" aria-label="' + (pinned ? 'Unpin ' : 'Pin ') + esc(r.title) + (pinned ? '' : ' to this day') + '" title="' + (pinned ? 'Pinned: variety and cooking-mode changes leave it here' : 'Pin to this day') + '">📌</button>' : '') +
-    '<button type="button" class="x" data-swap="' + sl + '|' + i + '" aria-label="Swap ' + esc(r.title) + ' for another dish" title="Swap">⟳</button><button type="button" class="x" data-rm="' + sl + '|' + i + '" aria-label="Remove ' + esc(r.title) + '" title="Remove">×</button></div></li>';
+    (main && R[id] ? '<button type="button" class="x" data-skipsheet="' + sl + '|' + i + '" aria-label="Skip ' + esc(r.title) + '" title="Skip for now or forever">⊘</button>' : '') + '<button type="button" class="x" data-swap="' + sl + '|' + i + '" aria-label="Swap ' + esc(r.title) + ' for another dish" title="Swap">⟳</button><button type="button" class="x" data-rm="' + sl + '|' + i + '" aria-label="Remove ' + esc(r.title) + '" title="Remove">×</button></div></li>';
 }
 const editingMeals = new Set();   // meals whose dish controls (− + 📌 ⟳ ×, add, shuffle) are showing
 function mealHTML(p, sl, me) {
@@ -546,6 +552,7 @@ function renderToday() {
     (night ? '<span><b>Night before</b>' + esc(night) + '</span>' : '') + '</div>';
   $('#day-reset').hidden = !S.plan[selDate] || !!S.plan[selDate].auto;
   const vc = $('#variety-card'); if (vc) vc.innerHTML = varietyCardHTML();
+  const bc = $('#batch-card'); if (bc) bc.innerHTML = batchCardHTML();
   $('#day-nutri').innerHTML = dayPanelHTML(p, selDate);
   $('#check-card').innerHTML = checkCardHTML();
   const pc = $('#prep-card'); if (pc) { const open = $('#batch-prep')?.open; pc.innerHTML = prepCardHTML(); if (open) $('#batch-prep').open = true; }
@@ -553,6 +560,8 @@ function renderToday() {
 
 /* ---------- Today: variety and fixed dishes ---------- */
 function varietyLineHTML(ds, p) {
+  const f = fastCfg();
+  if (isFastDay(ds)) return '<p class="var-line"><b>Fasting day</b> One meal, ' + SLOT[f.sl].toLowerCase() + ', from fasting-friendly dishes. Fruit and water through the day as you like. Change it under Variety below.</p>';
   const notes = varietyNotes(ds, p); if (!notes.length) return '';
   return '<p class="var-line"><b>For variety</b> ' + notes.map(n => SLOT[n.sl].toLowerCase() + ': ' + esc(R[n.from].title) + ' → ' + esc(R[n.to].title) + ' (' + esc(seenText(n.seen)) + ')').join('; ') + '. Tap 📌 on a dish to keep it.</p>';
 }
@@ -560,7 +569,7 @@ const WEEKDAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturd
 function varietyCardHTML() {
   const gap = varietyGap(), rules = fixedRules(), log = S.set.cooked || {}, today = todayStr();
   const days = Object.keys(log).filter(d => d >= V.addDays(today, -7)).sort().reverse();
-  return '<details class="recipe-details" id="variety-box"><summary>Variety and fixed dishes' + (rules.length ? ' · ' + rules.length + ' fixed' : '') + '</summary>' +
+  return '<details class="recipe-details" id="variety-box"><summary>Variety: no repeats, skips, fasting day and fixed dishes' + (rules.length ? ' · ' + rules.length + ' fixed' : '') + '</summary>' + choicesHTML() +
     '<label class="f">Don’t repeat a breakfast or main within<select id="set-gap">' + V.GAPS.map(g => '<option value="' + g + '"' + (g === gap ? ' selected' : '') + '>' + (g ? g + ' days' : 'Off (follow the weekly menu)') + '</option>').join('') + '</select>' +
     '<span class="hint">Days you haven’t edited swap a dish you cooked, ate or have on the menu that close for a similar one (same diet and meal, same cuisine where possible). Dishes you pin 📌 or fix below never move; on days you edited, a repeat is only marked.</span></label>' +
     '<h3 class="var-h">Fixed dishes</h3>' + (rules.length ? '<ul class="plain var-list">' + rules.map(x => {

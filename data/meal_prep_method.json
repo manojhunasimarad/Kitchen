@@ -1,0 +1,39 @@
+{
+  "_about": "How batch cooking works in this kitchen: the method common to the meal-prep books and sites below, written in our own words and adapted to an Indian home kitchen with 4 burners, a 3 L and a 5 L pressure cooker, one air fryer, a sandwich maker, a pull chopper and a fridge (no oven, no freezer planning). No recipes are copied from them.",
+  "principles": [
+    {"title": "Plan the week before you shop", "points": [
+      "Pick the week's dishes first, then check the pantry, then shop once for the gaps. The app does it in that order: Pantry check, the week's menu, the shopping list.",
+      "Choose dishes that share bases: one big batch of chopped onions, ginger-garlic paste and tomato purée feeds four or five curries.",
+      "Mix dishes that keep (dals, rajma, chole, dry sabzis, pulao) with a few that must be fresh (rotis, dosa, anything fried or air-fried)."]},
+    {"title": "Cook components, not only full meals", "points": [
+      "Components keep longer and combine in more ways: boiled chana and rajma, cooked dal (untempered), boiled potatoes, chapati dough, roasted peanuts and rava, tamarind extract.",
+      "Temper (tadka) on the day: a 3-minute tadka makes a 2-day-old dal taste freshly made.",
+      "Cook rice for at most one day ahead; cool it fast and keep it cold."]},
+    {"title": "Run everything at once", "points": [
+      "Start the longest pressure-cooker job first (rajma, chole, mutton), then the second cooker, then chop while both whistle.",
+      "The pull chopper turns 1 kg of onions into a tub in about 15 minutes; chop all the week's onions and tomatoes in one go.",
+      "Use the air fryer for anything that would otherwise need a burner and your attention (tikka, cutlets, roasted vegetables), and the sandwich maker for quick breakfasts on the day.",
+      "Keep one burner free for tadkas and the tawa."]},
+    {"title": "Keep it safe", "points": [
+      "Cool cooked food with lids off and get it into the fridge within 2 hours.",
+      "Cooked curries and dals: 2–3 days in the fridge, up to 4 at most. Rice: 1 day. That is why the week has a Sunday session and a Wednesday top-up.",
+      "Portion into boxes labelled with the day and meal, reheat only what you eat, once, until steaming hot.",
+      "Ginger-garlic paste and garlic in oil must stay in the fridge."]},
+    {"title": "Make weekdays short", "points": [
+      "A weekday meal becomes: reheat the batch dish, make rotis or rice fresh, add curd or a salad. About 15–25 minutes.",
+      "Do the night-before jobs (soaking, setting curd, moving the next day's box to the front) as one 5-minute routine.",
+      "Rotate: the no-repeat rule keeps the same curries from coming back every week."]},
+    {"title": "Try it, then decide", "points": [
+      "Run one batch week. Note how long the session really took and what got eaten or wasted.",
+      "If it worked, keep it on; if not, switch back to cooking daily. The app asks at the end of the trial week."]}
+  ],
+  "sources": [
+    {"title": "Archana's Kitchen: Indian meal plans and recipes", "url": "https://www.archanaskitchen.com/"},
+    {"title": "Vidhya's Home Cooking: Indian weekly meal prep", "url": "https://www.vidhyashomecooking.com/"},
+    {"title": "Downshiftology: meal prep basics", "url": "https://downshiftology.com/"},
+    {"title": "The Batch Lady: batch cooking", "url": "https://thebatchlady.com/"},
+    {"title": "The Kitchn: Power Hour meal prep", "url": "https://www.thekitchn.com/collection/power-hour-meal-prep"},
+    {"title": "Budget Bytes: budget meal prep", "url": "https://www.budgetbytes.com/"}
+  ],
+  "books": ["Cook Once Eat All Week", "Meal Prep Cookbook: The Essential Meal Prep Guide", "Meal Prep for Weight Loss", "Meal Prep Made Frugal", "Meal Prep: The Complete Meal Prep Cookbook", "Meal Preps: Meal Prep for a Month Plan"]
+}

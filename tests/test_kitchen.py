@@ -15,7 +15,7 @@ class RecipeTests(unittest.TestCase):
         cls.data=json.loads((ROOT/'data/data.json').read_text(encoding='utf-8'))
         cls.recipes={r['id']:r for r in cls.data['recipes']}
     def test_structural_contract(self):
-        self.assertEqual(len(self.recipes),183)
+        self.assertEqual(len(self.recipes),188)
         pantry={p['key'] for p in self.data['pantry']}
         for r in self.recipes.values():
             self.assertTrue(r['steps']);self.assertTrue(r['ingredients']);self.assertGreater(r['yield'],0)
@@ -67,6 +67,20 @@ class RecipeTests(unittest.TestCase):
         js=(ROOT/'src'/'library.js').read_text(encoding='utf-8'); page=(ROOT/'index.html').read_text(encoding='utf-8')
         self.assertIn('indexedDB.open("kfz-library"',js); self.assertNotIn('fetch(',js)
         self.assertIn('id="panel-lib"',page); self.assertIn('function renderLib',page)
+    def test_fasting_dishes(self):
+        """The weekly fast plans from these: no grains, pulses, onion or garlic."""
+        import re
+        fast=[r for r in self.recipes.values() if r.get('fast')]
+        self.assertGreaterEqual(len(fast),6)
+        bad=re.compile(r'\b(onion|garlic|atta|rice|wheat|maida|besan|dal|rava|bread|hing)\b',re.I)
+        for r in fast:
+            names=' '.join(i['name'] for g in r['ingredients'] for i in g['items'])
+            self.assertIsNone(bad.search(names),r['id'])
+            self.assertIn(r['course'],('breakfast','main'),r['id'])
+        self.assertTrue(any(r['course']=='breakfast' for r in fast)); self.assertTrue(any(r['course']=='main' for r in fast))
+    def test_meal_prep_method(self):
+        mp=self.data['mealprep']; self.assertGreaterEqual(len(mp['principles']),5)
+        for s in mp['sources']: self.assertTrue(s['url'].startswith('https://'))
     def test_prep_guides(self):
         import re
         guides=self.data['prep']; self.assertGreaterEqual(len(guides),9)

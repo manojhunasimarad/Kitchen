@@ -344,6 +344,7 @@ for r in recipes:
 from nutrition import recipe_total, rounded, scaled, add, FIELDS  # noqa: E402
 from world_recipes import WORLD, EXTRAS  # noqa: E402
 from gap_recipes import GAP  # noqa: E402
+from fast_recipes import FAST, FAST_IDS  # noqa: E402
 from audit import AUDIT, HEALTH_SOURCES  # noqa: E402
 
 COURSE_BY_CHAPTER = {"Breads and rice": "side", "Breakfasts": "breakfast", "Dals and beans": "main",
@@ -417,7 +418,7 @@ for r in recipes:
 
 # ------------------------------------------------------------------ world recipes
 SAND = re.compile(r"sandwich maker", re.I)
-for w in WORLD + GAP:
+for w in WORLD + GAP + FAST:
     groups, needs, tot = [], [], {}
     for gname, items in w["ing"]:
         rows = []
@@ -457,6 +458,8 @@ from regional_recipes import load_regional
 recipes.extend(load_regional(KEYS))
 
 for r in recipes:
+    if r["id"] in FAST_IDS:
+        r["fast"] = True  # fasting-day (vrat) dish: no grains, pulses, onion or garlic
     r["proteinNum"] = round(r["nutr"]["p"])
     r["protein"] = f'~{round(r["nutr"]["p"])} g'
     # dishes that stay good packed hot in an insulated box (curries, dals, rice one-pots)
@@ -718,7 +721,9 @@ data = {"recipes": recipes,
                   **json.loads((ROOT / "data" / "b3_lessons.json").read_text(encoding="utf-8"))},
         # Cookbook library: an index of 2,090 recipes from your six cookbooks (built by tools/library_index.py).
         # No recipe text: the full recipes are loaded from your own zips on each device.
-        "library": json.loads((ROOT / "data" / "library_index.json").read_text(encoding="utf-8"))}
+        "library": json.loads((ROOT / "data" / "library_index.json").read_text(encoding="utf-8")),
+        # how batch cooking works here, in our own words (Reference → Meal prep; Today → batch-prep week)
+        "mealprep": json.loads((ROOT / "data" / "meal_prep_method.json").read_text(encoding="utf-8"))}
 _ids = {r["id"] for r in recipes}
 assert set(data["advance"]["recipes"]) <= _ids, set(data["advance"]["recipes"]) - _ids
 json.dump(data, open(ROOT / "data" / "data.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, separators=(",", ":"))

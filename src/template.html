@@ -177,6 +177,14 @@ a.chip { text-decoration: none; color: inherit; }
 .lib-photos { display: flex; gap: 8px; overflow-x: auto; margin: 8px 0; }
 .lib-photos img { height: 220px; max-width: 92vw; object-fit: contain; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
 .lib-ing li { margin: 3px 0; }
+.btime { padding-left: 0; list-style: none; margin: 6px 0; }
+.btime li { padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.btime .mono { display: inline-block; min-width: 96px; font-weight: 700; }
+.bsess { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.bsess h4 { margin: 0 0 4px; }
+.bsteps li { margin: 6px 0; }
+.bdays li { margin: 6px 0; }
+.choices { margin: 6px 0 10px; }
 .lib-ref h3 { margin: 14px 0 4px; }
 #b3-lessons .lesson h3 { margin: 0 0 4px; }
 #b3-lessons .lesson ul { margin: 4px 0 6px; padding-left: 20px; }
@@ -611,6 +619,7 @@ details.who-box > summary .muted { font-weight: 400; text-decoration: underline;
     </div>
     </details>
     <p class="plan-note" id="plan-note" role="status" hidden></p>
+    <div id="batch-card"></div>
     <div id="check-card"></div>
     <div id="prep-card"></div>
     <section class="kot" id="kot" aria-label="Day plan"></section>
@@ -1240,7 +1249,9 @@ function table(head, rows, numCols) {
 function renderRef() {
   const F = D.ref;
   const A = D.audit, src = keys => keys.split(" ").map(k => A.sources[k] ? '<a href="' + esc(A.sources[k][1]) + '" target="_blank" rel="noopener">' + esc(A.sources[k][0].split(":")[0]) + "</a>" : "").join(", ");
-  $("#refs").innerHTML =
+  const MP = D.mealprep;
+  $("#refs").innerHTML = (MP ? '<section id="ref-mealprep"><h2>Meal prep: how batch cooking works here</h2>' + MP.principles.map(p => "<h3>" + esc(p.title) + '</h3><ul class="plain">' + p.points.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>").join("") +
+    '<p class="small">Drawn from these sites (and, kept on your own device, the meal-prep books ' + esc(MP.books.join(", ")) + '), adapted to an Indian kitchen without an oven: ' + MP.sources.map(s => '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + "</a>").join(" · ") + "</p></section>" : "") +
     '<section><h2>Recipe checks and limits</h2><p class="banner">Historical notes dated ' + esc(A.date) + ". " + esc(A.limits) + '</p><details><summary>Original review claims · not independently rerun</summary><ul class="plain">' + A.summary.map(s => "<li>" + esc(s) + "</li>").join("") + "</ul></details>" +
     '<h3>Historical changes</h3><ul class="plain">' + A.fixed.map(s => "<li>" + esc(s) + "</li>").join("") + "</ul>" +
     '<h3>Historical source comparisons</h3><div class="tbl-wrap"><table><thead><tr><th>What</th><th>Original app value</th><th>Published</th><th>Historical result</th><th>Source</th></tr></thead><tbody>' +
@@ -1272,6 +1283,7 @@ const LABS = [
   { k: "ua", n: "Uric acid", u: "mg/dL", r: { m: [3.4, 7.0], f: [2.4, 6.0] } },
   { k: "creat", n: "Creatinine", u: "mg/dL", r: { m: [0.7, 1.3], f: [0.6, 1.1] } },
   { k: "zinc", n: "Zinc (serum)", u: "µg/dL", r: [70, 120] },
+  { k: "urea", n: "Urea", u: "mg/dL", r: [17, 43] },
 ];
 function labRange(L) { const e = S.labs[L.k] || {}; let r = Array.isArray(L.r) ? L.r : L.r[(S.me && S.me.sex) || "m"]; if (e.lo != null || e.hi != null) r = [e.lo != null ? e.lo : r[0], e.hi != null ? e.hi : r[1]]; return r; }
 const rangeTxt = r => (r[0] <= 0 ? "under " + (r[1] + (r[1] % 1 ? 0.1 : 1)).toFixed(r[1] % 1 ? 1 : 0).replace(/\.0$/, "") : r[1] >= 999 ? r[0] + " or more" : r[0] + "–" + r[1]);
@@ -1304,6 +1316,7 @@ const ADV = {
   ua: { t: "Uric acid above range", focus: null, tips: ["Limit organ meats, prawns and other shellfish, and big portions of mutton.", "Avoid beer and sugary drinks.", "Drink 2.5–3 litres of water a day.", "Dals, vegetables, eggs, milk and curd are fine."] },
   creat: { t: "Creatinine above range", focus: null, tips: ["See a doctor before eating a lot of protein; they may check your kidney function (eGFR).", "Stay well hydrated, and avoid creatine supplements and painkillers like ibuprofen unless your doctor agrees."] },
   zinc: { t: "Low zinc", focus: "zn", tips: ["Zinc foods: chicken, mutton, eggs, chana, dals, peanuts, sesame and pumpkin seeds.", "Soaking and sprouting dals and beans helps your body absorb zinc."] },
+  urea: { t: "Urea below range", focus: "p", tips: ["Low urea usually means too little protein, or a lot of water; it is rarely a problem on its own.", "Reach your daily protein target: eggs, paneer, curd, dals, soya, chicken or fish at every meal.", "If it stays low on the next test with enough protein, ask your doctor to check your liver function."] },
   high: { t: "Above range", focus: null, tips: ["Ask your doctor what this means for you; it isn't something to change with food alone."] },
 };
 function advKey(k, st) {
@@ -1318,6 +1331,8 @@ function advKey(k, st) {
   if (k === "ua" && st.s === "high") return "ua";
   if (k === "creat" && st.s === "high") return "creat";
   if (k === "zinc" && st.s === "low") return "zinc";
+  if (k === "urea" && st.s === "low") return "urea";
+  if (k === "urea") return st.s === "high" ? "high" : null;
   if (st.s !== "ok") return "high";
   return null;
 }
@@ -1367,11 +1382,11 @@ function renderMe() {
       '<ul class="rows">' + wl.slice(-6).reverse().map(e => '<li class="row"><span class="lbl"><span class="plain">' + esc(fmtDay(parseYmd(e[0]))) + '</span></span><span class="meta"><span class="mono">' + e[1] + ' kg</span><button type="button" class="x" data-wldel="' + e[0] + '" aria-label="Delete ' + esc(e[0]) + '">×</button></span></li>').join("") + "</ul>"
       : '<p class="small">Weigh yourself first thing in the morning, after the toilet and before eating, 2–3 times a week. Your profile weight updates with each entry.</p>') + "</section>";
   const date = S.labs._date || "";
-  h += '<section class="sec"><h2>Blood tests</h2><p class="small">Type in the values from your report. The ranges shown are typical for adults; if your lab prints a different range, set it under "Use my lab\'s range".</p>' +
+  h += '<section class="sec"><h2>Blood tests</h2>' + reportCardHTML() + '<p class="small">Or type in the values from your report. The ranges shown are typical for adults; if your lab prints a different range, set it under "Use my lab\'s range".</p>' +
     '<label class="toggle" for="lab-date" style="gap:10px">Report date <input type="date" id="lab-date" value="' + esc(date) + '"></label><div class="labs">' +
     LABS.map(L => {
       const e = S.labs[L.k] || {}, st = labStatus(L), r = labRange(L);
-      return '<div class="lab"><div><div class="nm">' + esc(L.n) + '</div><div class="rg">Range ' + esc(rangeTxt(r)) + " " + esc(L.u) + '</div></div><input type="number" inputmode="decimal" step="any" id="lab-' + L.k + '" data-lab="' + L.k + '" value="' + (e.v != null ? esc(e.v) : "") + '" aria-label="' + esc(L.n + " in " + L.u) + '">' +
+      return '<div class="lab"><div><div class="nm">' + esc(L.n) + '</div><div class="rg">Range ' + esc(rangeTxt(r)) + " " + esc(L.u) + '</div>' + labExtraHTML(L) + '</div><input type="number" inputmode="decimal" step="any" id="lab-' + L.k + '" data-lab="' + L.k + '" value="' + (e.v != null ? esc(e.v) : "") + '" aria-label="' + esc(L.n + " in " + L.u) + '">' +
         (st ? '<div class="st ' + st.sev + '">' + esc(st.label) + (st.urgent ? " · please see a doctor soon" : "") + "</div>" : "") +
         '<details><summary>Use my lab\'s range</summary><div class="toolbar"><input type="number" step="any" id="labl-' + L.k + '" data-lablo="' + L.k + '" placeholder="low" value="' + (e.lo != null ? esc(e.lo) : "") + '" aria-label="' + esc(L.n) + ' range low"><input type="number" step="any" id="labh-' + L.k + '" data-labhi="' + L.k + '" placeholder="high" value="' + (e.hi != null ? esc(e.hi) : "") + '" aria-label="' + esc(L.n) + ' range high"></div></details></div>';
     }).join("") + "</div></section>";
