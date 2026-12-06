@@ -70,7 +70,22 @@
     return Object.entries(log).every(([d, ids]) => YMD.test(d) && Array.isArray(ids) && ids.length <= 30 && ids.every(id => typeof id === 'string' && (!recipeIds || recipeIds.includes(id))));
   }
 
-  const api = { dayNum, addDays, between, dow, GAPS, DEFAULT_GAP, gapOf, nearby, cleanRules, rulesOn, logAdd, logRemove, logEntries, lastCooked, validLog };
+  /* The 3-day rule as a check: days = {date: [ids]} → [{id, dates: [earlier, later]}] for every dish that is on
+     two different days fewer than `span` days apart, so no `span` days in a row share a dish. Same-day repeats
+     (lunch cooked once and eaten again at dinner) are one cooking and don't count. ids in `ignore` are skipped. */
+  function windowRepeats(days, span = 3, ignore) {
+    const skip = new Set(ignore || []), last = {}, out = [];
+    Object.keys(days || {}).filter(d => YMD.test(d)).sort().forEach(d => {
+      new Set(days[d] || []).forEach(id => {
+        if (!id || skip.has(id)) return;
+        if (last[id] && between(last[id], d) < span) out.push({ id, dates: [last[id], d] });
+        last[id] = d;
+      });
+    });
+    return out;
+  }
+
+  const api = { windowRepeats, dayNum, addDays, between, dow, GAPS, DEFAULT_GAP, gapOf, nearby, cleanRules, rulesOn, logAdd, logRemove, logEntries, lastCooked, validLog };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.KitchenVariety = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

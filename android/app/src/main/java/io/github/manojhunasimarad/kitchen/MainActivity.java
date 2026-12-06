@@ -101,13 +101,16 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new Client());
 
         Reminders.schedule(this);
+        Reminders.scheduleCare(this);
         if (state != null && web.restoreState(state) != null) { openCheckIfAsked(getIntent()); return; }
-        web.loadUrl(wantsCheck(getIntent()) ? HOME + "#check" : HOME);
+        web.loadUrl(wantsCheck(getIntent()) ? HOME + "#check" : wantsCare(getIntent()) ? HOME + "#care" : HOME);
     }
 
     static boolean wantsCheck(Intent i) { return i != null && "check".equals(i.getStringExtra("open")); }
+    static boolean wantsCare(Intent i) { return i != null && "care".equals(i.getStringExtra("open")); }
 
     void openCheckIfAsked(Intent i) {
+        if (wantsCare(i)) { i.removeExtra("open"); web.evaluateJavascript("location.hash = 'care'", null); return; }
         if (!wantsCheck(i)) return;
         i.removeExtra("open");
         web.evaluateJavascript("window.openCheck ? openCheck() : (location.hash = 'check')", null);
@@ -268,6 +271,17 @@ public class MainActivity extends Activity {
                     && !getSharedPreferences(Reminders.PREFS, MODE_PRIVATE).getBoolean("asked", false)) {
                 getSharedPreferences(Reminders.PREFS, MODE_PRIVATE).edit().putBoolean("asked", true).apply();
                 runOnUiThread(() -> requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 7));
+            }
+        }
+
+        @JavascriptInterface
+        public void setCare(String json) {
+            Reminders.saveCare(MainActivity.this, json);
+            if (json.contains("\"on\":true") && Build.VERSION.SDK_INT >= 33
+                    && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                    && !getSharedPreferences(Reminders.CARE, MODE_PRIVATE).getBoolean("asked", false)) {
+                getSharedPreferences(Reminders.CARE, MODE_PRIVATE).edit().putBoolean("asked", true).apply();
+                runOnUiThread(() -> requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 8));
             }
         }
 

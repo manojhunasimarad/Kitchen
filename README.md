@@ -137,6 +137,14 @@ holige, kattina saaru, North Karnataka madli and Muharram chonge; Maharashtrian 
 
 ## Variety and fixed dishes
 
+**3-day rule (on by default):** no dish appears on two days fewer than 3 days apart, so any 3 days in a row are all
+different. Every dish counts — breakfasts, mains, sides, chutneys, drinks, snacks and sweets — on batch-prep weeks
+and edited days too. Plain rice and rotis, and quick add-ons like curd or boiled eggs, are staples; lunch cooked once
+and eaten again at dinner the same day is one cooking. Untouched days swap a repeat automatically (a chutney for a
+chutney, a drink for a drink); on a day you edited, a **3-day rule** line names the repeat with a one-tap **Swap**
+(📌 pinned and fixed weekly dishes stay). The Variety card checks the next 7 days. The check is
+`windowRepeats` in `src/variety.js`. Switch it off under Today → *Variety* to go back to the breakfast-and-main rule below.
+
 Untouched days no longer repeat a breakfast or main you cooked, ate or have on the menu within **4 days**
 (change it, or switch it off, under Today → *Variety and fixed dishes*). A repeat is swapped for the closest fit:
 same diet and meal, same cuisine and need for rice or rotis where possible, and still right for how often you cook.
@@ -147,6 +155,22 @@ repeat is only marked. **Fixed dishes**: in a recipe choose a meal and *Every Su
 that dish is on that meal every week and the rest of the week adjusts around it. Ticking a meal as eaten settles
 that day's menu. Rules live in `src/variety.js` (tested in `tests/variety.test.cjs`); days before 30 Nov 2026 keep
 the menu shown then.
+
+## Clean & water
+
+Menu → **Clean & water** (and a *Clean today* line on Today) lists the cleaning people overlook, each with how to do
+it and why: water-bottle mouthpieces daily, lunch-box lid seals, the pressure-cooker gasket after each use and its vent
+and safety valve weekly, a new gasket and safety plug every year, the iron tawa, mixer-jar blade base, pull chopper,
+air fryer and sandwich maker, sponge (new every two weeks), towels, dustbin, burner holes, fridge seal, gas hose, and
+the water purifier (filters 6–12 months, service yearly, membrane 2–3 years). Tick ✓ Done and the job comes back when
+it's next due; jobs for equipment you don't have (Settings → Kitchen equipment, or *I have a water purifier*) are
+hidden, and any job can be skipped. On first use, weekly jobs are spread over the week and the long ones ask once when
+you last did them. **Drinking water**: log TDS-meter and pH-strip readings; they're checked against BIS IS 10500:2012
+(pH 6.5–8.5; TDS acceptable to 500 mg/L, tolerated to 2000 only with no other source). A TDS meter can't see bacteria,
+so a yearly lab test is on the list. **Reminder**: the Android app (build with *Clean & water* notifications) shows a
+daily notification at your chosen time naming the bigger jobs due; on the website, add it to Google Calendar. Jobs
+and rules are in `src/care.js` (tested in `tests/care.test.cjs`). Intervals are typical guidance; an appliance's
+manual comes first.
 
 ## Pantry check, use-it-first and budget mode
 

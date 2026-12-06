@@ -19,6 +19,16 @@ function seeded(str) {
 }
 const isMain = (r, sl) => !!r && (sl === 'b' ? r.course === 'breakfast' : r.course === 'main' || r.course === 'soup');
 const CARBS = ['phulka-soft-chapati', 'rice-cooked-right'];
+/* The strict 3-day rule (on unless switched off): every dish counts, not only breakfasts and mains — sides,
+   chutneys, drinks, snacks and sweets too — and no two days fewer than 3 apart share one. Plain rice and
+   rotis are staples, quick add-ons (curd, boiled eggs) aren't dishes, and lunch eaten again at dinner the
+   same day is one cooking. */
+const strict3 = () => S.set.strict3 !== false;
+const counts = (r, sl) => !!r && (strict3() ? !!R[r.id] && !CARBS.includes(r.id) : isMain(r, sl));
+/* what kind of side a dish is, so a chutney swaps for a chutney and a drink for a drink */
+const sideKind = r => { const t = (r.title + ' ' + r.id).toLowerCase();
+  return /chutney|podi|pudi/.test(t) ? 'chutney' : /raita|kachumber|burani/.test(t) ? 'raita' : /chai|doodh|lassi|majjige|shake|ambali/.test(t) ? 'drink' :
+    /rice|pulao|bath/.test(t) && r.course === 'side' ? 'rice' : /roti|naan|poori|bhatura|bread|chapati|holige/.test(t) ? 'bread' : r.course; };
 function pickWeighted(list, rng) {
   if (!list.length) return null;
   const w = list.map(r => Math.pow(Math.max(4, r.nutr.p), 1.5)), tot = w.reduce((a, b) => a + b, 0);
@@ -138,7 +148,7 @@ function recentAround(ds) {
     if (back >= floor) {
       const q = planOf(back);
       SLOTS.forEach(sl => (q.m[sl] || []).forEach(([id, k]) => {
-        const r = R[id]; if (!isMain(r, sl) || !(mealServings(q, sl, r, k) > 0)) return;
+        const r = R[id]; if (!counts(r, sl) || !(mealServings(q, sl, r, k) > 0)) return;
         out.push({ id, date: back, src: eaten(back, sl) ? 'ate' : back < today ? 'menu' : 'plan' });
       }));
     }
@@ -146,10 +156,11 @@ function recentAround(ds) {
     if (q && !q.auto) SLOTS.forEach(sl => (q.pin?.[sl] || []).forEach(id => { if (R[id]) out.push({ id, date: ahead, src: 'plan' }); }));
     else V.rulesOn(ahead, fixedRules()).forEach(x => out.push({ id: x.id, date: ahead, src: 'plan' }));
   }
-  out.push(...V.logEntries(S.set.cooked).filter(e => mainCourse(R[e.id])));
+  const logged = r => strict3() ? counts(r) : mainCourse(r);
+  out.push(...V.logEntries(S.set.cooked).filter(e => logged(R[e.id])));
   Object.entries(S.done).forEach(([k, ts]) => {
     const id = k.slice(2);
-    if (k.startsWith('r-') && mainCourse(R[id]) && Number.isFinite(ts)) out.push({ id, date: ymd(new Date(ts > 1e12 ? ts : ts * 1000)), src: 'cooked' });
+    if (k.startsWith('r-') && logged(R[id]) && Number.isFinite(ts)) out.push({ id, date: ymd(new Date(ts > 1e12 ? ts : ts * 1000)), src: 'cooked' });
   });
   const near = gap >= 2 ? V.nearby(ds, gap, out) : {}, blocks = choiceBlocks(ds);
   Object.keys(blocks).forEach(id => { if (!near[id] || blocks[id].src === 'skip') near[id] = blocks[id]; });
@@ -164,21 +175,25 @@ function diversify(q, ds, keep) {
   (q.s === 1 ? ['b', 'l'] : SLOTS).forEach(sl => {
     const rows = q.m[sl] || [], gone = []; let carbChange = false;
     rows.forEach((row, i) => {
+      if (!row) return;
       const r = R[row[0]], seen = near[row[0]];
-      if (!seen || !isMain(r, sl) || (keep[sl] || []).includes(row[0])) return;
-      const used = SLOTS.flatMap(x => (q.m[x] || []).map(y => y[0])), carb = needsCarb(r);
-      const list = D.recipes.filter(x => x.id !== r.id && x.course === r.course && dishDiet(x) === dishDiet(r) && !near[x.id] && !used.includes(x.id) &&
-        !H.equipmentIssues(x, h).length && (sl !== 'b' || breakfastFits(x, q.s)) && (sl !== 'l' || lunchFits(x, q.s)) && (sl !== 'd' || q.s !== 1 || x.holds));
+      if (!seen || !counts(r, sl) || (keep[sl] || []).includes(row[0]) || (q.pin?.[sl] || []).includes(row[0])) return;
+      const main = isMain(r, sl), mate = Object.values(PAIRS).includes(r.id) && rows.some(y => y && PAIRS[y[0]] === r.id);
+      if (mate) return;  // a partner (chole with poori) goes with its dish
+      const used = SLOTS.flatMap(x => (q.m[x] || []).map(y => y && y[0])), carb = needsCarb(r);
+      const list = D.recipes.filter(x => x.id !== r.id && x.course === r.course && dishDiet(x) === dishDiet(r) && !near[x.id] && !used.includes(x.id) && !hardSkip(x.id, ds) &&
+        !H.equipmentIssues(x, h).length && (main ? (sl !== 'b' || breakfastFits(x, q.s)) && (sl !== 'l' || lunchFits(x, q.s)) : sideKind(x) === sideKind(r)) && (sl !== 'd' || q.s !== 1 || x.holds));
       let alt = null;
-      for (const f of [x => x.cuisine === r.cuisine && needsCarb(x) === carb, x => needsCarb(x) === carb, () => true]) { const l = list.filter(f); if (l.length) { alt = pickWeighted(l, rng); break; } }
-      if (!alt) return;
+      for (const f of [x => x.cuisine === r.cuisine && needsCarb(x) === carb, x => needsCarb(x) === carb, () => main]) { const l = list.filter(f); if (l.length) { alt = pickWeighted(l, rng); break; } }
+      // a side with nothing different of its kind left (only two raitas) sits this day out rather than repeat
+      if (!alt) { if (!main && strict3()) { notes.push({ sl, from: r.id, to: null, seen }); rows[i] = null; } return; }
       notes.push({ sl, from: r.id, to: alt.id, seen });
       if (needsCarb(alt) !== carb) carbChange = true;
       if (PAIRS[r.id]) gone.push(PAIRS[r.id]);
       rows[i] = [alt.id, row[1]];
     });
     // a swapped-out dish's usual partner (saaru with mudde, chole with poori) goes with it
-    q.m[sl] = rows.filter(([id]) => !gone.includes(id) || rows.some(([x]) => PAIRS[x] === id));
+    q.m[sl] = rows.filter(Boolean).filter(([id]) => !gone.includes(id) || rows.some(row => row && PAIRS[row[0]] === id));
     if (carbChange) tidyCarbs(q.m[sl], rng);
     addPairs(q.m[sl]);
   });
@@ -219,7 +234,7 @@ function varietyNotes(ds, p) {
   if (S.plan[ds] && !S.plan[ds].auto) return [];
   defaultMenu(ds, p.s);
   const notes = (varietyMemo().notes[ds + '|' + p.s] || []);
-  return notes.filter(n => SLOTS.some(sl => (p.m[sl] || []).some(([id]) => id === n.to)));
+  return notes.filter(n => n.to ? SLOTS.some(sl => (p.m[sl] || []).some(([id]) => id === n.to)) : !SLOTS.some(sl => (p.m[sl] || []).some(([id]) => id === n.from)));
 }
 
 /* Swap any dish that doesn't suit how often you cook; when cooking once, dinner is lunch's batch. */
@@ -453,7 +468,7 @@ function dishHTML(p, sl, id, k, i) {
   const h = household(), attending = H.attendees(p, sl, h), people = H.recipients(p, sl, r, h), n = mealServings(p, sl, r, k);
   const forTxt = !people.length ? 'nobody' : people.length === attending.length && attending.length > 1 ? 'everyone' : people.map(m => shortName(m.name)).join(', ');
   const title = R[id] ? '<button type="button" class="linkish" data-hh-open="' + sl + '|' + id + '">' + esc(r.title) + '</button>' : '<span>' + esc(r.title) + '</span>';
-  const main = isMain(R[id], sl), pinned = main && isPinned(p, sl, id), seen = main && !pinned ? recentAround(selDate)[id] : null;
+  const main = isMain(R[id], sl), pinned = main && isPinned(p, sl, id), seen = counts(R[id], sl) && !pinned ? recentAround(selDate)[id] : null;
   return '<li class="hd"><i class="dd d-' + dishDiet(r) + '" aria-hidden="true" title="' + DIETNAME[dishDiet(r)] + '"></i><div class="hd-t">' + title +
     (seen ? ' <span class="rep" title="Tap ⟳ to swap it, or 📌 to keep it">repeat · ' + esc(seenText(seen)) + '</span>' : '') + '</div>' +
     recipientsHTML(p, sl, r, nice(n) + (n === 1 ? ' serving' : ' servings') + ' · ' + esc(forTxt)) +
@@ -553,6 +568,7 @@ function renderToday() {
   $('#day-reset').hidden = !S.plan[selDate] || !!S.plan[selDate].auto;
   const vc = $('#variety-card'); if (vc) vc.innerHTML = varietyCardHTML();
   const bc = $('#batch-card'); if (bc) bc.innerHTML = batchCardHTML();
+  const cc = $('#care-card'); if (cc) cc.innerHTML = careTodayHTML();
   $('#day-nutri').innerHTML = dayPanelHTML(p, selDate);
   $('#check-card').innerHTML = checkCardHTML();
   const pc = $('#prep-card'); if (pc) { const open = $('#batch-prep')?.open; pc.innerHTML = prepCardHTML(); if (open) $('#batch-prep').open = true; }
@@ -562,16 +578,46 @@ function renderToday() {
 function varietyLineHTML(ds, p) {
   const f = fastCfg();
   if (isFastDay(ds)) return '<p class="var-line"><b>Fasting day</b> One meal, ' + SLOT[f.sl].toLowerCase() + ', from fasting-friendly dishes. Fruit and water through the day as you like. Change it under Variety below.</p>';
-  const notes = varietyNotes(ds, p); if (!notes.length) return '';
-  return '<p class="var-line"><b>For variety</b> ' + notes.map(n => SLOT[n.sl].toLowerCase() + ': ' + esc(R[n.from].title) + ' → ' + esc(R[n.to].title) + ' (' + esc(seenText(n.seen)) + ')').join('; ') + '. Tap 📌 on a dish to keep it.</p>';
+  const notes = varietyNotes(ds, p), left = dayRepeats(ds, p);
+  const fix = left.length ? '<p class="var-line warn-line"><b>3-day rule</b> ' + left.map(x => esc(R[x.id].title) + ' (' + esc(seenText(x.seen)) + ')').join(', ') +
+    ' would repeat. <button type="button" class="btn sm" id="fix-repeats">Swap ' + (left.length > 1 ? 'them' : 'it') + '</button> <span class="small">📌 pinned dishes stay.</span></p>' : '';
+  if (!notes.length) return fix;
+  return fix + '<p class="var-line"><b>For variety</b> ' + notes.map(n => SLOT[n.sl].toLowerCase() + ': ' + esc(R[n.from].title) + (n.to ? ' → ' + esc(R[n.to].title) : ' left out today, nothing similar is new') + ' (' + esc(seenText(n.seen)) + ')').join('; ') + '. Tap 📌 on a dish to keep it.</p>';
 }
+/* dishes on a day that break the rule and could move (not pinned, not fixed for that weekday) */
+function dayRepeats(ds, p) {
+  if (planGap() < 2) return [];
+  const near = recentAround(ds), fixed = V.rulesOn(ds, fixedRules()).map(x => x.id), out = [];
+  SLOTS.forEach(sl => (p.m[sl] || []).forEach(([id]) => {
+    const r = R[id]; if (!r || !counts(r, sl) || !near[id] || isPinned(p, sl, id) || fixed.includes(id) || out.some(x => x.id === id)) return;
+    out.push({ id, sl, seen: near[id] });
+  }));
+  return out;
+}
+/* the coming week checked against the rule, for the line on the Variety card */
+function weekCheck() {
+  const today = todayStr(), days = {};
+  for (let i = -2; i < 7; i++) { const d = V.addDays(today, i), q = planOf(d); days[d] = SLOTS.flatMap(sl => (q.m[sl] || []).filter(([id, k]) => counts(R[id], sl) && mealServings(q, sl, R[id], k) > 0).map(([id]) => id)); }
+  return V.windowRepeats(days, 3).filter(x => x.dates[1] >= today);
+}
+document.addEventListener('click', e => {
+  if (!(e.target.closest && e.target.closest('#fix-repeats'))) return;
+  const ds = selDate;
+  // whatever has no similar dish left stays marked on the day
+  editPlan(ds, q => { const keep = {}; V.rulesOn(ds, fixedRules()).forEach(x => (keep[x.sl] ||= []).push(x.id)); resetVariety(); diversify(q, ds, keep); });
+});
 const WEEKDAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 function varietyCardHTML() {
   const gap = varietyGap(), rules = fixedRules(), log = S.set.cooked || {}, today = todayStr();
   const days = Object.keys(log).filter(d => d >= V.addDays(today, -7)).sort().reverse();
-  return '<details class="recipe-details" id="variety-box"><summary>Variety: no repeats, skips, fasting day and fixed dishes' + (rules.length ? ' · ' + rules.length + ' fixed' : '') + '</summary>' + choicesHTML() +
-    '<label class="f">Don’t repeat a breakfast or main within<select id="set-gap">' + V.GAPS.map(g => '<option value="' + g + '"' + (g === gap ? ' selected' : '') + '>' + (g ? g + ' days' : 'Off (follow the weekly menu)') + '</option>').join('') + '</select>' +
-    '<span class="hint">Days you haven’t edited swap a dish you cooked, ate or have on the menu that close for a similar one (same diet and meal, same cuisine where possible). Dishes you pin 📌 or fix below never move; on days you edited, a repeat is only marked.</span></label>' +
+  const wk = strict3() ? weekCheck() : [];
+  return '<details class="recipe-details" id="variety-box"><summary>Variety: no repeats, skips, fasting day and fixed dishes' + (rules.length ? ' · ' + rules.length + ' fixed' : '') + '</summary>' +
+    '<label class="toggle"><input type="checkbox" id="set-strict3"' + (strict3() ? ' checked' : '') + '> <b>3-day rule: no dish twice in any 3 days in a row</b></label>' +
+    '<p class="hint">' + (strict3() ? 'Every dish counts — breakfasts, mains, sides, chutneys, drinks, snacks and sweets — including batch-prep weeks and days you edited (📌 pinned dishes are marked, not moved). Plain rice and rotis, and quick add-ons like curd or boiled eggs, are staples and can be daily. Lunch cooked once and eaten again at dinner the same day is one cooking. ' +
+      (wk.length ? '<b>Next 7 days:</b> ' + wk.map(x => esc(R[x.id].title) + ' on ' + esc(shortDate(x.dates[0])) + ' and ' + esc(shortDate(x.dates[1]))).join('; ') + ' — open that day and tap <i>Swap</i>, or unpin it.' : '<b>Next 7 days: no repeats.</b>') :
+      'Off: only breakfasts and mains are checked, within the days set below.') + '</p>' + choicesHTML() +
+    '<label class="f">' + (strict3() ? 'Keep repeats apart by' : 'Don’t repeat a breakfast or main within') + '<select id="set-gap">' + V.GAPS.filter(g => !strict3() || g >= 3).map(g => '<option value="' + g + '"' + (g === planGap() ? ' selected' : '') + '>' + (g ? g + ' days' : 'Off (follow the weekly menu)') + '</option>').join('') + '</select>' +
+    '<span class="hint">Days you haven’t edited swap a dish you cooked, ate or have on the menu that close for a similar one (same diet and meal, same cuisine where possible). Dishes you pin 📌 or fix below never move; on days you edited, a repeat is marked with a one-tap Swap.</span></label>' +
     '<h3 class="var-h">Fixed dishes</h3>' + (rules.length ? '<ul class="plain var-list">' + rules.map(x => {
       const i = (S.set.fixed || []).findIndex(f => f.dow === x.dow && f.sl === x.sl && f.id === x.id);
       return '<li>Every ' + WEEKDAY[x.dow] + ' · ' + SLOT[x.sl] + ': <button type="button" class="linkish" data-open="' + esc(x.id) + '">' + esc(R[x.id].title) + '</button> <span class="small">' + (x.how === 'add' ? 'alongside' : 'as the main') + '</span> <button type="button" class="x" data-fixed-rm="' + i + '" aria-label="Stop fixing ' + esc(R[x.id].title) + ' on ' + WEEKDAY[x.dow] + '">×</button></li>';

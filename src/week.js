@@ -34,7 +34,7 @@ function choiceBlocks(ds) {
   if (S.set.noRepeat) Object.entries(usedDates()).forEach(([id, d]) => { if (!out[id] && d < ds) out[id] = { date: d, days: V.between(ds, d), src: 'cooked', used: true }; });
   return out;
 }
-const planGap = () => S.set.noRepeat ? Math.max(7, varietyGap()) : varietyGap();
+const planGap = () => { const g = S.set.noRepeat ? Math.max(7, varietyGap()) : varietyGap(); return strict3() ? Math.max(3, g) : g; };
 
 /* ---------- the weekly fast ---------- */
 const fastCfg = () => { const f = S.set.fast; return f && typeof f === 'object' ? { on: f.on !== false, dow: Number.isInteger(f.dow) ? f.dow : 1, sl: f.sl === 'b' ? 'b' : 'd' } : { on: true, dow: 1, sl: 'd' }; };
@@ -150,6 +150,7 @@ function labExtraHTML(L) {
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'report-file') { reportAdd(t.files && t.files[0]); t.value = ''; return; }
+  if (t.id === 'set-strict3') { const on = t.checked; apply(s => { s.set.strict3 = on; }); return; }
   if (t.id === 'set-norepeat') { const on = t.checked; apply(s => { s.set.noRepeat = on; if (on && !s.set.noRepeatFrom) s.set.noRepeatFrom = V.addDays(todayStr(), -60); }); return; }
   if (t.id === 'set-fast-on' || t.id === 'set-fast-dow' || t.id === 'set-fast-sl') {
     const on = $('#set-fast-on').checked, dow = +$('#set-fast-dow').value, sl = $('#set-fast-sl').value;

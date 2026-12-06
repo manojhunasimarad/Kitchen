@@ -58,3 +58,17 @@ test('unknown gap values fall back to the default', () => {
   assert.equal(V.gapOf(3), 3);
   assert.equal(V.gapOf(99), V.DEFAULT_GAP);
 });
+
+test('the 3-day rule: no dish on two days fewer than 3 days apart, staples and same-day repeats allowed', () => {
+  const days = {
+    '2026-12-07': ['overnight-oats', 'dal', 'rice-cooked-right', 'dal'],
+    '2026-12-08': ['poha', 'rice-cooked-right'],
+    '2026-12-09': ['overnight-oats', 'chole'],
+    '2026-12-10': ['dal'],
+    '2026-12-12': ['overnight-oats']
+  };
+  const bad = V.windowRepeats(days, 3, ['rice-cooked-right']);
+  assert.deepEqual(bad, [{ id: 'overnight-oats', dates: ['2026-12-07', '2026-12-09'] }], 'dal 3 days later and oats 3 days later are fine');
+  assert.deepEqual(V.windowRepeats(days, 3), [{ id: 'rice-cooked-right', dates: ['2026-12-07', '2026-12-08'] }, { id: 'overnight-oats', dates: ['2026-12-07', '2026-12-09'] }]);
+  assert.deepEqual(V.windowRepeats({ '2026-12-07': ['a', 'a'] }, 3), [], 'same day is one cooking');
+});
