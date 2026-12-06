@@ -700,6 +700,7 @@ REFERENCE = {
 }
 
 from editorial import enrich
+from merge_shelf import merge as merge_shelf
 recipes = enrich(recipes)
 
 data = {"recipes": recipes,
@@ -715,13 +716,12 @@ data = {"recipes": recipes,
         # Soaking, sprouting and marinating that must start hours or days ahead, and batch-prep components.
         "advance": json.loads((ROOT / "data" / "advance_prep.json").read_text(encoding="utf-8")),
         "batch": json.loads((ROOT / "data" / "batch_prep.json").read_text(encoding="utf-8")),
-        # Book 3 (660 Curries): an index of your own copy (titles, pages, tags). No recipe text is stored.
-        "book3": {**json.loads((ROOT / "data" / "b3_index.json").read_text(encoding="utf-8")),
-                  # what the book teaches, in our own words, linked to its dishes
-                  **json.loads((ROOT / "data" / "b3_lessons.json").read_text(encoding="utf-8"))},
-        # Cookbook library: an index of 2,090 recipes from your six cookbooks (built by tools/library_index.py).
+        # Cookbook library: an index of about 2,100 recipes from your six cookbooks (built by tools/library_index.py),
+        # with the 660 Curries bookshelf index (pantry items, flags, base recipes, PDF pages, lessons) folded in.
         # No recipe text: the full recipes are loaded from your own zips on each device.
-        "library": json.loads((ROOT / "data" / "library_index.json").read_text(encoding="utf-8")),
+        "library": merge_shelf(json.loads((ROOT / "data" / "library_index.json").read_text(encoding="utf-8")),
+                               json.loads((ROOT / "data" / "b3_index.json").read_text(encoding="utf-8")),
+                               json.loads((ROOT / "data" / "b3_lessons.json").read_text(encoding="utf-8"))),
         # how batch cooking works here, in our own words (Reference → Meal prep; Today → batch-prep week)
         "mealprep": json.loads((ROOT / "data" / "meal_prep_method.json").read_text(encoding="utf-8"))}
 _ids = {r["id"] for r in recipes}
