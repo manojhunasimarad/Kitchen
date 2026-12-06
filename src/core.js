@@ -142,6 +142,7 @@
     if (x.set.pricey != null && (!Array.isArray(x.set.pricey) || x.set.pricey.some(k => !pantryKeys.includes(k)))) return "Invalid pricey list.";
     if (x.set.budget != null && typeof x.set.budget !== "boolean") return "Invalid budget setting.";
     if (x.set.care != null) { const C = typeof module !== "undefined" && module.exports ? require("./care.js") : root.KitchenCare; if (C && !C.validCare(x.set.care)) return "Invalid clean & water data."; }
+    if (x.set.buys != null) { const B = typeof module !== "undefined" && module.exports ? require("./bills.js") : root.KitchenBills; if (B && !B.valid(x.set.buys)) return "Invalid bills data."; }
     if (x.set.reset != null) { const K = typeof module !== "undefined" && module.exports ? require("./reset.js") : root.KitchenReset; if (K && !K.valid(x.set.reset)) return "Invalid kitchen reset data."; }
     if (x.set.strict3 != null && typeof x.set.strict3 !== "boolean") return "Invalid 3-day rule setting.";
     if (x.set.varietyGap != null && ![0,2,3,4,5,7].includes(x.set.varietyGap)) return "Invalid variety setting.";

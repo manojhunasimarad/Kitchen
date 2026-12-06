@@ -57,7 +57,7 @@ function resetShopHTML() {
     (online ? '<span class="meta"><a class="btn sm" target="_blank" rel="noopener" href="' + esc(appOf().url + encodeURIComponent(x.text.split(',')[0])) + '">Order</a></span>' : '') + '</li>').join('') + '</ul>';
   return '<section class="sec rz-entry"><h2>Kitchen reset list <span class="m-num">' + left + ' left</span></h2><p class="small">From ' + esc(shortDate(L.on)) + ', for ' + L.days + (L.days > 1 ? ' days' : ' day') + '. Tick as you buy; the pantry updates.</p>' +
     (L.online.length ? '<h3>🛒 Order online</h3>' + rows(L.online, true) : '') + (L.shop.length ? '<h3>🧺 Buy in person</h3>' + rows(L.shop, false) : '') +
-    '<div class="toolbar"><button type="button" class="btn" data-rz-open="' + KR.GROUPS.length + '">Edit</button><button type="button" class="btn" id="rz-share2">Share</button><button type="button" class="linkish" id="rz-clear">Clear list</button></div></section>';
+    '<div class="toolbar"><button type="button" class="btn primary" data-bill-open>📷 Bill or order</button><button type="button" class="btn" data-rz-open="' + KR.GROUPS.length + '">Edit</button><button type="button" class="btn" id="rz-share2">Share</button><button type="button" class="linkish" id="rz-clear">Clear list</button></div></section>';
 }
 function rShare(txt) {
   if (APP && APP.shareText) { try { APP.shareText(txt); return; } catch (e) {} }

@@ -474,6 +474,12 @@ label.who-chip input { width: 16px; height: 16px; }
 .meal-acts { padding-left: 0; }
 .meal-h .g { text-align: right; }
 .warn-line { margin: 2px 0; font-size: 13px; color: var(--out); }
+.bill-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.bill-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; } .bill-head label { display: flex; flex-direction: column; font-size: 13px; color: var(--muted); gap: 3px; }
+.bill-wait { display: flex; align-items: center; gap: 10px; padding: 18px 0; font-weight: 600; }
+.bill-wait .spin { width: 18px; height: 18px; border: 3px solid var(--line); border-top-color: var(--accent-fill); border-radius: 50%; animation: billspin .8s linear infinite; }
+@keyframes billspin { to { transform: rotate(360deg); } }
+.bill-thumb { max-width: 31%; max-height: 160px; border-radius: 8px; margin: 0 4px 4px 0; border: 1px solid var(--line); }
 .rz-bar { display: flex; gap: 4px; margin: 4px 0 12px; }
 .rz-seg { flex: 1; appearance: none; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; color: var(--muted); font: 600 11px var(--font-body); min-width: 0; }
 .rz-seg i { display: block; height: 6px; border-radius: 3px; background: var(--accent-fill); box-shadow: inset 0 0 0 99px transparent; margin-bottom: 4px; min-width: 6px; }
@@ -805,6 +811,7 @@ details.who-box > summary .muted { font-weight: 400; text-decoration: underline;
 <dialog id="get" class="sheet" aria-labelledby="get-title"><div class="dlg-in" id="get-in"></div></dialog>
 <dialog id="checkdlg" class="sheet" aria-labelledby="check-title"><div class="dlg-in" id="check-in"></div></dialog>
 <dialog id="resetdlg" class="sheet" aria-labelledby="reset-title"><div class="dlg-in" id="reset-in"></div></dialog>
+<dialog id="billdlg" class="sheet" aria-labelledby="bill-title"><div class="dlg-in" id="bill-in"></div></dialog>
 <dialog id="aidlg" class="sheet" aria-labelledby="ai-title"><div class="dlg-in" id="ai-in"></div></dialog>
 <dialog id="prepdlg" class="sheet" aria-labelledby="prep-title"><div class="dlg-in" id="prep-in"></div></dialog>
 <dialog id="b3read" class="b3read" aria-label="Your copy of the book">
@@ -1209,7 +1216,7 @@ function renderPantry() {
     if (!items.length) return "";
     const have = g.items.filter(p => pstate(p.key) < 2).length;
     return '<div class="pgroup"><h3><span>' + esc(g.name) + '</span><span class="m-num">' + have + "/" + g.items.length + "</span></h3>" +
-      items.map(p => { const s = pstate(p.key); return '<div class="pitem"><span>' + esc(p.label) + (S.basket[p.key] ? ' <span class="chip low">' + (S.basket[p.key].via === "order" ? "ordered" : "to bring") + "</span>" : "") + pantryUse(p) + '</span><button type="button" class="pstate s' + s + '" id="p-' + p.key + '" data-p="' + p.key + '" aria-label="' + esc(p.label + ": " + PLABEL[s] + ". Tap to change") + '">' + PLABEL[s] + "</button></div>"; }).join("") + "</div>";
+      items.map(p => { const s = pstate(p.key); const lb = lastBoughtText(p.key); return '<div class="pitem"><span>' + esc(p.label) + (lb ? '<span class="puse-r">' + esc(lb) + '</span>' : '') + (S.basket[p.key] ? ' <span class="chip low">' + (S.basket[p.key].via === "order" ? "ordered" : "to bring") + "</span>" : "") + pantryUse(p) + '</span><button type="button" class="pstate s' + s + '" id="p-' + p.key + '" data-p="' + p.key + '" aria-label="' + esc(p.label + ": " + PLABEL[s] + ". Tap to change") + '">' + PLABEL[s] + "</button></div>"; }).join("") + "</div>";
   }).join("") || '<p class="empty">No pantry item matches that.</p>';
 }
 
@@ -1232,7 +1239,7 @@ function renderShop() {
   const restock = D.pantry.filter(p => pstate(p.key) === 1 && !S.basket[p.key]).map(p => p.key);
   const sec = (title, sub, body) => '<section class="sec"><h2>' + title + '</h2><p class="small">' + sub + "</p>" + body + "</section>";
   const qty = [0, 1].map(offset => { const d = new Date(); d.setDate(d.getDate() + offset); const ds = ymd(d), p = planOf(ds), slots = SLOTS.filter(sl => offset !== 0 || !eaten(ds, sl)); const body = householdQuantities(p, slots, ds); return body ? '<h3>' + esc(offset ? "Tomorrow · " + fmtDay(d) : "Today") + '</h3>' + body : ''; }).join('');
-  $("#shop-out").innerHTML = resetShopHTML() +
+  $("#shop-out").innerHTML = resetShopHTML() + buysHTML() +
     sec("Needed for your plan", "Missing for meals planned today and tomorrow (" + esc(appOf().label) + " is your order app; change it in Settings).",
       ks.length ? '<ul class="rows">' + ks.map(k => '<li class="row"><span class="lbl"><span class="plain">' + esc(PDEF[k].label) + (isPricey(k) ? ' <span class="chip">₹ pricey</span>' : '') + '</span><span class="sm">For ' + esc(need[k].slice(0, 3).join(", ")) + '</span></span><span class="meta">' + getButtons(k) + "</span></li>").join("") + "</ul>" : '<p class="empty">Required ingredient types are in your pantry. Check quantities and preparation before cooking.</p>') +
     sec("To bring home", "Tick when you've bought it; the pantry marks it Have.",

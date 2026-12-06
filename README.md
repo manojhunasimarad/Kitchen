@@ -167,6 +167,16 @@ Shopping and marks those pantry items Out; ticking a line bought marks it Have a
 board, seals or bottle, ticks the matching Clean & water job. Items and rules are in `src/reset.js` (tested in
 `tests/reset.test.cjs`).
 
+## Bills and orders
+
+Shopping → **📷 Add a bill or order** (also on the Kitchen reset list): take a photo of a supermarket bill, pick
+screenshots of an online order (Blinkit, Zepto, Instamart, BigBasket, Amazon; several at once for a long bill) or an
+invoice PDF. Kitchen AI (your own Gemini key) reads the store, date, total and each line, matched to your pantry. You
+review **where, when, how (shop or online) and what you paid**, untick anything wrong, and save: matched items become
+Have, the reset list ticks itself, cleaning jobs (sponge, gasket...) restart from the bill date, and the purchase is
+kept under *Bills and orders* with monthly spend. Pantry items show "Last bought 3 Dec at DMart, ₹62". Only the saved
+lines are stored, in your app data; images aren't kept. Logic in `src/bills.js` (tested in `tests/bills.test.cjs`).
+
 ## Clean & water
 
 Menu → **Clean & water** (and a *Clean today* line on Today) lists the cleaning people overlook, each with how to do
