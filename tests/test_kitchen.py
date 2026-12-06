@@ -35,20 +35,25 @@ class RecipeTests(unittest.TestCase):
             if r['diet']=='veg': self.assertFalse(any(s<=meat|{'eggs'} for s in sole),r['id'])
             if r['diet']=='egg': self.assertFalse(any(s<=meat for s in sole),r['id'])
         for x in self.data['extras']: self.assertIsNone(banned.search(x['title']),x['id'])
-        for b in self.data['book3']['recipes']:
-            self.assertIsNone(banned.search(b['title']+' '+b['sub']+' '+b['alt']),b['id'])
-            if b['diet']!='nonveg': self.assertFalse(set(b['main'])&meat,b['id'])
-    def test_book3_is_an_index_only(self):
-        """660 Curries is a published book: the app keeps titles, pages and tags, never ingredient lines or method."""
-        b3=self.data['book3']; pantry={p['key'] for p in self.data['pantry']}
-        self.assertGreater(len(b3['recipes']),600)
-        ids={r['id'] for r in b3['recipes']}; self.assertEqual(len(ids),len(b3['recipes']))
-        for r in b3['recipes']:
-            self.assertEqual(set(r),{'id','page','title','sub','alt','chapter','yield','diet','main','flags','uses'},r['id'])
-            self.assertIn(r['chapter'],b3['chapters']); self.assertTrue(set(r['main'])<=pantry,r['id'])
-            self.assertTrue(set(r['uses'])<=ids,r['id']); self.assertLess(len(r['title']+r['sub']),140,r['id'])
-        for l in b3['lessons']:
+        for b in self.data['library']['recipes']:
+            self.assertIsNone(banned.search(b['t']+' '+' '.join(b.get('alt',[]))),b['id'])
+            if b['d']!='nonveg': self.assertFalse(set(b.get('mi',[]))&meat,b['id'])
+    def test_660_curries_bookshelf_is_folded_into_the_library(self):
+        """The old Bookshelf (660 Curries) now lives in the library: every bookshelf dish is a library dish with its
+        pantry items, flags, base recipes and PDF page, so nothing was lost and there is one place to look."""
+        lib=self.data['library']; pantry={p['key'] for p in self.data['pantry']}; ids={r['id'] for r in lib['recipes']}
+        self.assertNotIn('book3',self.data)
+        b3=json.loads((ROOT/'data'/'b3_index.json').read_text(encoding='utf-8'))
+        x={r['x']:r for r in lib['recipes'] if 'x' in r}
+        self.assertEqual(set(x),{r['id'] for r in b3['recipes']})
+        for r in x.values():
+            self.assertEqual(r['b'],'iyer',r['id']); self.assertIsInstance(r['pp'],int)
+            self.assertTrue(set(r.get('mi',[]))<=pantry,r['id']); self.assertTrue(set(r.get('us',[]))<=ids,r['id'])
+            self.assertTrue(set(r.get('fl',[]))<={'oven','grill','overnight','cooker'},r['id'])
+        for l in lib['lessons']['items']:
             self.assertTrue(set(l['dishes'])<=ids,l['id']); self.assertTrue(set(l['pantry'])<=pantry,l['id'])
+        page=(ROOT/'index.html').read_text(encoding='utf-8')
+        self.assertNotIn('id="panel-books"',page); self.assertNotIn('data-go="books"',page)
         for f in ('pdf.min.js','pdf.worker.min.js','LICENSE'): self.assertTrue((ROOT/'vendor'/'pdfjs'/f).exists(),f)
     def test_library_is_an_index_only(self):
         """The cookbook library is from published books and this site is public: titles, pages and tags only.
@@ -59,7 +64,7 @@ class RecipeTests(unittest.TestCase):
         self.assertEqual(len({r['id'] for r in lib['recipes']}),len(lib['recipes']))
         banned=re.compile(r'\b(beef|pork|bacon|ham|lard|sausages?|salami|veal|gelatine?|wine|beer|rum|brandy|whisky|vodka|feni|toddy|liqueur)\b',re.I)
         for r in lib['recipes']:
-            self.assertTrue(set(r)<={'id','t','alt','d','ty','b','ch','sv','or','pg','ocr','img','bp','tm'},r['id'])
+            self.assertTrue(set(r)<={'id','t','alt','d','ty','b','ch','sv','or','pg','ocr','img','bp','tm','x','pp','mi','fl','us'},r['id'])
             self.assertIn(r['b'],codes); self.assertIn(r['ty'],lib['types']); self.assertIn(r['d'],('veg','egg','nonveg'))
             self.assertLess(len(r['t']),140,r['id']); self.assertLessEqual(len(r.get('sv','')+r.get('or','')+r.get('tm','')),140,r['id'])
             self.assertIsNone(banned.search(r['t']+' '+' '.join(r.get('alt',[]))),r['id'])

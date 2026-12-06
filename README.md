@@ -20,53 +20,44 @@ the old one first (back up your data before you do). To sign every build with th
 add the repository secrets `ANDROID_KEYSTORE_B64` (the keystore, base64-encoded), `ANDROID_KEYSTORE_PASSWORD`,
 `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`.
 
-## Bookshelf: 660 Curries
+## Cookbook library: six books, about 2,100 recipes
 
-**Bookshelf** (in the menu, under Cook) indexes Raghavan Iyer's *660 Curries* (Workman, 2008), a gift. It lists
-656 dishes with the English title, the Indian name, the chapter, the page in your PDF copy and the yield, so you can
-search by dish, Indian name or ingredient and filter by chapter, diet, "main items in my pantry", no oven or grill, and
-no overnight step. Each dish shows which main items you're out of (tap to order or bring), the book's own base
-recipes it relies on (Ginger Paste, Ghee, Whole Milk Solids…, with their pages), ☆ **Want to try** and **Cooked it**
-(synced with the rest of your data), and **Ask Claude**, which opens a chat to adapt the dish to your kitchen.
-
-**Read it inside the app.** Tap *Add my PDF* once: your copy is saved on that device only (IndexedDB) and never
-uploaded or added to the website. Every dish then has **Open**, which shows its pages in a full-screen reader
-(‹ › or swipe to turn, A− A+ to resize) with Want to try, Cooked it, Ask Claude and the base recipes it uses one tap
-away. It works offline. Pages are drawn by pdf.js (`vendor/pdfjs`, Apache-2.0). Add the PDF on each device you use.
-
-**What the book teaches** (top of the Bookshelf) sums up the cooking principles in our own words, each linked to
-dishes and to your pantry: balancing the tastes, making pastes and blends ahead, the order things go into the pan,
-how far to brown onions, adding sour things after dal is soft, keeping curd from splitting, regional tadkas, reading
-an American cookbook in an Indian kitchen, and what to use instead of an oven.
-
-The book is a published, copyrighted cookbook and this site is public, so the app itself keeps only an index: no
-ingredient lines, quantities, method or headnotes. Dishes needing beef, pork
-or alcohol are left out under the food rules below; lamb dishes work with mutton. To rebuild the index, put the PDF
-in `books/660_Curries.pdf` (not committed) and run `python tools/book3_index.py`, then `tools/build_data.py` and
-`tools/build_page.py`. `tests/test_kitchen.py` checks that the index holds no recipe text.
-
-## Cookbook library: six books, about 2,000 recipes
-
-**Cookbook library** (in the menu, under Cook) lists 2,078 recipes from six of your cookbooks: *India: The Cookbook*
+**Cookbook library** (in the menu, under Cook) lists 2,100 recipes from six of your cookbooks: *India: The Cookbook*
 (Pushpesh Pant), *660 Curries* (Raghavan Iyer), *Made in India* (Meera Sodha), *Rick Stein's India*, *Indian Cookery*
-(Madhur Jaffrey) and *Thali* (Maunika Gowardhan). Search by dish, Indian name, region or book; filter by book, dish type
-(dal, paneer, rice and biryani, breads, chicken, lamb and mutton, fish…), veg/egg/non-veg, Want to try, Cooked, or
-"with a photo". ☆ Want to try and Cooked it sync with the rest of your data, and **Ask Claude** opens a chat to adapt a
-dish to your kitchen.
+(Madhur Jaffrey) and *Thali* (Maunika Gowardhan). Pick a book from the pills at the top, search by dish, Indian name,
+region or ingredient, pick a dish type, and use the quick filters: Veg, Egg, Non-veg, Want to try, Cooked, Not cooked
+yet, With photo, Have the main items and No oven.
 
-**Full recipes stay on your devices.** The website (public) carries only the index: titles, Indian names, book,
-chapter, pages, servings, region and times. Tap **Add my recipes** and pick your zips:
-`Indian_Recipes_3_index_and_reference.zip` gives the full text (ingredients, method, notes) and the book notes on
-spices, techniques and menus; `Indian_Recipes_1_veg.zip` and `Indian_Recipes_2_nonveg.zip` add the photos. They are read
-on the device, one file at a time, saved in the browser's storage and never uploaded. Then every dish has **Open**:
-the full recipe with photos, step ticks, ⏱ timers on timed steps, and *No oven or grill* filtering plus ingredient search.
-It works offline. Add the zips on each device (phone app, Chrome, laptop). Pushpesh Pant's recipes were read by OCR from
-a scanned book, so they show a warning and the page photo to check amounts against.
+**Every dish opens when you tap it.** The sheet shows the book and pages, yield and chapter, ☆ **Want to try**,
+**Cooked it** (both synced with the rest of your data) and **Ask Claude**, which opens a chat to adapt the dish to your
+kitchen. When the full recipe is on the device it follows: photos, ingredients, method with step ticks and ⏱ timers.
+When it isn't, the sheet says so and offers to add your files right there.
+
+**660 Curries** (the old Bookshelf now lives here, so there is one place to look). Its 675 dishes also show the main
+pantry items (tap one you're out of to order or bring it), heads-up flags (oven, grill, overnight step, pressure
+cooker), the book's own base recipes they rely on (Ginger Paste, Ghee, Whole Milk Solids…, each tappable), and what
+the dish teaches. **What 660 Curries teaches** (above the list) sums up the cooking principles in our own words, each
+linked to dishes and to your pantry. Want to try and Cooked marks from the old Bookshelf move over automatically.
+An old `#books` link opens the library filtered to 660 Curries.
+
+**Full recipes stay on your devices** (*Your copies on this device*, at the bottom of the library). The website
+(public) carries only the index: titles, Indian names, book, chapter, pages, servings, region, times, and for 660
+Curries the pantry items, flags and base recipes. Tap **Add my recipe zips** and pick
+`Indian_Recipes_3_index_and_reference.zip` (full text plus the book notes on spices, techniques and menus) and, for
+photos, `Indian_Recipes_1_veg.zip` and `Indian_Recipes_2_nonveg.zip`. You can also add your **660 Curries PDF**: its
+dishes then get **Read in my PDF**, a full-screen reader (‹ › or swipe to turn, A− A+ to resize) drawn by pdf.js
+(`vendor/pdfjs`, Apache-2.0). A few 660 Curries dishes (Ginger Paste, Ghee and some named variations) aren't in the zips
+and open from the PDF only. Files are read on the device, kept in the browser's storage (IndexedDB) and never
+uploaded. Add them on each device (phone app, Chrome, laptop). Pushpesh Pant's recipes were read by OCR from a scanned
+book, so they show a warning and the page photo to check amounts against.
 
 Following the food rules below, the zips already leave out beef and pork dishes, and the index also leaves out 12
-dishes that need alcohol, pork or gelatine; "lamb or beef" dishes are listed as lamb. To rebuild the index after
-re-extracting, run `python tools/library_index.py path/to/Indian_Recipes_3_index_and_reference.zip`, then
-`tools/build_data.py` and `tools/build_page.py`. `tests/test_kitchen.py` checks that the index holds no recipe text.
+dishes that need alcohol, pork or gelatine; "lamb or beef" dishes are listed as lamb, and lamb works with mutton. To
+rebuild the index after re-extracting, run `python tools/library_index.py path/to/Indian_Recipes_3_index_and_reference.zip`;
+to rebuild the 660 Curries page index, put the PDF in `books/660_Curries.pdf` (not committed) and run
+`python tools/book3_index.py`. Then run `tools/build_data.py` (which folds the 660 Curries index into the library via
+`tools/merge_shelf.py`) and `tools/build_page.py`. `tests/test_kitchen.py` checks that the index holds no recipe text
+and that every old Bookshelf dish is in the library.
 
 ## Prep ahead, batch prep and the fridge switch
 
