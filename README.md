@@ -156,6 +156,17 @@ that dish is on that meal every week and the rest of the week adjusts around it.
 that day's menu. Rules live in `src/variety.js` (tested in `tests/variety.test.cjs`); days before 30 Nov 2026 keep
 the menu shown then.
 
+## Kitchen reset
+
+Menu → **Kitchen reset** (also on Clean & water and Shopping, or open `#reset`) walks through Cleaning → Tools and boxes
+→ Pantry → Fridge, one group per page with a progress bar. Each thing gets **Keep / Throw / Ran out / Don't have**, with
+a *Throw if* rule (sponge older than two weeks, rancid oil, cracked lid seals, leftovers past 3–4 days...). The last
+page builds one list for 1–7 days and 1–8 people: what to **order online** (with Order links to your order app), what
+to **buy in person**, fresh food scaled to the days, and what to throw out. **Add to Shopping** puts it at the top of
+Shopping and marks those pantry items Out; ticking a line bought marks it Have and, for a sponge, cloths, gasket,
+board, seals or bottle, ticks the matching Clean & water job. Items and rules are in `src/reset.js` (tested in
+`tests/reset.test.cjs`).
+
 ## Clean & water
 
 Menu → **Clean & water** (and a *Clean today* line on Today) lists the cleaning people overlook, each with how to do
