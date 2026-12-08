@@ -89,25 +89,25 @@ GAP = [
                                  "finish over the flame.")]),
 
     dict(id="missi-roti", title="Missi roti (besan and atta)", cuisine="Indian", region="Punjab & Rajasthan",
-         course="side", diet="veg", time="25 min", uses="Tawa", serving="2 rotis",
+         course="side", diet="veg", time="25 min", uses="Tawa", serving="2 rotis", yield_=3,
          keeps="Eat hot, or pack within 2 hours",
-         intro="A spiced besan-and-wheat flatbread with onion, chilli and ajwain. Twice the protein of a phulka and "
-               "good enough to eat with just curd and pickle.",
-         ing=[("Dough", [I("besan", "Besan", "40 g", 40), I("atta", "Atta", "40 g", 40),
-                         I("onion", "Onion, very finely chopped", "¼", 30), I("greenchilli", "Green chilli, minced", "1", 3),
-                         I("coriander", "Coriander leaves, chopped", "1 tbsp", 3), I("ajwain", "Ajwain, rubbed", "¼ tsp", 0.6),
-                         I("turmeric", "Turmeric", "a pinch", 0.3), I("chilli", "Red chilli powder", "¼ tsp", 0.7),
-                         SALT("½ tsp", 2.5), I("ghee", "Ghee, for the dough", "1 tsp", 4.7),
-                         I("water", "Water", "about 45 ml", 0)]),
-              ("To cook", [I("ghee", "Ghee, for brushing", "1 tsp", 4.7)])],
+         intro="A spiced besan-and-wheat flatbread with onion, chilli and ajwain. More protein than a phulka and "
+               "good enough to eat with just curd and pickle. Two parts atta to one part besan rolls without tearing.",
+         ing=[("Dough", [I("atta", "Atta", "120 g", 120), I("besan", "Besan", "60 g", 60),
+                         I("onion", "Onion, very finely chopped", "½ small", 55), I("greenchilli", "Green chilli, minced", "1", 3),
+                         I("coriander", "Coriander leaves, chopped", "2 tbsp", 6), I("ajwain", "Ajwain, crushed in your palm", "½ tsp", 1.2),
+                         I("turmeric", "Turmeric", "¼ tsp", 0.75), I("chilli", "Red chilli powder", "½ tsp", 1.4),
+                         SALT("½ tsp", 3), I("ghee", "Ghee, for the dough", "1 tbsp", 14),
+                         I("water", "Water, added little by little", "about 100 ml", 0)]),
+              ("To cook", [I("ghee", "Ghee, for brushing", "2 tsp", 9.4)])],
          steps=["Dough. Mix everything except the water and brushing ghee. Add water little by little and knead into "
-                "a firm but pliable dough. Rest 10 minutes.",
-                "Roll. Divide in 2 and roll each to about 15 cm, a little thicker than a phulka. Dust with atta; "
+                "a firm but pliable dough. Rest 10 minutes (knead it while the cooker whistles).",
+                "Roll. Divide into 6 and roll each to about 15 cm, slightly thicker than a phulka. Dust with atta; "
                 "besan dough tears if rolled too thin.",
-                "Cook. Medium heat on the tawa: 1½–2 minutes on the first side until dry spots appear, flip, another "
-                "1½ minutes, then press the edges with a cloth so both sides get brown spots. Besan burns on high heat.",
-                "Ghee. Brush with ghee and serve."],
-         serve="With curd, onion slices and pickle, or alongside dal."),
+                "Cook. Medium heat on the hot tawa: 2 minutes on the first side until dry spots appear, flip, about "
+                "1½ minutes more, pressing the edges with a cloth so both sides get brown spots. Besan burns on high heat.",
+                "Ghee. Brush both sides with ghee and serve hot."],
+         serve="With soya butter masala, curd, onion slices and pickle, or alongside dal."),
 
     # ------------------------------------------------------------------ dals and curries
     dict(id="dal-makhani", title="Dal makhani", cuisine="Indian", region="Punjab", course="main", diet="veg",
@@ -473,6 +473,62 @@ GAP = [
          tips=[("Jaggery", "Crush it to a fine powder first, or the spread turns grainy."),
                ("Make extra spread", "Make 4× the spread for 4 days of toast; loosen with a few drops of hot water "
                                      "after the fridge.")]),
+
+    # ------------------------------------------------------------------ soya in makhani gravy
+    dict(id="soya-butter-masala", title="Air-fried soya butter masala", cuisine="Indian", region="Punjab",
+         course="main", diet="veg", time="40 min", uses="Air fryer, 2 burners and a mixer", serving="1 bowl",
+         yield_=2, keeps="Eat hot, or cool and refrigerate up to 2 days",
+         intro="Soya chunks boiled, squeezed and air-fried until chewy like tikka, then simmered in a smooth makhani "
+               "gravy made creamy with milk powder and peanuts instead of cream and cashews. About 3 times the "
+               "protein of paneer for the same weight.",
+         ing=[("Soya", [I("soya", "Soya chunks", "60 g", 60), SALT("½ tsp (for boiling)", 1),
+                        I("kashmiri", "Kashmiri chilli powder", "½ tsp", 1.25),
+                        I("oil", "Oil", "1 tsp", 4.5)]),
+              ("Gravy", [I("butter", "Butter", "2 tbsp", 28), I("oil", "Oil", "1 tsp", 4.5),
+                         I("cardamom", "Cardamom pod, cracked", "1", 0.5),
+                         I("onion", "Onion, chopped", "1 medium", 110), I("ginger", "Ginger, chopped", "1 tbsp", 8),
+                         I("garlic", "Garlic cloves", "4", 16), I("tomato", "Tomatoes, chopped", "3 medium", 300),
+                         I("peanuts", "Peanuts", "1 tbsp", 9), SALT("¾ tsp", 4.5),
+                         I("kashmiri", "Kashmiri chilli powder", "1½ tsp", 3.75),
+                         I("turmeric", "Turmeric", "¼ tsp", 0.75),
+                         I("coriander_p", "Coriander powder", "1 tsp", 2.5)]),
+              ("Creamy finish", [I("milkpowder", "Milk powder", "3 tbsp", 24),
+                                 I("water", "Warm water", "200 ml", 0), I("sugar", "Sugar", "1 tsp", 4),
+                                 I("garam", "Garam masala", "½ tsp", 1),
+                                 I("kasuri", "Kasuri methi", "1 tsp", 1, opt=True),
+                                 I("cheese", "Cheese slice", "1", 20, opt=True)])],
+         steps=["Boil the soya. Bring about 750 ml water to a boil with the boiling salt. Add the soya chunks, boil "
+                "5 minutes, then turn off and let them sit 5 more. Drain, rinse in cold water and squeeze each handful "
+                "hard; squeezing well is what lets them soak up the gravy later.",
+                "Air fry the soya. Toss with ½ tsp Kashmiri chilli, a pinch of salt, a pinch of turmeric and 1 tsp "
+                "oil, then air fry 8 minutes at 180°C, shaking halfway. The chewy, tikka-like edges are what make it "
+                "compete with paneer.",
+                "Fry the onion. While the soya cooks, heat 1 tbsp butter with 1 tsp oil in a pan on medium. Add the "
+                "cardamom, then the onion, ginger and garlic, and fry 5 minutes until golden.",
+                "Tomatoes. Add the tomatoes, peanuts and ¾ tsp salt. Cover and cook 7 minutes until completely mushy.",
+                "Grind. Cool 3 minutes, take out the cardamom skin, and grind to a very smooth paste with 100 ml of "
+                "the warm water.",
+                "Cook the masala. Return the paste to the pan with the remaining 1 tbsp butter. Add the Kashmiri "
+                "chilli, turmeric and coriander powder and cook 5 minutes, stirring, until it thickens and butter "
+                "shines at the edges.",
+                "Make it creamy. Whisk the milk powder into the remaining 100 ml warm water until there are no lumps. "
+                "On low heat, stir it in with the sugar and garam masala, crush in the kasuri methi between your "
+                "palms, and simmer 2 minutes without a hard boil.",
+                "Add the soya. Simmer 4 minutes so it soaks up the gravy; add a splash of water if it gets too thick.",
+                "Finish. Tear in the cheese slice if using and stir until it melts. Serve hot."],
+         var=["With paneer: add 100 g paneer cubes with the soya in the last step for a mixed version."],
+         tips=[("Batch the base ×3", "Make 3 times the onion-tomato base (9 tomatoes, 3 onions, 3-inch ginger, 12 "
+                                     "garlic, 3 tbsp peanuts, 2 cardamom, 1½ tbsp butter, 2 tsp oil, 1½ tsp salt, "
+                                     "100 ml water) in the 5 L cooker: fry the onions 5 minutes, then 2 whistles on "
+                                     "medium. Grind, use one-third tonight, and keep the rest in 2 jars: 3 days in "
+                                     "the fridge or about a month frozen. Add spices, milk powder and butter only "
+                                     "when you cook each portion."),
+               ("Day 2 and day 3", "Use the saved base for paneer butter masala, then makhani pasta or the sauce "
+                                   "for air-fryer bread pizza, so no dish repeats."),
+               ("Two people, two burners", "Burner 1 boils the soya, then makes the missi rotis; burner 2 runs the "
+                                           "cooker and the gravy; the air fryer crisps the soya. Knead the roti dough "
+                                           "while the cooker whistles.")],
+         serve="With missi roti or phulka, onion slices and lemon."),
 ]
 
 # Free versions of these dishes published online by the cookbook authors (or their publishers) and by well-known
