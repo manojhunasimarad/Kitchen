@@ -402,6 +402,44 @@ GAP = [
          tips=[("Faster", "Pressure-cook the carrots with 150 ml milk for 1 whistle, then cook off the liquid with "
                           "the rest of the milk; saves about 15 minutes."),
                ("Less sweet", "60 g sugar is enough with sweet winter carrots.")]),
+
+    # ------------------------------------------------------------------ North Karnataka street food
+    dict(id="girmit", title="Girmit (Hubballi-Dharwad masala puffed rice)", cuisine="Indian", region="North Karnataka",
+         course="snack", diet="veg", time="20 min", uses="1 burner and a pan", serving="1 plate", yield_=2,
+         keeps="Mix just before eating, or the puffed rice turns soggy",
+         intro="Girmit (girmitt, mandakki) is puffed rice coated in a spicy, sweet-sour onion-tomato gojju, then topped "
+               "with putani powder, raw onion and sev. Usually eaten with mirchi bajji and chai.",
+         ing=[("Gojju", [I("oil", "Cooking oil", "2 tbsp", 27), I("mustard", "Mustard seeds", "½ tsp", 1.5),
+                         I("cumin", "Cumin seeds", "½ tsp", 1), I("hing", "Hing", "1 pinch", 0.2),
+                         I("curryleaves", "Curry leaves", "10", 1),
+                         I("greenchilli", "Green chillies, slit", "3", 9, "adjust to taste"),
+                         I("onion", "Onion, finely chopped", "1 medium", 100),
+                         I("tomato", "Tomato, finely chopped", "1 medium", 90),
+                         I("turmeric", "Turmeric", "¼ tsp", 1), I("chilli", "Red chilli powder", "1 tsp", 3),
+                         I("tamarind", "Tamarind, soaked in 100 ml warm water", "10 g", 10),
+                         I("jaggery", "Jaggery", "2 tsp", 10), SALT("¾ tsp", 4)]),
+              ("To mix", [I("puffedrice", "Puffed rice (mandakki)", "100 g", 100),
+                          I("rchana", "Roasted chana (putani), powdered", "3 tbsp", 25)]),
+              ("To top", [I("onion", "Onion, finely chopped (raw)", "½ medium", 50),
+                          I("tomato", "Tomato, finely chopped (raw)", "½ medium", 45),
+                          I("coriander", "Coriander leaves, chopped", "2 tbsp", 6),
+                          I("sev", "Sev or farsan", "40 g", 40),
+                          I("peanuts", "Peanuts, roasted", "2 tbsp", 20, opt=True),
+                          I("lemon", "Lemon", "½", 20, opt=True)])],
+         steps=["Get ready. Soak the tamarind in 100 ml warm water for 10 minutes and squeeze out the pulp. Grind the "
+                "putani to a powder. Chop the onion, tomato and coriander, keeping the raw toppings aside.",
+                "Temper. Heat the oil on medium. Add the mustard; when it splutters add cumin, hing, curry leaves and "
+                "green chillies for 20 seconds.",
+                "Onion and tomato. Fry the onion 3–4 minutes until soft, then add the tomato, turmeric, chilli powder "
+                "and salt and cook 3 minutes until mushy.",
+                "Gojju. Add the tamarind water and jaggery. Simmer 4–5 minutes until thick and the oil shows at the "
+                "edges. Taste: it should be strong, since the puffed rice dilutes it. Cool for 5 minutes.",
+                "Mix. In a wide bowl, toss the puffed rice with the gojju, a spoon at a time, until evenly coated. "
+                "Add the putani powder and toss again. Do not wash or soak the puffed rice.",
+                "Serve at once, topped with raw onion, tomato, coriander, sev, peanuts and a squeeze of lemon."],
+         tips=[("Make ahead", "The gojju keeps 4–5 days in the fridge in a clean, dry box. Then a plate of girmit takes "
+                              "5 minutes."),
+               ("Soft puffed rice", "If it has gone limp, dry-roast it on low for 2 minutes and cool before mixing.")]),
 ]
 
 # Free versions of these dishes published online by the cookbook authors (or their publishers) and by well-known
@@ -409,6 +447,10 @@ GAP = [
 # from these pages is copied into the app.
 CHECKED = "2026-12-02"
 LINKS = {
+    "girmit": [("Hebbar's Kitchen: Girmit", "https://hebbarskitchen.com/girmit-masala-puffed-rice-mandakki/",
+                "Same gojju-and-putani method, with photos."),
+               ("Indian Veggie Delight: Girmit", "https://www.indianveggiedelight.com/girmit",
+                "Hubballi-Dharwad style, served with mirchi bajji.")],
     "masala-chai": [("Dishoom: Masala chai (official recipe)", "https://www.dishoom.com/journal/recipes/masala-chai/",
                      "The Dishoom cookbook's own chai, published free on dishoom.com; more spices, longer brew.")],
     "dal-makhani": [("Dishoom: House black daal (book recipe, via Foodism)", "https://foodism.co.uk/recipes/dishoom-black-daal",
