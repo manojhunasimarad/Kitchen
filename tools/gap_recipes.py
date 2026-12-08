@@ -440,6 +440,39 @@ GAP = [
          tips=[("Make ahead", "The gojju keeps 4–5 days in the fridge in a clean, dry box. Then a plate of girmit takes "
                               "5 minutes."),
                ("Soft puffed rice", "If it has gone limp, dry-roast it on low for 2 minutes and cool before mixing.")]),
+
+    # ------------------------------------------------------------------ quick sweet toast
+    dict(id="choco-peanut-banana-crunch-toast", title="Choco-peanut banana crunch toast (air fryer, no egg)",
+         cuisine="Continental", region="", course="snack", diet="veg", time="10 min", uses="Air fryer and a small bowl",
+         serving="2 slices", yield_=1, keeps="Eat warm; the spread keeps 3 days in a closed box in the fridge",
+         intro="A homemade milky chocolate spread (milk powder, cocoa, peanut butter and butter) instead of buying "
+               "Nutella, spread on bread, topped with banana, muesli and peanuts and air-fried until crisp. Sugar "
+               "and a pinch of salt take the bitter edge off plain peanut butter.",
+         ing=[("Spread", [I("butter", "Butter, soft", "1 tbsp", 14), I("peanutbutter", "Peanut butter", "1 tbsp", 16),
+                          I("cocoa", "Cocoa powder, unsweetened", "2 tsp", 4),
+                          I("milkpowder", "Milk powder", "2 tbsp", 16),
+                          I("sugar", "Sugar (or powdered jaggery)", "1 tbsp", 12, "add more if still bitter"),
+                          I("water", "Hot water", "2 tsp", 10), SALT("1 pinch", 0.3),
+                          I("cardamom", "Elaichi or cinnamon powder", "1 pinch", 0.2, opt=True)]),
+              ("Toast", [I("bread", "Bread", "2 slices", 56),
+                         I("banana", "Banana, sliced into coins", "1 small", 80),
+                         I("muesli", "Muesli or seed mix (with kishmish)", "2 tbsp", 15),
+                         I("peanuts", "Peanuts, roasted and crushed", "1 tbsp", 10, opt=True)])],
+         steps=["Preheat. Set the air fryer to 170°C for 3 minutes.",
+                "Spread. Mix the butter, peanut butter, cocoa, milk powder, sugar, salt and elaichi. Add the hot "
+                "water a little at a time and stir until smooth and spreadable. Taste and add sugar if it is bitter.",
+                "Top. Spread it thickly on both slices, lay the banana coins on top, then press on the muesli and "
+                "peanuts so they stick.",
+                "Air fry. 4–5 minutes at 170°C until the edges are crisp and the banana is soft. Check after 3 "
+                "minutes: the sugar and kishmish burn quickly.",
+                "Rest 1 minute so the topping turns crunchy, then eat."],
+         var=["Cheesecake-style: crumble 30 g paneer with 1 tsp sugar and a pinch of elaichi, spread it on the bread "
+              "first, then the chocolate spread on top (about 5 g more protein).",
+              "No air fryer: eat the spread on plain or tawa-toasted bread with banana.",
+              "Sandwich maker: put the spread and banana between two slices and toast 3–4 minutes."],
+         tips=[("Jaggery", "Crush it to a fine powder first, or the spread turns grainy."),
+               ("Make extra spread", "Make 4× the spread for 4 days of toast; loosen with a few drops of hot water "
+                                     "after the fridge.")]),
 ]
 
 # Free versions of these dishes published online by the cookbook authors (or their publishers) and by well-known

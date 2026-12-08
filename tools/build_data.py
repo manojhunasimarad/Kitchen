@@ -34,6 +34,7 @@ PANTRY = [
     ("eggs", "Eggs", "Dairy and eggs", 0), ("milk", "Milk", "Dairy and eggs", 0), ("curd", "Curd", "Dairy and eggs", 0),
     ("paneer", "Paneer", "Dairy and eggs", 2), ("ghee", "Ghee", "Dairy and eggs", 0), ("butter", "Butter", "Dairy and eggs", 0),
     ("cream", "Fresh cream", "Dairy and eggs", 2), ("cheese", "Cheese (mozzarella or processed)", "Dairy and eggs", 2),
+    ("milkpowder", "Milk powder", "Dairy and eggs", 0),
     ("chicken", "Chicken, bone-in", "Fresh protein (buy on the day)", 2),
     ("chickenbl", "Chicken, boneless", "Fresh protein (buy on the day)", 2),
     ("mince", "Chicken mince", "Fresh protein (buy on the day)", 2), ("fish", "Fish", "Fresh protein (buy on the day)", 2),
@@ -55,7 +56,7 @@ PANTRY = [
     ("rasampowder", "Rasam powder (saarina pudi)", "Spices and masalas", 2), ("chickenmasala", "Chicken or meat masala", "Spices and masalas", 2),
     ("bakingsoda", "Baking soda", "Spices and masalas", 2), ("mustardoil", "Mustard oil", "Spices and masalas", 2),
     ("cardamom", "Green cardamom", "Spices and masalas", 2),
-    ("raisins", "Raisins", "Dals, beans and nuts", 2),
+    ("raisins", "Raisins", "Dals, beans and nuts", 2), ("muesli", "Muesli or seed mix", "Grains and flours", 0),
     ("sambarveg", "Sambar vegetables (drumstick, pumpkin, brinjal)", "Vegetables and herbs", 2),
     ("coconut", "Coconut (fresh or desiccated)", "Vegetables and herbs", 2),
     ("springonion", "Spring onions", "Vegetables and herbs", 2),
@@ -88,7 +89,7 @@ KEYS = {k for k, *_ in PANTRY}
 SOFT = {"coriander", "cream", "kasuri", "chaat", "sugar", "lemon", "saffron", "kewra", "springonion", "cashews",
         "redchilli", "mint", "herbs", "honey"}
 # what to type into a grocery app's search box, where the label isn't a good search
-BUY = {"puffedrice": "puffed rice murmura", "sev": "plain sev", "jowar": "jowar flour", "maida": "maida", "shavige": "vermicelli", "sabudana": "sabudana", "kopra": "dry coconut", "almonds": "almonds", "methi": "methi leaves", "ridgegourd": "ridge gourd", "bittergourd": "bitter gourd", "kalonji": "kalonji", "kalanamak": "black salt", "rasampowder": "rasam powder", "chickenmasala": "chicken masala", "bakingsoda": "baking soda", "mustardoil": "mustard oil", "lauki": "bottle gourd", "gpeas": "dried green peas", "kalachana": "kala chana", "lobia": "black eyed beans", "hurali": "horse gram", "masoor": "masoor dal", "matki": "moth beans", "atta": "whole wheat atta", "rice": "sona masoori rice", "chicken": "chicken curry cut",
+BUY = {"milkpowder": "milk powder", "muesli": "muesli seeds mix", "puffedrice": "puffed rice murmura", "sev": "plain sev", "jowar": "jowar flour", "maida": "maida", "shavige": "vermicelli", "sabudana": "sabudana", "kopra": "dry coconut", "almonds": "almonds", "methi": "methi leaves", "ridgegourd": "ridge gourd", "bittergourd": "bitter gourd", "kalonji": "kalonji", "kalanamak": "black salt", "rasampowder": "rasam powder", "chickenmasala": "chicken masala", "bakingsoda": "baking soda", "mustardoil": "mustard oil", "lauki": "bottle gourd", "gpeas": "dried green peas", "kalachana": "kala chana", "lobia": "black eyed beans", "hurali": "horse gram", "masoor": "masoor dal", "matki": "moth beans", "atta": "whole wheat atta", "rice": "sona masoori rice", "chicken": "chicken curry cut",
        "chickenbl": "chicken breast boneless", "mince": "chicken keema", "fish": "seer fish", "sambarveg": "drumstick",
        "coconut": "grated coconut", "wholespice": "whole garam masala", "coriander_p": "coriander powder",
        "cumin_p": "roasted jeera powder", "herbs": "oregano seasoning", "currypaste": "thai red curry paste",

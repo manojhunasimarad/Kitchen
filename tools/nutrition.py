@@ -155,6 +155,8 @@ _N = {
     "oil":         (884, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0),
     "salt":        (0, 0, 0, 0, 0, 0, 24, 1, 0, 8, 38758, 0, 0),
     "raisins":     (299, 3.1, 79, 0.5, 3.7, 1.9, 50, 32, 0.2, 749, 11, 2.3, 0),
+    "milkpowder":  (496, 26.3, 38, 26.7, 0, 0.5, 912, 85, 3.3, 1330, 371, 8.6, 3.2),
+    "muesli":      (370, 10.0, 66, 7.0, 8.0, 3.5, 50, 110, 2.5, 400, 20, 1, 0),
     "tea":         (1, 0, 0.3, 0, 0, 0, 0, 3, 0, 37, 3, 0, 0),  # brewed: almost nothing reaches the cup
     "cocoa":       (228, 19.6, 58, 13.7, 37, 13.9, 128, 499, 6.8, 1524, 21, 0, 0),
 }
@@ -168,7 +170,7 @@ TSP = {"oil": 4.5, "ghee": 4.7, "butter": 4.7, "salt": 6, "sugar": 4.2, "jaggery
        "sesame": 3, "flax": 3.5, "pepper": 2.3, "wholespice": 2, "kasuri": 0.6, "coriander": 0.4, "mint": 0.4,
        "curryleaves": 0.4, "springonion": 1.5, "atta": 2.6, "besan": 2.3, "ricefl": 2.6, "cornflour": 2.7,
        "rava": 3.5, "oats": 1.7, "peanuts": 3, "cashews": 3, "chanadal": 4, "uraddal": 4, "herbs": 0.5,
-       "currypaste": 5, "cocoa": 2, "redchilli": 1}
+       "currypaste": 5, "cocoa": 2, "redchilli": 1, "milkpowder": 2.7, "muesli": 3}
 POWDER_TSP = 2.5
 CUP = {"rice": 190, "basmati": 185, "seeraga": 185, "toor": 200, "moongdal": 200, "wmoong": 195, "chanadal": 200,
        "uraddal": 200, "rajma": 185, "kchana": 200, "atta": 125, "besan": 90, "ragi": 110, "rava": 170,
