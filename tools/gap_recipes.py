@@ -529,6 +529,153 @@ GAP = [
                                            "cooker and the gravy; the air fryer crisps the soya. Knead the roti dough "
                                            "while the cooker whistles.")],
          serve="With missi roti or phulka, onion slices and lemon."),
+    # ------------------------------------------------------------------ restaurant biryani
+    dict(id="meghana-boneless-chicken-biryani", title="Meghana-style boneless chicken biryani (double masala)",
+         cuisine="Indian", region="Bengaluru (Andhra style)", course="main", diet="nonveg",
+         time="1 h 50 min (plus 1 h 15 min prep the night before)",
+         uses="2 burners, mixer, kadai, heavy 5 L pot, iron tawa", serving="1 big plate", yield_=4,
+         keeps="Eat within 2 hours, or refrigerate within 1 hour and reheat steaming hot",
+         intro="The Bengaluru Andhra-restaurant biryani: crisp, egg-coated fried boneless chicken tossed in a fiery "
+               "curry-leaf and black-pepper tadka, sitting on basmati that has steamed over a green-chilli, mint and "
+               "browned-onion masala. That is the double masala: one inside the rice, one on the chicken. Spicy, "
+               "very aromatic, and written for two burners so the other two stay free for a second biryani.",
+         ing=[("Fresh biryani powder (makes about 3 tbsp)",
+               [I("fennel", "Fennel seeds", "1 tbsp", 6), I("shahijeera", "Shahjeera", "1 tsp", 2),
+                I("pepper", "Black peppercorns", "1 tsp", 3), I("cardamom", "Green cardamom", "8", 2),
+                I("wholespice", "Black cardamom", "1", 1), I("wholespice", "Cloves", "8", 1),
+                I("wholespice", "Cinnamon, 1-inch pieces", "2", 2), I("wholespice", "Star anise", "2", 1),
+                I("wholespice", "Marathi moggu (kapok buds)", "2", 0.5),
+                I("wholespice", "Mace (javitri) blades", "2", 0.5), I("wholespice", "Nutmeg", "¼", 1.5),
+                I("wholespice", "Bay leaf", "1", 0.2)]),
+              ("Pastes", [I("ginger", "Ginger", "50 g", 50), I("garlic", "Peeled garlic", "50 g", 50),
+                          I("oil", "Oil (for the ginger-garlic paste)", "1 tbsp", 13.5),
+                          I("greenchilli", "Hot green chillies", "12", 60, "8 for one notch milder"),
+                          I("mint", "Mint leaves", "25 g", 25), I("coriander", "Coriander with tender stems", "25 g", 25),
+                          I("lemon", "Lemon juice", "2 tsp", 10)]),
+              ("Chicken", [I("chickenbl", "Boneless chicken thigh (or breast)", "900 g", 900, "1½-inch cubes"),
+                           SALT("1¼ tsp", 7.5), I("chilli", "Guntur (spicy) red chilli powder", "2 tsp", 5),
+                           I("kashmiri", "Kashmiri chilli powder", "2 tsp", 5), I("turmeric", "Turmeric", "¼ tsp", 0.75),
+                           I("cumin_p", "Cumin powder", "½ tsp", 1.2), I("curd", "Thick curd", "4 tbsp", 60),
+                           I("lemon", "Lemon juice", "1 tbsp", 15),
+                           I("eggs", "Egg, for the coating", "1", 50, "added just before frying"),
+                           I("cornflour", "Cornflour", "5 tbsp", 40), I("maida", "Maida", "3 tbsp", 25),
+                           I("oil", "Oil for deep-frying", "4 cm deep in the kadai", 60, "about 60 ml is absorbed")]),
+              ("Birista", [I("onion", "Large onions, thinly sliced", "3 (about 500 g)", 500),
+                           I("oil", "Oil for frying", "300 ml", 50, "strain and keep: this is the birista oil")]),
+              ("Masala (double masala, part 1)",
+               [I("oil", "Birista oil", "3 tbsp", 40), I("ghee", "Ghee", "1 tbsp", 13),
+                I("wholespice", "Bay leaf, 1-inch cinnamon, 4 cloves, 4 cardamom, 1 star anise, 1 marathi moggu",
+                  "1 set", 4),
+                I("shahijeera", "Shahjeera", "½ tsp", 1), I("onion", "Large onion, finely chopped", "1 (150 g)", 150),
+                I("tomato", "Tomatoes, chopped", "2 medium (200 g)", 200), SALT("1½ tsp", 9),
+                I("chilli", "Guntur chilli powder", "2 tsp", 5), I("kashmiri", "Kashmiri chilli powder", "2 tsp", 5),
+                I("turmeric", "Turmeric", "¼ tsp", 0.75), I("coriander_p", "Coriander powder", "2 tsp", 4),
+                I("curd", "Thick curd, whisked", "150 g", 150), I("kasuri", "Kasuri methi", "2 tsp", 1),
+                I("water", "Hot water", "200 ml", 0), I("lemon", "Lemon juice", "2 tsp", 10)]),
+              ("Andhra fry tadka (double masala, part 2)",
+               [I("oil", "Oil from frying the chicken", "3 tbsp", 40), I("curryleaves", "Curry leaves", "2 sprigs", 4),
+                I("greenchilli", "Green chillies, slit", "6", 30),
+                I("pepper", "Black pepper, coarsely crushed", "1 tsp", 2.5),
+                I("chilli", "Guntur chilli powder", "1 tsp", 2.5), I("lemon", "Lemon juice", "1 tbsp", 15),
+                I("coriander", "Coriander leaves, chopped", "2 tbsp", 4)]),
+              ("Rice", [I("basmati", "Aged basmati rice", "500 g", 500), I("water", "Water for boiling", "5 L", 0),
+                        I("salt", "Salt for the water", "3 tbsp", 54),
+                        I("wholespice", "2 bay leaves, 4 cardamom, 4 cloves, 1 star anise", "1 set", 3),
+                        I("shahijeera", "Shahjeera", "½ tsp", 1), I("oil", "Oil", "1 tbsp", 13.5),
+                        I("lemon", "Lemon", "½", 0, "juiced into the water")]),
+              ("Layering and dum", [I("ghee", "Ghee", "3 tbsp", 39), I("mint", "Mint leaves", "½ cup", 8),
+                                    I("coriander", "Coriander leaves", "½ cup", 8),
+                                    I("saffron", "Saffron", "a big pinch (about 20 strands)", 0.1),
+                                    I("milk", "Warm milk", "5 tbsp", 75),
+                                    I("kewra", "Kewra water", "4 drops", 0, opt=True)]),
+              ("Raita", [I("curd", "Thick curd", "250 g", 250), I("onion", "Onion, finely chopped", "½ medium", 60),
+                         I("cucumber", "Cucumber, finely chopped", "½", 100),
+                         I("greenchilli", "Green chilli, finely chopped", "1", 5),
+                         I("mint", "Mint and coriander, chopped", "2 tbsp", 4), SALT("½ tsp", 3),
+                         I("cumin_p", "Roasted cumin powder", "¼ tsp", 0.6)])],
+         steps=["Night before: biryani powder. In a dry pan on low, roast all the powder spices for 2 minutes, stirring, "
+                "until fragrant and the fennel is one shade darker. Tip onto a plate, cool 3 minutes, then grind fine. "
+                "Jar it.",
+                "Night before: pastes. Grind the ginger and garlic with 1 tbsp oil, a pinch of salt and 2 tbsp water "
+                "(about 4 tbsp of paste). Separately grind the 12 chillies, mint leaves (no stems), coriander, lemon "
+                "juice and 2 tbsp water into a smooth, bright green paste (about 8 tbsp).",
+                "Night before: marinate. Pat the chicken dry and cut 1½-inch cubes. Mix in the salt, both chilli "
+                "powders, turmeric, cumin, 1½ tsp biryani powder, 1½ tbsp ginger-garlic paste, 3 tbsp green paste, "
+                "lemon juice and curd. Massage 1 minute, cover and refrigerate 8–20 hours (at least 1 hour). Don't "
+                "add the egg or flours yet.",
+                "Night before: birista. Slice the onions 2–3 mm thin with the grain and spread them to dry 10 minutes. "
+                "Heat 300 ml oil in a wide kadai, add the onions and fry, stirring every minute: light gold at about "
+                "10 minutes (turn to medium), deep golden-brown at 16–20. Lift out at once; they keep darkening. "
+                "Spread to crisp, then store airtight. Strain the oil into a clean jar: this birista oil is veg.",
+                "Cook day, 0:00. Wash the rice gently 3–4 times and soak it 45–60 minutes. Soak the saffron in "
+                "4 tbsp warm milk. Chop the masala onion finely and the tomatoes, whisk 150 g curd, crush 3 tbsp "
+                "birista, slit 6 chillies, crush 1 tsp pepper.",
+                "0:15, burner 1: temper. In the heavy 5 L pot, heat 3 tbsp birista oil and 1 tbsp ghee on medium. "
+                "Add the masala whole spices and shahjeera for 30 seconds until they swell. Add the onion and fry "
+                "10 minutes, stirring every minute, until golden-brown at the edges.",
+                "0:20, burner 2: heat the frying oil. Pour the leftover birista oil into the kadai and top up with "
+                "fresh oil to 4 cm deep; heat on medium. Mix the egg, cornflour and maida into the chicken until "
+                "every piece is tacky with no wet pool (add 1 tbsp cornflour if it's runny).",
+                "0:26, burner 1: pastes. Add 2 tbsp ginger-garlic paste for 2 minutes, then all the remaining green "
+                "paste for 3 minutes, until it darkens slightly and oil shows at the edges.",
+                "0:28, burner 2: fry the chicken. The oil is ready (about 170 °C) when a pinch of coating rises with "
+                "brisk bubbles in 2–3 seconds. Fry 8–10 pieces at a time for 5–6 minutes, turning once, until deep "
+                "golden and crisp. Cut the biggest piece of the first batch: it must be white right through. Drain on "
+                "a rack or paper. Four batches, done by about 0:52.",
+                "0:31, burner 1: tomatoes and powders. Add the tomatoes, 1½ tsp salt, both chilli powders, turmeric, "
+                "coriander powder and 2 tsp biryani powder with a splash of water. Cover and cook 7 minutes on "
+                "medium-low, stirring twice, until the tomatoes mash.",
+                "0:38, burner 1: curd. Turn the flame to lowest, wait 30 seconds, then stir in the whisked curd "
+                "steadily so it doesn't split. Cook 5 minutes on medium until oil begins to separate.",
+                "0:44, burner 1: finish the masala. Crush in the kasuri methi, add the crushed birista and 200 ml hot "
+                "water and simmer 5 minutes to a thick, pourable gravy with red oil on top. Off the heat, stir in "
+                "2 tsp lemon juice. Taste: it should be saltier and spicier than you'd eat it, because the rice "
+                "takes it up. Spoon 4 tbsp into a cup for the tadka. Move the pot off the burner.",
+                "0:50, burner 1: rice water. Bring 5 L water to a rolling boil with the salt for the water, the rice "
+                "whole spices, shahjeera, 1 tbsp oil, the lemon juice and a few mint leaves, lid on (12–15 minutes).",
+                "0:53, burner 2: Andhra fry tadka. Turn off burner 2 and move the hot kadai safely to the back. In a "
+                "small pan on medium, heat 3 tbsp of the frying oil with the curry leaves and slit chillies for "
+                "1 minute until they blister. On low, add the crushed pepper and 1 tsp Guntur chilli for 10 seconds, "
+                "then the 4 tbsp masala and ½ tsp biryani powder for 1 minute. Add all the chicken and toss 2 minutes "
+                "until glossy. Off the heat, add 1 tbsp lemon juice and 2 tbsp coriander.",
+                "0:58, burner 2: heat the masala pot until it bubbles all over (3 minutes). If it has turned into a "
+                "thick paste, add 3–4 tbsp hot water: it must be a loose, bubbling gravy to steam the rice. Then turn "
+                "to lowest.",
+                "1:03, burner 1: boil the rice. Drain the soaked rice into the rolling water, stir once gently and boil "
+                "uncovered 5–6 minutes. Test from 4 minutes: about double its length, soft outside with a firm white "
+                "core, and it presses into 2–3 pieces (70–75% cooked). Drain at once; don't rinse.",
+                "1:09: layer (burner 2 on lowest). Spread half the rice over the masala without pressing. Sprinkle "
+                "half the birista, half the mint and coriander, ¼ tsp biryani powder, 2 tbsp saffron milk and 1 tbsp "
+                "ghee. Add the rest of the rice, then all the chicken with its tadka, the rest of the birista and "
+                "herbs, 2 tbsp saffron milk, 2 tbsp ghee and the kewra. Put the iron tawa on burner 1 to preheat.",
+                "1:15: seal and steam. Cover tightly with foil, crimp it round the rim, put the lid on and a weight on "
+                "top. Burner 2 on high for 3 minutes, until you hear a steady sizzle and the lid is too hot to touch. "
+                "If you use the 5 L cooker body, never lock the pressure lid.",
+                "1:18: dum. Move the pot onto the hot tawa on burner 1, flame on lowest, for 18 minutes. Turn off "
+                "burner 2. Make the raita meanwhile: whisk the curd with a splash of cold water and mix in everything "
+                "else. Chill it.",
+                "1:36: rest. Turn off and leave it sealed 12 minutes; opening early gives broken, wet rice.",
+                "1:48: serve. Open the foil away from your face. With a flat spatula, go down the side to the bottom "
+                "and lift, so every plate gets chicken, white and saffron rice and masala rice. Serve with the raita, "
+                "onion rings and lemon."],
+         var=["Andhra egg on the side: boil 4 eggs 10 minutes during the dum, peel, slash, and roast 2 minutes in "
+              "1 tsp of the chicken oil with a pinch of chilli powder and salt.",
+              "Restaurant colour: dissolve a pinch of orange food colour in 1 tbsp milk and drizzle it in patches on "
+              "the top layer with the saffron milk."],
+         tips=[("Two-burner plan", "Burner 1 makes the masala, boils the rice, then holds the tawa for dum. Burner 2 "
+                                   "fries the chicken, then the tadka, then heats and steams the pot. The other two "
+                                   "burners stay free for a second biryani: seal that pot around 1:15 too and both "
+                                   "open together."),
+               ("Cooking a veg biryani alongside", "The birista and its strained oil are veg, so the veg pot can share "
+                                                   "them; take its share before any chicken is near. Never use the "
+                                                   "chicken-frying oil, the tadka pan or the same spoons for the veg "
+                                                   "pot."),
+               ("Heat level", "This is Meghana-level hot. For one notch milder, use 8 chillies in the green paste and "
+                              "leave the Guntur chilli out of the tadka."),
+               ("Slow in the kitchen?", "Everything marked night before keeps overnight: chicken and pastes in the "
+                                        "fridge, birista airtight on the counter. Buying peeled garlic saves 10 "
+                                        "minutes.")],
+         serve="With raita, onion rings and lemon wedges. Double the raita if the paneer table wants some too."),
 ]
 
 # Free versions of these dishes published online by the cookbook authors (or their publishers) and by well-known
@@ -536,6 +683,11 @@ GAP = [
 # from these pages is copied into the app.
 CHECKED = "2026-12-02"
 LINKS = {
+    "meghana-boneless-chicken-biryani": [
+        ("My Food Story: Boneless chicken biryani, Meghana style", "https://myfoodstory.com/boneless-chicken-biryani/",
+         "Fried boneless chicken folded into a chicken gravy, layered over a separate rice gravy; dum on a tawa."),
+        ("Swasthi: Andhra chicken biryani", "https://www.indianhealthyrecipes.com/?p=347",
+         "Bone-in one-pot version of the Bengaluru Andhra-restaurant biryani; heat mainly from green chillies.")],
     "girmit": [("Hebbar's Kitchen: Girmit", "https://hebbarskitchen.com/girmit-masala-puffed-rice-mandakki/",
                 "Same gojju-and-putani method, with photos."),
                ("Indian Veggie Delight: Girmit", "https://www.indianveggiedelight.com/girmit",
