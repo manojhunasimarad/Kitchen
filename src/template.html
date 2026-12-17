@@ -1875,7 +1875,7 @@ document.addEventListener("keydown", e => {
   if (j >= 0) { e.preventDefault(); selectTab(TABS[j], true); $("#tab-" + TABS[j]).focus(); }
 });
 $("#dlg").addEventListener("close", () => { if (APP && APP.keepAwake) { try { APP.keepAwake(false); } catch (e) {} } dlgId = null; document.title="Kitchen From Zero"; if (location.hash.startsWith("#recipe/")) history.replaceState(null,"","#"+currentTab); const el = recipeOpener?.isConnected ? recipeOpener : document.querySelector(".tab[aria-selected=true]"); if (el) el.focus({ preventScroll: true }); });
-window.addEventListener("hashchange", () => { const h=location.hash.slice(1); if (h === "check") { selectTab("today", false); openCheck(); return; } if (h === "reset") { selectTab("shop", false); openReset(); return; } if (h === "cookalong") { selectTab("today", false); try { history.replaceState(null, "", "#today"); } catch (e) {} cwOpenHash(); return; } if(h.startsWith("recipe/") && R[h.slice(7)]) openRecipe(h.slice(7)); else if(TABS.includes(h)) { closeD("dlg"); selectTab(h,false); } else if (h === "books") libGoBook("iyer"); });
+window.addEventListener("hashchange", () => { const h=location.hash.slice(1); if (h === "check") { selectTab("today", false); openCheck(); return; } if (h === "reset") { selectTab("shop", false); openReset(); return; } if (h === "cookalong" || h.startsWith("cookalong=")) { selectTab("today", false); try { history.replaceState(null, "", "#today"); } catch (e) {} cwOpenHash(h); return; } if(h.startsWith("recipe/") && R[h.slice(7)]) openRecipe(h.slice(7)); else if(TABS.includes(h)) { closeD("dlg"); selectTab(h,false); } else if (h === "books") libGoBook("iyer"); });
 document.addEventListener("visibilitychange", () => { if (document.hidden && dirty) { clearTimeout(timer); flush(); } else if (!document.hidden && selDate < todayStr()) { selDate = todayStr(); render(); } });
 
 /* ---------- theme ---------- */
@@ -1959,7 +1959,7 @@ selectTab(TABS.includes(h0) ? h0 : h0 === "books" || (!h0 && lastTab === "books"
 if(h0.startsWith("recipe/") && R[h0.slice(7)]) openRecipe(h0.slice(7));
 if (h0 === "check") openCheck();
 if (h0 === "reset") { selectTab("shop", false); openReset(); }
-if (h0 === "cookalong") { selectTab("today", false); try { history.replaceState(null, "", "#today"); } catch (e) {} setTimeout(cwOpenHash, 700); }
+if (h0 === "cookalong" || h0.startsWith("cookalong=")) { selectTab("today", false); try { history.replaceState(null, "", "#today"); } catch (e) {} setTimeout(() => cwOpenHash(h0), 700); }
 connect();
 /*PWA_JS*/
 </script>

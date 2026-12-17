@@ -4597,7 +4597,7 @@ window.addEventListener("storage", e => {
     const inLabel = m ? times((label.match(/\(([^)]*)\)/) || ['', ''])[1]).filter(x => x.hi >= 1) : [];   // only "Grind (2 min)." style
     const all = times(core), lead = times(first);
     const ahead = AHEAD.test(first) && Math.max(0, ...all.map(x => x.lo)) >= 60;
-    const passive = !ahead && PASSIVE.test(first) && !STIRRING.test(core);
+    const passive = !ahead && (PASSIVE.test(first) || /whistles?\b|pressure[- ]?cook/i.test(core)) && !STIRRING.test(core);   // a cooker anywhere in the step
     let lo, hi;
     if (inLabel.length) { lo = inLabel[0].lo; hi = inLabel[0].hi; }
     else if (all.length) { lo = Math.max(...(passive && lead.length ? lead : all).map(x => x.lo)); hi = all.reduce((a, x) => a + x.hi, 0); }
@@ -4628,10 +4628,10 @@ window.addEventListener("storage", e => {
       });
       // what to chop and measure comes just before the first hands-on step: a cooker or a marinade goes on first
       if (d.ready && d.ready.length) {
-        const mins = d.readyMins || Math.min(25, 3 + 2 * d.ready.length), at = cards.findIndex(c => !c.passive);
+        const mins = d.readyMins || Math.min(20, Math.round(2 + 1.5 * d.ready.length)), at = cards.findIndex(c => !c.passive);
         cards.splice(at < 0 ? cards.length : at, 0, { label: 'Get ready', text: 'Get these ready for ' + d.title + ': ' + d.ready.join('; ') + '.', lo: mins, hi: mins, est: mins, passive: false, ahead: false, kind: 'chop', flame: false, ready: true });
       }
-      return { id: d.id, title: d.title, cards, i: 0, until: null, ahead };
+      return { id: d.id, title: d.title, cards, i: 0, until: null, ahead, last: !!d.last };
     }).filter(d => d.cards.length);
     return { dishes: ds, log: [], cur: null, last: null, pace: Object.assign({}, opts.pace || {}), start: 0 };
   }
@@ -4648,8 +4648,9 @@ window.addEventListener("storage", e => {
   const remaining = (st, d) => d.cards.slice(d.i).reduce((a, c) => a + cost(st, c), 0);
   /** What to do next at minute `now`: {dish, card} or {wait: true, dish, until} or null when everything is done. */
   function pick(st, now) {
-    const open = st.dishes.filter(left);
+    let open = st.dishes.filter(left);
     if (!open.length) return null;
+    if (open.some(d => !d.last)) open = open.filter(d => !d.last);      // "last" dishes (dinner, boxing up) wait for the rest
     const ready = open.filter(d => d.until == null || d.until <= now || d.cards[d.i].ready);   // chopping needn't wait for the marinade
     if (!ready.length) { const d = open.reduce((a, b) => (a.until <= b.until ? a : b)); return { wait: true, dish: d, until: d.until }; }
     const at = d => ({ dish: d, card: d.cards[d.i] });
@@ -5283,7 +5284,7 @@ function cwRender() {
     const ahead = CW.st.dishes.flatMap(d => d.ahead.map(a => ({ d, a })));
     const runs = cfg.runs.slice(-3).reverse();
     box.innerHTML = top + '<p class="dlg-sub">' + esc(CW.src.title) + ': about ' + esc(CK.hm(CW.planned)) + (Object.keys(cfg.pace).length ? ' at your pace' : '') + ', if you start now done by ' + esc(new Date(Date.now() + CW.planned * 60000).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })) + '.</p>' +
-      '<ul class="plain cw-dishes">' + CW.st.dishes.map(d => { const s = CW.src.dishes.find(x => x.id === d.id); return '<li><b>' + esc(d.title) + '</b>' + (s && s.n && d.id !== 'prep' ? ' · ' + esc(nice(s.n)) + ' servings' : '') + ' · ' + d.cards.length + ' steps</li>'; }).join('') + '</ul>' +
+      '<ul class="plain cw-dishes">' + CW.st.dishes.map(d => { const s = CW.src.dishes.find(x => x.id === d.id); return '<li><b>' + esc(d.title) + '</b>' + (s && s.n && R[d.id] ? ' · ' + esc(String(Math.round(s.n * 100) / 100)) + (s.n === 1 ? ' serving' : ' servings') : '') + ' · ' + d.cards.length + ' steps</li>'; }).join('') + '</ul>' +
       (ahead.length ? '<div class="adv"><h3>Done ahead?</h3>' + ahead.map((x, i) => '<label class="toggle"><input type="checkbox" data-cw-ahead="' + i + '"' + (CW.ahead[i] ? ' checked' : '') + '> ' + esc(x.a) + ' <span class="small">(' + esc(x.d.title) + ')</span></label>').join('') +
         (ahead.some((x, i) => !CW.ahead[i]) ? '<p class="small warn-line">Not done? Swap that dish on Today, or use the recipe’s quick fix if it has one, before you start.</p>' : '') + '</div>' : '') +
       '<div class="f"><b>I’ll speak</b><div class="seg" role="group" aria-label="Language">' + seg('lang', 'mix', 'English + ಕನ್ನಡ') + seg('lang', 'en', 'English') + seg('lang', 'kn', 'ಕನ್ನಡ') + '</div>' +
@@ -5339,7 +5340,18 @@ document.addEventListener('change', e => {
   if (t.dataset.cwTog) { const k = t.dataset.cwTog, v = t.checked; cwSaveCfg(c => { c[k] = v; }); return; }
   if (t.dataset.cwAhead != null) { CW.ahead[t.dataset.cwAhead] = t.checked; cwRender(); }
 });
-function cwOpenHash() { const s = cwFromNow(); if (s) cwOpen(s); else { selectTab('today', false); } }
+/* #cookalong=id*servings,id*servings&title=…&prep=step|step&end=step|step : a session put together by hand (a
+   prep night, say). prep steps run alongside the dishes; end steps (dinner, boxing up) come after everything else.
+   Steps read "Title (N min). What to do." */
+function cwFromLink(h) {
+  const q = new URLSearchParams(h), list = (q.get('cookalong') || '').split(',').map(x => x.trim()).filter(Boolean);
+  const dishes = list.map(x => { const [id, n] = x.split('*'); return R[id] ? cwDish(id, +n > 0 ? +n : 1) : null; }).filter(Boolean);
+  const steps = k => (q.get(k) || '').split('|').map(x => x.trim()).filter(Boolean);
+  if (steps('prep').length) dishes.unshift({ id: 'prep', n: 1, title: 'Prep for the next days', ready: [], steps: steps('prep') });
+  if (steps('end').length) dishes.push({ id: 'end', n: 1, title: q.get('endtitle') || 'To finish', ready: [], steps: steps('end'), last: true });
+  return dishes.length ? { title: q.get('title') || 'Cooking session', dishes } : null;
+}
+function cwOpenHash(h) { const s = typeof h === 'string' && h.indexOf('cookalong=') === 0 ? cwFromLink(h) : cwFromNow(); if (s) cwOpen(s); else { selectTab('today', false); } }
 window.cwOpenHash = cwOpenHash;
 setTimeout(() => { try { if (!CW.on) cwResumeSaved(); } catch (e) {} }, 600);
 
@@ -6112,7 +6124,7 @@ document.addEventListener("keydown", e => {
   if (j >= 0) { e.preventDefault(); selectTab(TABS[j], true); $("#tab-" + TABS[j]).focus(); }
 });
 $("#dlg").addEventListener("close", () => { if (APP && APP.keepAwake) { try { APP.keepAwake(false); } catch (e) {} } dlgId = null; document.title="Kitchen From Zero"; if (location.hash.startsWith("#recipe/")) history.replaceState(null,"","#"+currentTab); const el = recipeOpener?.isConnected ? recipeOpener : document.querySelector(".tab[aria-selected=true]"); if (el) el.focus({ preventScroll: true }); });
-window.addEventListener("hashchange", () => { const h=location.hash.slice(1); if (h === "check") { selectTab("today", false); openCheck(); return; } if (h === "reset") { selectTab("shop", false); openReset(); return; } if (h === "cookalong") { selectTab("today", false); try { history.replaceState(null, "", "#today"); } catch (e) {} cwOpenHash(); return; } if(h.startsWith("recipe/") && R[h.slice(7)]) openRecipe(h.slice(7)); else if(TABS.includes(h)) { closeD("dlg"); selectTab(h,false); } else if (h === "books") libGoBook("iyer"); });
+window.addEventListener("hashchange", () => { const h=location.hash.slice(1); if (h === "check") { selectTab("today", false); openCheck(); return; } if (h === "reset") { selectTab("shop", false); openReset(); return; } if (h === "cookalong" || h.startsWith("cookalong=")) { selectTab("today", false); try { history.replaceState(null, "", "#today"); } catch (e) {} cwOpenHash(h); return; } if(h.startsWith("recipe/") && R[h.slice(7)]) openRecipe(h.slice(7)); else if(TABS.includes(h)) { closeD("dlg"); selectTab(h,false); } else if (h === "books") libGoBook("iyer"); });
 document.addEventListener("visibilitychange", () => { if (document.hidden && dirty) { clearTimeout(timer); flush(); } else if (!document.hidden && selDate < todayStr()) { selDate = todayStr(); render(); } });
 
 /* ---------- theme ---------- */
@@ -6196,7 +6208,7 @@ selectTab(TABS.includes(h0) ? h0 : h0 === "books" || (!h0 && lastTab === "books"
 if(h0.startsWith("recipe/") && R[h0.slice(7)]) openRecipe(h0.slice(7));
 if (h0 === "check") openCheck();
 if (h0 === "reset") { selectTab("shop", false); openReset(); }
-if (h0 === "cookalong") { selectTab("today", false); try { history.replaceState(null, "", "#today"); } catch (e) {} setTimeout(cwOpenHash, 700); }
+if (h0 === "cookalong" || h0.startsWith("cookalong=")) { selectTab("today", false); try { history.replaceState(null, "", "#today"); } catch (e) {} setTimeout(() => cwOpenHash(h0), 700); }
 connect();
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });

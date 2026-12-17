@@ -241,6 +241,9 @@ comes next. Each step shows the scaled amounts and how long it should take at yo
 - **It learns your pace**: every hands-on step is timed against the recipe, per kind of work (chopping, frying,
   grinding, kneading, rolling), and the next estimates use your own times (`S.set.cook.pace`, synced).
 - A session survives a reload, and if you leave the Dinachari app mid-cook its pot timers ring as phone alarms.
+- A session can also come from a link: `#cookalong=recipe-id*servings,…&title=…&prep=step|step&end=step|step`.
+  `prep` steps (boil eggs, knead dough) run alongside the dishes; `end` steps (dinner, boxing up) come last. Each
+  step reads `Title (N min). What to do.`
 - The engine is `src/cookcore.js` (tested in `tests/cookcore.test.cjs`); the screen is `src/cookalong.js`.
 
 ## Kitchen AI (free Gemini key)

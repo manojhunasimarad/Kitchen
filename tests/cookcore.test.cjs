@@ -32,6 +32,8 @@ test('steps: pots run by themselves, stirring needs the cook, soaking is done ah
   assert.strictEqual(K.stepInfo('Soak first. Rinse the dal and soak 3–4 hours. Drain before grinding.').ahead, true);
   assert.strictEqual(K.stepInfo('Grind (2 min). Grind with the ginger to a smooth batter.').hi, 2);
   assert.strictEqual(K.stepInfo('Air-fry. 8–10 minutes, turning once at 5.').passive, true);
+  const md = K.stepInfo('Cook. Wash the dal 3 times. Pressure-cook with the water and turmeric, 2 whistles on medium, and let the pressure drop. (Or simmer in an open pot for 20 minutes.)');
+  assert.strictEqual(md.passive, true); assert.strictEqual(md.lo, 22);              // the cooker is in the second sentence
 });
 test('the session puts pots on first, chops during the marinade, and never leaves a pan mid-way', () => {
   const st = K.newSession([DAL, CHICKEN]);
@@ -97,4 +99,12 @@ test('summary: over or under plan, the slowest step with a fix, and the pace lea
   assert.ok(s.worst && s.worst.kind === 'chop' && /pull-cord chopper/.test(s.lines[1]));
   assert.ok(s.pace.chop > 1.3 && s.pace.chop < 1.8, 'chop pace ' + s.pace.chop);
   assert.ok(s.lines.some(l => /more time for chopping/.test(l)));
+});
+
+test('a "last" dish (dinner, boxing up) waits until the other dishes are done', () => {
+  const st = K.newSession([{ id: 'end', title: 'To finish', steps: ['Phulkas (12 min). Roll and cook 3 phulkas.'], last: true }, DAL]);
+  const seq = []; let t = 0, p = K.begin(st, 0);
+  for (let g = 0; g < 20 && p; g++) { if (p.wait) { t = p.until; p = K.begin(st, t); continue; } seq.push(p.dish.id); t += p.card.est; p = K.done(st, t); }
+  assert.strictEqual(seq[seq.length - 1], 'end');
+  assert.ok(seq.filter(x => x === 'dal').length === 5);
 });

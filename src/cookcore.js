@@ -57,7 +57,7 @@
     const inLabel = m ? times((label.match(/\(([^)]*)\)/) || ['', ''])[1]).filter(x => x.hi >= 1) : [];   // only "Grind (2 min)." style
     const all = times(core), lead = times(first);
     const ahead = AHEAD.test(first) && Math.max(0, ...all.map(x => x.lo)) >= 60;
-    const passive = !ahead && PASSIVE.test(first) && !STIRRING.test(core);
+    const passive = !ahead && (PASSIVE.test(first) || /whistles?\b|pressure[- ]?cook/i.test(core)) && !STIRRING.test(core);   // a cooker anywhere in the step
     let lo, hi;
     if (inLabel.length) { lo = inLabel[0].lo; hi = inLabel[0].hi; }
     else if (all.length) { lo = Math.max(...(passive && lead.length ? lead : all).map(x => x.lo)); hi = all.reduce((a, x) => a + x.hi, 0); }
@@ -88,10 +88,10 @@
       });
       // what to chop and measure comes just before the first hands-on step: a cooker or a marinade goes on first
       if (d.ready && d.ready.length) {
-        const mins = d.readyMins || Math.min(25, 3 + 2 * d.ready.length), at = cards.findIndex(c => !c.passive);
+        const mins = d.readyMins || Math.min(20, Math.round(2 + 1.5 * d.ready.length)), at = cards.findIndex(c => !c.passive);
         cards.splice(at < 0 ? cards.length : at, 0, { label: 'Get ready', text: 'Get these ready for ' + d.title + ': ' + d.ready.join('; ') + '.', lo: mins, hi: mins, est: mins, passive: false, ahead: false, kind: 'chop', flame: false, ready: true });
       }
-      return { id: d.id, title: d.title, cards, i: 0, until: null, ahead };
+      return { id: d.id, title: d.title, cards, i: 0, until: null, ahead, last: !!d.last };
     }).filter(d => d.cards.length);
     return { dishes: ds, log: [], cur: null, last: null, pace: Object.assign({}, opts.pace || {}), start: 0 };
   }
@@ -108,8 +108,9 @@
   const remaining = (st, d) => d.cards.slice(d.i).reduce((a, c) => a + cost(st, c), 0);
   /** What to do next at minute `now`: {dish, card} or {wait: true, dish, until} or null when everything is done. */
   function pick(st, now) {
-    const open = st.dishes.filter(left);
+    let open = st.dishes.filter(left);
     if (!open.length) return null;
+    if (open.some(d => !d.last)) open = open.filter(d => !d.last);      // "last" dishes (dinner, boxing up) wait for the rest
     const ready = open.filter(d => d.until == null || d.until <= now || d.cards[d.i].ready);   // chopping needn't wait for the marinade
     if (!ready.length) { const d = open.reduce((a, b) => (a.until <= b.until ? a : b)); return { wait: true, dish: d, until: d.until }; }
     const at = d => ({ dish: d, card: d.cards[d.i] });

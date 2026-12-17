@@ -395,7 +395,7 @@ function cwRender() {
     const ahead = CW.st.dishes.flatMap(d => d.ahead.map(a => ({ d, a })));
     const runs = cfg.runs.slice(-3).reverse();
     box.innerHTML = top + '<p class="dlg-sub">' + esc(CW.src.title) + ': about ' + esc(CK.hm(CW.planned)) + (Object.keys(cfg.pace).length ? ' at your pace' : '') + ', if you start now done by ' + esc(new Date(Date.now() + CW.planned * 60000).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })) + '.</p>' +
-      '<ul class="plain cw-dishes">' + CW.st.dishes.map(d => { const s = CW.src.dishes.find(x => x.id === d.id); return '<li><b>' + esc(d.title) + '</b>' + (s && s.n && d.id !== 'prep' ? ' · ' + esc(nice(s.n)) + ' servings' : '') + ' · ' + d.cards.length + ' steps</li>'; }).join('') + '</ul>' +
+      '<ul class="plain cw-dishes">' + CW.st.dishes.map(d => { const s = CW.src.dishes.find(x => x.id === d.id); return '<li><b>' + esc(d.title) + '</b>' + (s && s.n && R[d.id] ? ' · ' + esc(String(Math.round(s.n * 100) / 100)) + (s.n === 1 ? ' serving' : ' servings') : '') + ' · ' + d.cards.length + ' steps</li>'; }).join('') + '</ul>' +
       (ahead.length ? '<div class="adv"><h3>Done ahead?</h3>' + ahead.map((x, i) => '<label class="toggle"><input type="checkbox" data-cw-ahead="' + i + '"' + (CW.ahead[i] ? ' checked' : '') + '> ' + esc(x.a) + ' <span class="small">(' + esc(x.d.title) + ')</span></label>').join('') +
         (ahead.some((x, i) => !CW.ahead[i]) ? '<p class="small warn-line">Not done? Swap that dish on Today, or use the recipe’s quick fix if it has one, before you start.</p>' : '') + '</div>' : '') +
       '<div class="f"><b>I’ll speak</b><div class="seg" role="group" aria-label="Language">' + seg('lang', 'mix', 'English + ಕನ್ನಡ') + seg('lang', 'en', 'English') + seg('lang', 'kn', 'ಕನ್ನಡ') + '</div>' +
@@ -451,6 +451,17 @@ document.addEventListener('change', e => {
   if (t.dataset.cwTog) { const k = t.dataset.cwTog, v = t.checked; cwSaveCfg(c => { c[k] = v; }); return; }
   if (t.dataset.cwAhead != null) { CW.ahead[t.dataset.cwAhead] = t.checked; cwRender(); }
 });
-function cwOpenHash() { const s = cwFromNow(); if (s) cwOpen(s); else { selectTab('today', false); } }
+/* #cookalong=id*servings,id*servings&title=…&prep=step|step&end=step|step : a session put together by hand (a
+   prep night, say). prep steps run alongside the dishes; end steps (dinner, boxing up) come after everything else.
+   Steps read "Title (N min). What to do." */
+function cwFromLink(h) {
+  const q = new URLSearchParams(h), list = (q.get('cookalong') || '').split(',').map(x => x.trim()).filter(Boolean);
+  const dishes = list.map(x => { const [id, n] = x.split('*'); return R[id] ? cwDish(id, +n > 0 ? +n : 1) : null; }).filter(Boolean);
+  const steps = k => (q.get(k) || '').split('|').map(x => x.trim()).filter(Boolean);
+  if (steps('prep').length) dishes.unshift({ id: 'prep', n: 1, title: 'Prep for the next days', ready: [], steps: steps('prep') });
+  if (steps('end').length) dishes.push({ id: 'end', n: 1, title: q.get('endtitle') || 'To finish', ready: [], steps: steps('end'), last: true });
+  return dishes.length ? { title: q.get('title') || 'Cooking session', dishes } : null;
+}
+function cwOpenHash(h) { const s = typeof h === 'string' && h.indexOf('cookalong=') === 0 ? cwFromLink(h) : cwFromNow(); if (s) cwOpen(s); else { selectTab('today', false); } }
 window.cwOpenHash = cwOpenHash;
 setTimeout(() => { try { if (!CW.on) cwResumeSaved(); } catch (e) {} }, 600);
