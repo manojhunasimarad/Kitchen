@@ -219,6 +219,30 @@ Four source-compared regional adaptations add yennegai, khara pongal, Kesari Bat
 pakoda. Their method amounts scale with servings; their sources, variant differences and
 unmeasured timing ranges are explicit. They are not labelled kitchen-tested.
 
+## Cook with me (hands-free, talking)
+
+**🎙 Cook with me** on a recipe, on each cooking session on Today and on each batch session walks you through the
+cooking out loud. Pots that cook by themselves (pressure cooker, simmering, marinating, the air fryer) go on first,
+you chop and fry while they cook, a pan already on the flame is never left mid-way, and when a pot's time is up it
+comes next. Each step shows the scaled amounts and how long it should take at your pace; the pot timers run on screen.
+
+- **Talk instead of touching**: say *next* or *done*, *back*, *repeat*, *skip*, *pause*, *timer 5 minutes*,
+  *what's next*, *how am I doing*, *how long*, *ask Claude …* or *end*, in English or Kannada (ಮುಂದೆ, ಆಯ್ತು, ಮತ್ತೆ
+  ಹೇಳಿ, ಹೇಗಿದೆ, ಎಷ್ಟು ಟೈಮ್, ಐದು ನಿಮಿಷ ಟೈಮರ್). Choose English, Kannada or both; replies come in the language you
+  used when the phone has a Kannada voice. In the Dinachari Android app, wave a hand over the phone to make it
+  listen; in Chrome, tap Talk or turn on Keep listening.
+- **Questions**: anything that isn't a command goes to Kitchen AI (answered aloud, in three short sentences) when
+  the free Gemini key is set. *Ask Claude* opens a Claude chat with the recipe at your servings, the step you are on
+  and your question filled in; use the voice button there to keep talking.
+- **How well you followed it**: *how am I doing* compares your finish time now with the plan ("6 minutes behind,
+  done about 1:40 pm") and gives one fix for the step you are on. At the end you get the total against the plan, the
+  step that ran longest with what to change, the time spent waiting on pots, and the dishes are logged as cooked
+  for the no-repeat rule.
+- **It learns your pace**: every hands-on step is timed against the recipe, per kind of work (chopping, frying,
+  grinding, kneading, rolling), and the next estimates use your own times (`S.set.cook.pace`, synced).
+- A session survives a reload, and if you leave the Dinachari app mid-cook its pot timers ring as phone alarms.
+- The engine is `src/cookcore.js` (tested in `tests/cookcore.test.cjs`); the screen is `src/cookalong.js`.
+
 ## Kitchen AI (free Gemini key)
 
 Tap the ✨ button in the top bar, **Ask Kitchen AI** in the menu, or **Ask AI about this recipe** inside a recipe.
@@ -331,6 +355,8 @@ The page is built from data, so you don't edit `index.html` by hand.
 
 ```
 src/template.html        layout, styles and app logic (/*DATA*/ is replaced at build time)
+src/cookcore.js          Cook with me: step timing, the session order, commands in English and Kannada, pace
+src/cookalong.js         Cook with me: the screen, voice in and out, timers
 data/b2_cards.json       Book 2 recipe cards, extracted from the PDF
 data/b1_masters.json     Book 1 master biryanis, extracted from the PDF
 data/data.json           the combined app data

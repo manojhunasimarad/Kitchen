@@ -535,7 +535,7 @@ function renderToday() {
   const usual = $('#sess-usual'); usual.hidden = p.s === setv('sessions'); usual.textContent = 'Cook ' + ['', 'once', 'twice', '3 times'][p.s] + ' every day';
   const pn = $('#plan-note'); pn.hidden = !planNote; pn.textContent = planNote;
   const hide = hiddenSlots(p, selDate);
-  const sessions = SESS[p.s].map(se0 => {
+  const sessions = SESS[p.s].map((se0, si) => {
     const se = Object.assign({}, se0, { slots: se0.slots.filter(sl => !hide.includes(sl)) });
     if (!se.slots.length) return '<div class="sess"><div class="sess-h"><h3>' + esc(se.name) + '</h3><span>done</span></div><p class="past-line">' + se0.slots.map(sl => SLOT[sl]).join(' and ') + (se0.slots.length > 1 ? ' times have passed, so they aren’t' : ' time has passed, so it isn’t') + ' in the cooking list.</p></div>';
     if (hide.includes('l') && se.slots.join() === 'd' && linkedDinner(p) && eaten(selDate, 'l'))
@@ -545,7 +545,7 @@ function renderToday() {
     const cook = Object.entries(H.totals(p, allDishes(), h, se.slots)).filter(([id]) => R[id]).map(([id, n]) => esc(R[id].title) + ' <b>' + nice(n) + '</b>');
     const note = p.s === 1 ? (fridgeOn(selDate) ? 'Breakfast is quick, and lunch and dinner come from one pot. Eat lunch fresh; cool dinner’s share and refrigerate it within 2 hours, then reheat until steaming hot all the way through.' : se.note) : se.note;
     return '<div class="sess"><div class="sess-h"><h3>' + esc(se.name) + '</h3><span>' + esc(se.when) + '</span></div>' + workloadHTML(p, se.slots) +
-      (cook.length ? '<p class="cook-line"><span class="lbl-s">Cook</span> ' + cook.join(' · ') + ' <span class="small">servings</span></p>' : '') +
+      (cook.length ? '<p class="cook-line"><span class="lbl-s">Cook</span> ' + cook.join(' · ') + ' <span class="small">servings</span> <button type="button" class="btn sm" data-cookwith-sess="' + selDate + '|' + si + '">🎙 Cook with me</button></p>' : '') +
       (se.slots.length < se0.slots.length ? '<p class="past-line">' + se0.slots.filter(sl => hide.includes(sl)).map(sl => SLOT[sl]).join(' and ') + (se0.slots.filter(sl => hide.includes(sl)).length > 1 ? ' times have passed, so they aren’t' : ' time has passed, so it isn’t') + ' counted here.</p>' : '') +
       se.slots.map(sl => mealHTML(p, sl, me)).join('') +
       (note ? '<p class="sess-note">' + esc(note) + '</p>' : '') +

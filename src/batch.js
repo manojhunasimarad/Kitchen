@@ -88,7 +88,7 @@ function sessionHTML(se, next) {
   const head = (se.main ? 'Main session' : 'Mid-week top-up') + ' · ' + fmtDay(d) + ', ' + hhmm(se.at) + (sc.minutes ? '–' + hhmm(se.at + sc.minutes) + ' (about ' + (sc.minutes >= 90 ? (Math.round(sc.minutes / 15) / 4) + ' h' : sc.minutes + ' min') + ')' : '');
   const cover = sp.meals.length ? 'Cooks for ' + sp.meals.length + ' meals: ' + [...new Set(sp.meals.map(m => DAYS[dayIdx(parseYmd(m.ds))]))].join(', ') + '.' : '';
   const miss = []; Object.keys(sp.batch).concat(sp.fresh.map(f => f.id)).forEach(id => { if (R[id]) status(R[id]).missing.forEach(t => { const k = firstMissing(t); if (k && !miss.includes(k)) miss.push(k); }); });
-  return '<div class="bsess"><h4>' + esc(head) + '</h4><p class="small">' + esc(cover) + '</p>' +
+  return '<div class="bsess"><h4>' + esc(head) + '</h4><p class="small">' + esc(cover) + (sc.rows.length ? ' <button type="button" class="btn sm" data-cookwith-batch="' + se.ds + '|' + se.at + '">🎙 Cook this with me</button>' : '') + '</p>' +
     (miss.length ? '<div class="miss"><span class="small">Get before ' + esc(DAYS[dayIdx(d)]) + ':</span>' + missChips(miss) + '</div>' : '') +
     (sc.rows.length ? '<ol class="btime">' + sc.rows.map(r => '<li><span class="mono">' + hhmm(se.at + r.start) + '–' + hhmm(se.at + r.end) + '</span> ' +
       (r.id ? '<button type="button" class="linkish" data-open="' + esc(r.id) + '">' + esc(r.label) + '</button>' : esc(r.label)) +

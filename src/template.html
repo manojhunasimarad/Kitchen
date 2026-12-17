@@ -627,6 +627,34 @@ label.who-chip input { width: 16px; height: 16px; }
 .ai-msg{padding:8px 12px;border-radius:12px;max-width:92%}.ai-msg p{margin:.3em 0}.ai-msg ul{margin:.3em 0;padding-left:1.2em}
 .ai-msg.me{align-self:flex-end;background:var(--accent-soft,rgba(120,120,255,.15))}.ai-msg.me img{max-width:160px;border-radius:8px;display:block}
 .ai-msg.bot{align-self:flex-start;background:var(--card2,rgba(127,127,127,.12))}.ai-msg.err{background:rgba(220,60,60,.15)}
+/* Cook with me */
+dialog.cookdlg { width: min(560px, calc(100% - 16px)); }
+@media (max-width: 640px) { dialog.cookdlg { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; border: 0; border-radius: 0; } }
+.cw-pace { display: inline-block; font: 600 13px var(--font-mono); padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--line); }
+.cw-pace[data-tone="late"] { color: var(--out); border-color: var(--out); }
+.cw-pace[data-tone="ok"], .cw-pace[data-tone="ahead"] { color: var(--done); border-color: var(--done); }
+.cw-card { border: 1px solid var(--line); border-left: 5px solid var(--accent-fill); border-radius: 10px; padding: 14px 16px; background: var(--paper); }
+.cw-card.wait { border-left-color: var(--done); }
+.cw-dish { margin: 0; font: 600 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cw-label { font-size: 24px; margin: 4px 0 8px; }
+.cw-text { font-size: 19px; line-height: 1.55; margin: 0; }
+.cw-meta { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+.cw-timers { display: flex; flex-wrap: wrap; gap: 8px; }
+.cw-timers:empty { display: none; }
+.cw-t { display: inline-flex; gap: 6px; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 12px; font: 600 14px var(--font-mono); }
+.cw-t.ring { border-color: var(--out); color: var(--out); animation: cwblink 1s steps(2) infinite; }
+@keyframes cwblink { 50% { opacity: .5; } }
+.cw-ctrl { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 8px; }
+.cw-ctrl .btn { min-height: 60px; font-size: 17px; justify-content: center; }
+.cw-talk { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cw-talk .btn { min-height: 52px; min-width: 150px; justify-content: center; font-size: 17px; }
+.cw-talk .btn[aria-pressed="true"] { background: var(--out); border-color: var(--out); color: #fff; }
+.cw-heard { color: var(--muted); font-size: 14px; }
+.cw-reply { margin: 0; font-size: 15px; }
+.cw-reply:empty { display: none; }
+.cw-dishes li { padding: 3px 0; }
+.cw-sum li { padding: 5px 0; font-size: 16px; }
+#cw-pill { position: fixed; right: 12px; bottom: 80px; z-index: 40; box-shadow: 0 4px 14px rgba(0,0,0,.25); max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ai-caution{font-weight:600}.ai-form textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:10px}
 .ai-row{display:flex;gap:8px;justify-content:space-between;margin-top:6px}.ai-photo{cursor:pointer}.ai-found .toggle{display:block;margin:4px 0}
 .ai-ctx{margin:4px 0}.linkish{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
@@ -1575,7 +1603,7 @@ function openRecipe(id, keepServ) {
     sec("From your pantry " + (st.missing.length ? '<span class="chip out">' + st.missing.length + " missing</span>" : '<span class="chip have">Ingredients available</span>'), '<div class="needs">' + needs + "</div>") +
     (r.intro ? '<p class="intro-p">' + esc(r.intro) + "</p>" : "") +
     (r.parentIntro ? '<p class="intro-p muted">' + esc(r.parentIntro) + "</p>" : "") +
-    '<div class="recipe-tools"><button class="btn primary" type="button" data-jump="recipe-method">Start cooking</button><button class="btn" type="button" data-jump="recipe-ingredients">Ingredients</button><button class="btn" type="button" id="recipe-link">Copy recipe link</button></div><p class="small" id="dlg-live" aria-live="polite"></p>' +
+    '<div class="recipe-tools"><button class="btn primary" type="button" data-jump="recipe-method">Start cooking</button><button class="btn" type="button" data-cookwith-recipe="' + esc(id) + '">🎙 Cook with me</button><button class="btn" type="button" data-jump="recipe-ingredients">Ingredients</button><button class="btn" type="button" id="recipe-link">Copy recipe link</button></div><p class="small" id="dlg-live" aria-live="polite"></p>' +
     preparationHTML(r) + prepLinksHTML(r) +
     '<div id="recipe-ingredients" tabindex="-1">' + sec("Ingredients", ing) + '</div>' +
     '<div id="recipe-method" tabindex="-1">' +
@@ -1847,7 +1875,7 @@ document.addEventListener("keydown", e => {
   if (j >= 0) { e.preventDefault(); selectTab(TABS[j], true); $("#tab-" + TABS[j]).focus(); }
 });
 $("#dlg").addEventListener("close", () => { if (APP && APP.keepAwake) { try { APP.keepAwake(false); } catch (e) {} } dlgId = null; document.title="Kitchen From Zero"; if (location.hash.startsWith("#recipe/")) history.replaceState(null,"","#"+currentTab); const el = recipeOpener?.isConnected ? recipeOpener : document.querySelector(".tab[aria-selected=true]"); if (el) el.focus({ preventScroll: true }); });
-window.addEventListener("hashchange", () => { const h=location.hash.slice(1); if (h === "check") { selectTab("today", false); openCheck(); return; } if (h === "reset") { selectTab("shop", false); openReset(); return; } if(h.startsWith("recipe/") && R[h.slice(7)]) openRecipe(h.slice(7)); else if(TABS.includes(h)) { closeD("dlg"); selectTab(h,false); } else if (h === "books") libGoBook("iyer"); });
+window.addEventListener("hashchange", () => { const h=location.hash.slice(1); if (h === "check") { selectTab("today", false); openCheck(); return; } if (h === "reset") { selectTab("shop", false); openReset(); return; } if (h === "cookalong") { selectTab("today", false); try { history.replaceState(null, "", "#today"); } catch (e) {} cwOpenHash(); return; } if(h.startsWith("recipe/") && R[h.slice(7)]) openRecipe(h.slice(7)); else if(TABS.includes(h)) { closeD("dlg"); selectTab(h,false); } else if (h === "books") libGoBook("iyer"); });
 document.addEventListener("visibilitychange", () => { if (document.hidden && dirty) { clearTimeout(timer); flush(); } else if (!document.hidden && selDate < todayStr()) { selDate = todayStr(); render(); } });
 
 /* ---------- theme ---------- */
@@ -1931,6 +1959,7 @@ selectTab(TABS.includes(h0) ? h0 : h0 === "books" || (!h0 && lastTab === "books"
 if(h0.startsWith("recipe/") && R[h0.slice(7)]) openRecipe(h0.slice(7));
 if (h0 === "check") openCheck();
 if (h0 === "reset") { selectTab("shop", false); openReset(); }
+if (h0 === "cookalong") { selectTab("today", false); try { history.replaceState(null, "", "#today"); } catch (e) {} setTimeout(cwOpenHash, 700); }
 connect();
 /*PWA_JS*/
 </script>
