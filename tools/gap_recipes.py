@@ -670,6 +670,12 @@ GAP = [
                                                    "them; take its share before any chicken is near. Never use the "
                                                    "chicken-frying oil, the tadka pan or the same spoons for the veg "
                                                    "pot."),
+               ("Frozen chicken", "Marinating frozen chicken in the fridge overnight is fine, but before coating "
+                                  "press the thickest piece: it must be soft right through with no ice. If not, "
+                                  "seal it in a bag and sit it in cold water, changing the water every 30 minutes; "
+                                  "never thaw on the counter and never fry icy pieces. Thawed chicken leaks water, so "
+                                  "pour off the pool of liquid and add 1–2 tbsp extra cornflour until the coating is "
+                                  "tacky. Cook within about 24 hours of marinating; don't refreeze it raw."),
                ("Heat level", "This is Meghana-level hot. For one notch milder, use 8 chillies in the green paste and "
                               "leave the Guntur chilli out of the tadka."),
                ("Slow in the kitchen?", "Everything marked night before keeps overnight: chicken and pastes in the "
