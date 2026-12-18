@@ -702,7 +702,7 @@ REFERENCE = {
 }
 
 from editorial import enrich
-from merge_shelf import merge as merge_shelf
+from merge_shelf import merge as merge_shelf, merge_book
 recipes = enrich(recipes)
 
 data = {"recipes": recipes,
@@ -719,11 +719,14 @@ data = {"recipes": recipes,
         "advance": json.loads((ROOT / "data" / "advance_prep.json").read_text(encoding="utf-8")),
         "batch": json.loads((ROOT / "data" / "batch_prep.json").read_text(encoding="utf-8")),
         # Cookbook library: an index of about 2,100 recipes from your six cookbooks (built by tools/library_index.py),
-        # with the 660 Curries bookshelf index (pantry items, flags, base recipes, PDF pages, lessons) folded in.
-        # No recipe text: the full recipes are loaded from your own zips on each device.
-        "library": merge_shelf(json.loads((ROOT / "data" / "library_index.json").read_text(encoding="utf-8")),
-                               json.loads((ROOT / "data" / "b3_index.json").read_text(encoding="utf-8")),
-                               json.loads((ROOT / "data" / "b3_lessons.json").read_text(encoding="utf-8"))),
+        # with the 660 Curries and Indian Cookery indexes (pantry items, flags, base recipes, PDF pages, lessons)
+        # folded in. No recipe text: the full recipes are loaded from your own zips or PDFs on each device.
+        "library": merge_book(merge_shelf(json.loads((ROOT / "data" / "library_index.json").read_text(encoding="utf-8")),
+                                          json.loads((ROOT / "data" / "b3_index.json").read_text(encoding="utf-8")),
+                                          json.loads((ROOT / "data" / "b3_lessons.json").read_text(encoding="utf-8"))),
+                              json.loads((ROOT / "data" / "jaffrey_index.json").read_text(encoding="utf-8")),
+                              json.loads((ROOT / "data" / "jaffrey_lessons.json").read_text(encoding="utf-8")),
+                              "What Indian Cookery teaches"),
         # how batch cooking works here, in our own words (Reference → Meal prep; Today → batch-prep week)
         "mealprep": json.loads((ROOT / "data" / "meal_prep_method.json").read_text(encoding="utf-8"))}
 _ids = {r["id"] for r in recipes}

@@ -9,6 +9,9 @@ sys.path.insert(0,str(ROOT/'tools'))
 from cooking_assistant import answer, retrieve
 from editorial import PILOT
 
+def lib_b(lib,rid):
+    return next(r['b'] for r in lib['recipes'] if r['id']==rid)
+
 class RecipeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -50,11 +53,43 @@ class RecipeTests(unittest.TestCase):
             self.assertEqual(r['b'],'iyer',r['id']); self.assertIsInstance(r['pp'],int)
             self.assertTrue(set(r.get('mi',[]))<=pantry,r['id']); self.assertTrue(set(r.get('us',[]))<=ids,r['id'])
             self.assertTrue(set(r.get('fl',[]))<={'oven','grill','overnight','cooker'},r['id'])
-        for l in lib['lessons']['items']:
-            self.assertTrue(set(l['dishes'])<=ids,l['id']); self.assertTrue(set(l['pantry'])<=pantry,l['id'])
+        self.assertEqual([s['book'] for s in lib['lessons']],['jaffrey','iyer'])
+        for s in lib['lessons']:
+            for l in s['items']:
+                self.assertTrue(set(l['dishes'])<=ids,l['id']); self.assertTrue(set(l['pantry'])<=pantry,l['id'])
         page=(ROOT/'index.html').read_text(encoding='utf-8')
         self.assertNotIn('id="panel-books"',page); self.assertNotIn('data-go="books"',page)
         for f in ('pdf.min.js','pdf.worker.min.js','LICENSE'): self.assertTrue((ROOT/'vendor'/'pdfjs'/f).exists(),f)
+    def test_indian_cookery_from_the_owners_pdf(self):
+        """Madhur Jaffrey's Indian Cookery (40th anniversary edition): every dish has a page in the owner's PDF for
+        the in-app reader, the dishes the zips missed are in, tags match the book, and the lessons point at real
+        pages, dishes and pantry items. Still no recipe text."""
+        lib=self.data['library']; pantry={p['key'] for p in self.data['pantry']}; ids={r['id'] for r in lib['recipes']}
+        book=next(b for b in lib['books'] if b['code']=='jaffrey'); self.assertEqual(book['pdf'],357)
+        J={r['t']:r for r in lib['recipes'] if r['b']=='jaffrey'}
+        self.assertEqual(len(J),book['n']); self.assertGreaterEqual(len(J),127)
+        for r in J.values():
+            self.assertIsInstance(r['pp'],int,r['id']); self.assertTrue(13<=r['pp']<=340,r['id'])
+            self.assertTrue(set(r.get('mi',[]))<=pantry,r['id']); self.assertTrue(set(r.get('us',[]))<=ids,r['id'])
+            self.assertTrue(set(r.get('fl',[]))<={'oven','grill','overnight','cooker'},r['id'])
+        for t,pg in (('Rice with Yellow Split Peas',286),('Crisp, Browned Onions',322),('Garam Masala',18),('Clarified Butter',23)):
+            self.assertEqual(J[t]['pp'],pg,t)
+        self.assertEqual(J['Green Soup']['ty'],'soups'); self.assertEqual(J['Spiced Basmati Rice']['ty'],'rice-biryani')
+        self.assertEqual(J['Cauliflower with Potatoes']['ty'],'vegetable-curries-sides')
+        self.assertEqual(J['Red Pepper & Ginger Soup']['d'],'veg')  # the book offers vegetable stock
+        self.assertEqual(J['Rice with Peas']['d'],'veg')            # water, or chicken stock
+        self.assertIn('oven',J['Tandoori-style Chicken']['fl']); self.assertNotIn('fl',J['Chapati'])  # oven only to reheat
+        gm=J['Garam Masala']['id']; self.assertGreaterEqual(sum(gm in r.get('us',[]) for r in J.values()),35)
+        self.assertIn(J['Tandoori-style Chicken']['id'],J['Chicken in a Butter Sauce']['us'])
+        les=next(s for s in lib['lessons'] if s['book']=='jaffrey')
+        self.assertGreaterEqual(len(les['items']),15)
+        for l in les['items']:
+            self.assertTrue(l['points']); self.assertTrue(set(l['dishes'])<=ids,l['id']); self.assertTrue(set(l['pantry'])<=pantry,l['id'])
+            self.assertTrue(all(isinstance(p,int) and 1<=p<=357 for p in l['pages']),l['id'])
+            for d in l['dishes']: self.assertEqual(lib_b(lib,d),'jaffrey',l['id'])
+        idx=json.loads((ROOT/'data'/'jaffrey_index.json').read_text(encoding='utf-8'))
+        for r in idx['recipes']:
+            self.assertTrue(set(r)<={'id','page','title','alt','chapter','yield','diet','type','main','flags','uses','inLibrary'},r['id'])
     def test_library_is_an_index_only(self):
         """The cookbook library is from published books and this site is public: titles, pages and tags only.
         The full recipes are loaded on each device from the owner's own zips (src/library.js)."""

@@ -2,9 +2,9 @@
    The website only carries an index (title, Indian name, book, chapter, pages, servings). The full recipes and
    their photos come from your own zip files: "Add my recipes" reads them on this device and keeps them in the
    browser's storage (IndexedDB). Nothing is uploaded, and nothing from the zips is ever put on the website.
-   660 Curries also carries what the old Bookshelf had: main pantry items, oven/overnight flags, the book's base
-   recipes, the page in your PDF copy (read it in the app) and "What the book teaches". Every dish opens a sheet,
-   with or without the full recipe on this device. */
+   660 Curries and Indian Cookery also carry an index made from your own PDF copies: main pantry items,
+   oven/overnight flags, the book's base recipes, the page in your PDF (read it in the app) and "What the book
+   teaches". Every dish opens a sheet, with or without the full recipe on this device. */
 const LIB = D.library || { books: [], types: {}, recipes: [] };
 const LIBR = {}; LIB.recipes.forEach(r => { LIBR[r.id] = r; });
 const LIBB = {}; LIB.books.forEach(b => { LIBB[b.code] = b; });
@@ -171,7 +171,8 @@ function libMigrate() {
 }
 
 /* --- small helpers --- */
-const libPages = r => r.pg ? (r.pg[1] > r.pg[0] ? "pp. " + r.pg[0] + "–" + r.pg[1] : "p. " + r.pg[0]) : r.pp ? "PDF p. " + r.pp : "";
+const libPages = r => [r.pg ? (r.pg[1] > r.pg[0] ? "pp. " + r.pg[0] + "–" + r.pg[1] : "p. " + r.pg[0]) : "", r.pp ? "PDF p. " + r.pp : ""].filter(Boolean).join(" · ");
+const MI_BOOKS = [...new Set(LIB.recipes.filter(r => r.mi && r.mi.length).map(r => r.b))];  // books whose dishes list their main pantry items
 const libServes = sv => (sv || "").replace(/^serves\s*/i, "Serves ").replace(/\b[A-Z]{2,}\b/g, m => m.toLowerCase());
 const libMissing = r => (r.mi || []).filter(k => PDEF[k] && pstate(k) === 2);
 const libHasFull = id => !!(libFull && libFull[id]);
@@ -218,20 +219,23 @@ function libHeadHTML(st) {
 function libFilesHTML() {
   const c = libCounts, have = c && c.recipes;
   const zip = '<label class="btn sm' + (have ? "" : " primary") + '">' + (have ? "Add more zips" : "Add my recipe zips") + '<input type="file" id="lib-file" accept=".zip,application/zip" multiple hidden' + (libBusy ? " disabled" : "") + "></label>";
-  const pdf = '<label class="btn sm">' + (b3HasCopy ? "Replace PDF" : "Add my 660 Curries PDF") + '<input type="file" id="b3-file" accept="application/pdf,.pdf" hidden></label>';
   return '<div class="lib-file"><b>Recipe zips</b><span class="small muted">' + (have
       ? c.recipes + " recipes and " + c.img + " photos saved on this device."
       : "<i>Indian_Recipes_3_index_and_reference.zip</i> gives the full text; the veg and non-veg zips add photos.") + "</span>" +
     '<div class="toolbar">' + zip + (have ? '<button type="button" class="btn sm" id="lib-rm">Remove</button>' : "") + "</div></div>" +
-    '<div class="lib-file"><b>660 Curries PDF</b><span class="small muted">' + (b3HasCopy === null ? "Checking…" : b3HasCopy
-      ? "Saved on this device. 660 Curries dishes get <b>Read in my PDF</b>, offline too."
-      : "Optional: read the book's own pages for each 660 Curries dish.") + "</span>" +
-    '<div class="toolbar">' + pdf + (b3HasCopy ? '<button type="button" class="btn sm" id="b3-rm">Remove</button>' : "") + "</div>" +
-    (b3Msg ? '<span class="small">' + esc(b3Msg) + "</span>" : "") + "</div>" +
+    PDF_BOOKS.map(b => {
+      const on = pdfHas[b.code], t = esc(b.title);
+      return '<div class="lib-file"><b>' + t + ' PDF</b><span class="small muted">' + (!pdfChecked ? "Checking…" : on
+          ? "Saved on this device. " + t + " dishes and lessons get <b>Read in my PDF</b>, offline too."
+          : "Optional: read the book’s own pages for each " + t + " dish and lesson.") + "</span>" +
+        '<div class="toolbar"><label class="btn sm">' + (on ? "Replace PDF" : "Add my " + t + " PDF") + '<input type="file" data-pdfbook="' + b.code + '" accept="application/pdf,.pdf" hidden></label>' +
+        (on ? '<button type="button" class="btn sm" data-pdfrm="' + b.code + '">Remove</button>' : "") + "</div>" +
+        (pdfMsg[b.code] ? '<span class="small">' + esc(pdfMsg[b.code]) + "</span>" : "") + "</div>";
+    }).join("") +
     '<p class="small muted">Files are read on this device and never uploaded or put on the website. Add them on each device you use.</p>';
 }
 function renderLib() {
-  libCheck(); b3Check(); libMigrate();
+  libCheck(); pdfCheck(); libMigrate();
   const st = libState();
   $("#lib-head").innerHTML = libHeadHTML(st);
   $("#lib-files-in").innerHTML = libFilesHTML();
@@ -243,10 +247,8 @@ function renderLib() {
   if (!ty.options.length) ty.innerHTML = '<option value="">All dish types</option>' + Object.entries(LIB.types).map(([k, v]) => '<option value="' + k + '">' + esc(v) + "</option>").join("");
   $("#lib-quick").innerHTML = [["veg", "Veg"], ["egg", "Egg"], ["nonveg", "Non-veg"]].map(([k, v]) => pill('data-libdiet="' + k + '"', libF.diet === k, '<span class="dot ' + k + '" aria-hidden="true"></span>' + v)).join("") +
     LIB_SHOW.map(([k, v]) => pill('data-libshow="' + k + '"', libF.show === k, v)).join("") +
-    (!libF.book || libF.book === "iyer" ? pill("data-libready", libF.ready, "Have the main items") : "") + pill("data-libnooven", libF.noOven, "No oven");
-  const L = LIB.lessons, showLessons = L && (!libF.book || libF.book === L.book);
-  $("#lib-learn").hidden = !showLessons;
-  if (showLessons && !$("#lib-lessons").dataset.done) { $("#lib-lessons").innerHTML = libLessonsHTML(); $("#lib-lessons").dataset.done = "1"; }
+    (!libF.book || MI_BOOKS.includes(libF.book) ? pill("data-libready", libF.ready, "Have the main items") : "") + pill("data-libnooven", libF.noOven, "No oven");
+  libLessonsRender();
   const q = $("#lib-q").value.trim().toLowerCase(), tv = ty.value, words = q ? q.split(/\s+/) : [];
   let list = LIB.recipes.filter(r => {
     if (libF.book && r.b !== libF.book) return false;
@@ -265,7 +267,7 @@ function renderLib() {
   else if (words.length) list = list.slice().sort((a, b) => Number(b.t.toLowerCase().includes(q)) - Number(a.t.toLowerCase().includes(q)));
   const filtered = !!(libF.book || libF.diet || libF.show || libF.ready || libF.noOven || tv || q);
   $("#lib-count").innerHTML = list.length.toLocaleString("en-IN") + (list.length === 1 ? " dish" : " dishes") +
-    (libF.ready ? " · main items checked for 660 Curries dishes" : "") + (words.length && !libFull ? " · add your zips to search ingredients too" : "") +
+    (libF.ready ? " · main items checked for " + MI_BOOKS.map(c => LIBB[c].title).join(" and ") + " dishes" : "") + (words.length && !libFull ? " · add your zips to search ingredients too" : "") +
     (filtered ? ' <button type="button" class="linkish" id="lib-clear">Clear filters</button>' : "");
   $("#lib-rows").innerHTML = list.slice(0, libLimit).map(r => {
     const done = st.cooked[r.id], want = st.want[r.id], b = LIBB[r.b], miss = libMissing(r);
@@ -279,13 +281,28 @@ function renderLib() {
     '<li class="empty">No dish matches. <button type="button" class="linkish" id="lib-clear">Clear filters</button></li>';
   libRefsHTML();
 }
-function libLessonsHTML() {
-  const L = LIB.lessons; if (!L) return "";
-  return '<p class="small muted">' + esc(L.intro) + "</p>" + L.items.map(l => '<div class="lesson"><h3>' + esc(l.title) + "</h3><ul>" + l.points.map(p => "<li>" + esc(p) + "</li>").join("") + "</ul>" +
+const LIB_SETS = LIB.lessons || [];
+function libLessonsRender() {
+  const box = $("#lib-learn"), sig = PDF_BOOKS.filter(b => pdfHas[b.code]).map(b => b.code).join(",");
+  if (box.dataset.sig !== sig) {  // first time, and again when a PDF is added or removed (keeps open sets open)
+    const open = [...box.querySelectorAll("details[open]")].map(d => d.dataset.lessonbook);
+    box.innerHTML = LIB_SETS.map(L => '<details class="filters" data-lessonbook="' + L.book + '"' + (open.includes(L.book) ? " open" : "") + "><summary>" + esc(L.title) + '</summary><div class="lib-lessons">' + libLessonsHTML(L) + "</div></details>").join("");
+    box.dataset.sig = sig;
+  }
+  let any = false;
+  box.querySelectorAll("[data-lessonbook]").forEach(d => { d.hidden = !!(libF.book && libF.book !== d.dataset.lessonbook); any = any || !d.hidden; });
+  box.hidden = !any;
+}
+function libLessonsHTML(L) {
+  const pages = l => !l.pages || !l.pages.length ? "" : '<div class="needs">' + (pdfHas[L.book]
+    ? '<button type="button" class="chip" data-pdfread="' + L.book + '" data-page="' + l.pages[0] + '" data-to="' + l.pages[l.pages.length - 1] + '" data-title="' + esc(l.title) + '">📖 Read in my PDF, ' + esc(libSpan(l.pages)) + "</button>"
+    : '<span class="lbl-s">In your PDF: ' + esc(libSpan(l.pages)) + "</span>") + "</div>";
+  return '<p class="small muted">' + esc(L.intro) + "</p>" + L.items.map(l => '<div class="lesson"><h3>' + esc(l.title) + "</h3><ul>" + l.points.map(p => "<li>" + esc(p) + "</li>").join("") + "</ul>" + pages(l) +
     (l.pantry.length ? '<div class="needs">' + l.pantry.filter(k => PDEF[k]).map(k => pstate(k) === 2 ? '<button type="button" class="chip out" data-get="' + k + '">Get ' + esc(PDEF[k].label) + "</button>" : '<span class="chip have">' + esc(PDEF[k].label) + "</span>").join("") + "</div>" : "") +
     (l.dishes.length ? '<div class="needs"><span class="lbl-s">Try it in</span>' + l.dishes.filter(id => LIBR[id]).map(id => '<button type="button" class="chip" data-libopen="' + esc(id) + '">' + esc(LIBR[id].t) + "</button>").join("") + "</div>" : "") +
     "</div>").join("");
 }
+const libSpan = p => p[p.length - 1] > p[0] ? "pp. " + p[0] + "–" + p[p.length - 1] : "p. " + p[0];
 async function libRefsHTML() {
   const box = $("#lib-refs"); if (!box) return;
   if (!libCounts || !libCounts.ref) { $("#lib-refs-wrap").hidden = true; return; }
@@ -320,19 +337,20 @@ function libExtrasHTML(r) {
     ? '<button type="button" class="chip out" data-get="' + k + '">Get ' + esc(PDEF[k].label) + "</button>" : '<span class="chip have">✓ ' + esc(PDEF[k].label) + "</span>").join("") + "</div></div>");
   if (r.fl && r.fl.length) parts.push('<div class="lib-x"><span class="lbl-s">Heads-up</span><div class="needs">' + r.fl.map(f => '<span class="chip">' + esc(LIB_FLAG[f] || f) + "</span>").join("") + "</div></div>");
   if (r.us && r.us.length) parts.push('<div class="lib-x"><span class="lbl-s">Uses the book’s base recipes</span><div class="needs">' + r.us.filter(u => LIBR[u]).map(u => '<button type="button" class="chip" data-libopen="' + esc(u) + '">' + esc(LIBR[u].t) + " ›</button>").join("") + "</div></div>");
-  const L = LIB.lessons, ls = L ? L.items.filter(l => l.dishes.includes(r.id)) : [];
+  const ls = LIB_SETS.flatMap(L => L.items.filter(l => l.dishes.includes(r.id)));
   if (ls.length) parts.push('<div class="lib-x"><span class="lbl-s">What this dish teaches</span><ul class="plain">' + ls.map(l => "<li><b>" + esc(l.title) + "</b>: " + esc(l.points[0]) + "</li>").join("") + "</ul></div>");
   return parts.join("");
 }
 function libGetHTML(r) {
-  if (r.pp && b3HasCopy) return "";
-  if (!r.pg && r.pp) return '<div class="lib-unlock"><b>This one is in your PDF copy</b><span class="small muted">Your recipe zips don’t include it. Add your 660 Curries PDF to read the book’s pages here; it stays on this device.</span>' +
-    '<div class="toolbar"><label class="btn sm primary">Add my PDF<input type="file" id="b3-file" accept="application/pdf,.pdf" hidden></label></div></div>';
+  if (pdfReady(r)) return "";
+  const t = esc(LIBB[r.b].title), pdfIn = '<input type="file" data-pdfbook="' + r.b + '" accept="application/pdf,.pdf" hidden>';
+  if (!r.pg && r.pp) return '<div class="lib-unlock"><b>This one is in your PDF copy</b><span class="small muted">Your recipe zips don’t include it. Add your ' + t + " PDF to read the book’s pages here; it stays on this device.</span>" +
+    '<div class="toolbar"><label class="btn sm primary">Add my PDF' + pdfIn + "</label></div></div>";
   return '<div class="lib-unlock"><b>The full recipe isn’t on this device yet</b>' +
-    '<span class="small muted">' + (r.pp ? "Add your recipe zips for the recipe with step ticks and timers, or your 660 Curries PDF to read the book’s pages." : "Add your recipe zips to read it here, with step ticks and timers.") +
+    '<span class="small muted">' + (r.pp ? "Add your recipe zips for the recipe with step ticks and timers, or your " + t + " PDF to read the book’s pages." : "Add your recipe zips to read it here, with step ticks and timers.") +
     " Files stay on this device.</span>" +
     '<div class="toolbar"><label class="btn sm primary">Add my recipe zips<input type="file" id="lib-file" accept=".zip,application/zip" multiple hidden></label>' +
-    (r.pp ? '<label class="btn sm">Add my PDF<input type="file" id="b3-file" accept="application/pdf,.pdf" hidden></label>' : "") + "</div></div>";
+    (r.pp ? '<label class="btn sm">Add my PDF' + pdfIn + "</label>" : "") + "</div></div>";
 }
 async function libOpen(id, keepScroll) {
   const r = LIBR[id]; if (!r) return;
@@ -341,7 +359,7 @@ async function libOpen(id, keepScroll) {
   libUrls.splice(0).forEach(u => URL.revokeObjectURL(u));
   const sec = (title, body) => body ? '<section class="sec"><h3>' + title + "</h3>" + body + "</section>" : "";
   const facts = [["Yield", libServes(f ? f.serves : r.sv)], ["Prep", f && f.prep], ["Cook", f && f.cook], ["Time", !f && r.tm], ["From", f ? f.origin : r.or], ["Chapter", r.ch]].filter(x => x[1]);
-  const read = r.pp && b3HasCopy ? '<button type="button" class="btn sm' + (f ? "" : " primary") + '" data-b3read="' + esc(r.id) + '">📖 Read in my PDF</button>' : "";
+  const read = pdfReady(r) ? '<button type="button" class="btn sm' + (f ? "" : " primary") + '" data-b3read="' + esc(r.id) + '">📖 Read in my PDF</button>' : "";
   $("#lib-in").innerHTML =
     '<div class="dlg-top"><h2 id="lib-title"><span class="dot ' + r.d + '" role="img" aria-label="' + LIB_DIET[r.d] + '"></span> ' + esc(r.t) + '</h2><button class="close" type="button" data-close="libdlg" aria-label="Close">×</button></div>' +
     '<p class="dlg-sub">' + esc([((f && f.alt) || r.alt || []).join(" · "), b.title + " · " + b.author + (libPages(r) ? ", " + libPages(r) : ""), LIB.types[r.ty]].filter(Boolean).join(" · ")) + "</p>" +
@@ -381,10 +399,14 @@ function libFoot() {
     '<a class="chip big" href="' + libAsk(r) + '" target="_blank" rel="noopener">Ask Claude</a>';
 }
 
-/* --- your own 660 Curries PDF, kept on this device only (IndexedDB), shown with pdf.js --- */
-let b3Pdf = null, b3HasCopy = null, b3Msg = "", b3Reading = null, b3Zoom = 1;
-const B3_PAGES = (LIB.books.find(b => b.code === "iyer") || {}).pdf || 1942;  // pages in the copy the index was built from
-const B3_ORDER = LIB.recipes.filter(r => r.pp).sort((a, b) => a.pp - b.pp);
+/* --- your own cookbook PDFs (660 Curries, Indian Cookery), kept on this device only (IndexedDB), shown with pdf.js --- */
+const PDF_BOOKS = LIB.books.filter(b => b.pdf);                     // books whose index has pages of the owner's PDF
+const pdfKey = code => code === "iyer" ? "b3" : "pdf-" + code;     // 660 Curries keeps its old key, so a saved copy still opens
+const pdfHas = {}, pdfDoc = {}, pdfMsg = {};                        // per book: saved here?, open document, last message
+const PDF_ORDER = {}; LIB.recipes.forEach(r => { if (r.pp) (PDF_ORDER[r.b] = PDF_ORDER[r.b] || []).push(r); });
+Object.values(PDF_ORDER).forEach(a => a.sort((x, y) => x.pp - y.pp));
+const pdfReady = r => !!(r && r.pp && pdfHas[r.b]);
+let pdfChecked = false, pdfChecking = false, b3Reading = null, b3Zoom = 1;
 function b3Idb(mode, fn) {
   return new Promise((res, rej) => {
     const o = indexedDB.open("kfz-books", 1);
@@ -398,58 +420,69 @@ async function b3Lib() {
   lib.GlobalWorkerOptions.workerSrc = new URL("vendor/pdfjs/pdf.worker.min.js", location.href).href;
   return lib;
 }
-async function b3Check() {
-  if (b3HasCopy !== null) return;
-  b3HasCopy = false;
-  try { const k = await b3Idb("readonly", st => st.getAllKeys()); b3HasCopy = !!(k && k.includes("b3")); } catch (e) { b3Msg = "This browser can't keep files, so the PDF reader isn't available here."; }
+async function pdfCheck() {
+  if (pdfChecked || pdfChecking) return;
+  pdfChecking = true;
+  try { const k = (await b3Idb("readonly", st => st.getAllKeys())) || []; PDF_BOOKS.forEach(b => { pdfHas[b.code] = k.includes(pdfKey(b.code)); }); }
+  catch (e) { PDF_BOOKS.forEach(b => { pdfMsg[b.code] = "This browser can't keep files, so the PDF reader isn't available here."; }); }
+  pdfChecked = true; pdfChecking = false;
   if (currentTab === "lib") renderLib();
 }
-async function b3Open() {
-  if (b3Pdf) return b3Pdf;
-  const buf = await b3Idb("readonly", st => st.get("b3"));
-  if (!buf) throw new Error("No copy saved on this device.");
+async function pdfOpen(code) {
+  if (pdfDoc[code]) return pdfDoc[code];
+  const buf = await b3Idb("readonly", st => st.get(pdfKey(code)));
+  if (!buf) throw new Error("No copy of " + ((LIBB[code] || {}).title || "this book") + " saved on this device.");
   const lib = await b3Lib();
-  b3Pdf = await lib.getDocument({ data: new Uint8Array(buf) }).promise;
-  return b3Pdf;
+  pdfDoc[code] = await lib.getDocument({ data: new Uint8Array(buf) }).promise;
+  return pdfDoc[code];
 }
 function b3Refresh() { if (currentTab === "lib") renderLib(); if (libOpenId && $("#libdlg").open) libOpen(libOpenId, true); }
-async function b3Add(file) {
-  if (!file) return;
-  b3Msg = "Reading " + file.name + "…"; b3Refresh();
+async function pdfAdd(code, file) {
+  const bk = LIBB[code]; if (!file || !bk) return;
+  pdfMsg[code] = "Reading " + file.name + "…"; b3Refresh();
   try {
     const buf = await file.arrayBuffer();
     const lib = await b3Lib();
     const doc = await lib.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise;
-    await b3Idb("readwrite", st => st.put(buf, "b3"));
+    await b3Idb("readwrite", st => st.put(buf, pdfKey(code)));
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
-    b3Pdf = doc; b3HasCopy = true;
-    b3Msg = doc.numPages === B3_PAGES ? "PDF saved on this device." :
-      "Saved, but this copy has " + doc.numPages + " pages, not " + B3_PAGES + ", so the page numbers may not line up.";
-  } catch (e) { b3Msg = "Couldn't save that file: " + (e && e.message ? e.message : e); }
+    if (pdfDoc[code]) { try { pdfDoc[code].destroy(); } catch (e) {} }
+    pdfDoc[code] = doc; pdfHas[code] = true;
+    pdfMsg[code] = doc.numPages === bk.pdf ? "PDF saved on this device." :
+      "Saved, but this copy has " + doc.numPages + " pages, not " + bk.pdf + ", so the page numbers may not line up. Is it the right book?";
+  } catch (e) { pdfMsg[code] = "Couldn't save that file: " + (e && e.message ? e.message : e); }
   b3Refresh();
 }
-async function b3Remove() {
-  if (!confirm("Remove your 660 Curries PDF from this device?")) return;
-  try { await b3Idb("readwrite", st => st.delete("b3")); } catch (e) {}
-  if (b3Pdf) { try { b3Pdf.destroy(); } catch (e) {} } b3Pdf = null; b3HasCopy = false; b3Msg = "PDF removed from this device."; b3Refresh();
+async function pdfRemove(code) {
+  const bk = LIBB[code]; if (!bk || !confirm("Remove your " + bk.title + " PDF from this device?")) return;
+  try { await b3Idb("readwrite", st => st.delete(pdfKey(code))); } catch (e) {}
+  if (pdfDoc[code]) { try { pdfDoc[code].destroy(); } catch (e) {} }
+  delete pdfDoc[code]; pdfHas[code] = false; pdfMsg[code] = "PDF removed from this device."; b3Refresh();
 }
 // a dish runs from its page to the page before the next dish (capped, so chapter ends don't run on)
 function b3Span(r) {
-  const i = B3_ORDER.indexOf(r), nx = B3_ORDER[i + 1];
+  const o = PDF_ORDER[r.b] || [], i = o.indexOf(r), nx = o[i + 1];
   return [r.pp, Math.max(r.pp, Math.min(nx && nx.pp > r.pp ? nx.pp - 1 : r.pp + 3, r.pp + 7))];
 }
 async function b3Read(id, page) {
   const r = LIBR[id]; if (!r || !r.pp) return;
+  await pdfReader({ id, book: r.b, page: page || r.pp, span: b3Span(r), title: r.t });
+}
+async function pdfReadPages(book, from, to, title) { await pdfReader({ id: null, book, page: from, span: [from, Math.max(from, to || from)], title }); }
+async function pdfReader(st) {
   const d = $("#b3read");
-  b3Reading = { id, page: page || r.pp, span: b3Span(r) };
-  $("#b3r-t").textContent = r.t;
+  b3Reading = st;
+  $("#b3r-t").textContent = st.title;
   if (!d.open) { if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", ""); }
   b3ReaderFoot();
   await b3Draw();
 }
 function b3ReaderFoot() {
-  const r = LIBR[b3Reading.id], st = libState(), [a, b] = b3Reading.span;
-  $("#b3r-foot").innerHTML = '<span class="small">' + (b > a ? "Recipe on pages " + a + "–" + b : "Recipe on page " + a) + "</span>" +
+  const r = LIBR[b3Reading.id], [a, b] = b3Reading.span, what = r ? "Recipe on page" : "Page";
+  const where = '<span class="small">' + (b > a ? what + "s " + a + "–" + b : what + " " + a) + "</span>";
+  if (!r) { $("#b3r-foot").innerHTML = where; return; }
+  const st = libState();
+  $("#b3r-foot").innerHTML = where +
     '<button type="button" class="chip' + (st.want[r.id] ? " on" : "") + '" data-lib="want|' + esc(r.id) + '">' + (st.want[r.id] ? "★ Want to try" : "☆ Want to try") + "</button>" +
     '<button type="button" class="chip' + (st.cooked[r.id] ? " on" : "") + '" data-lib="cooked|' + esc(r.id) + '">' + (st.cooked[r.id] ? "✓ Cooked" : "Cooked it") + "</button>" +
     '<a class="chip" href="' + libAsk(r) + '" target="_blank" rel="noopener">Ask Claude</a>' +
@@ -459,7 +492,7 @@ async function b3Draw() {
   const box = $("#b3r-pages"), pg = b3Reading.page;
   box.innerHTML = '<p class="small">Opening page ' + pg + "…</p>";
   try {
-    const doc = await b3Open();
+    const doc = await pdfOpen(b3Reading.book);
     const page = await doc.getPage(Math.min(Math.max(1, pg), doc.numPages));
     const base = page.getViewport({ scale: 1 }), w = Math.min(box.clientWidth - 16, 900) * b3Zoom;
     const scale = w / base.width, dpr = Math.min(window.devicePixelRatio || 1, 3), vp = page.getViewport({ scale: scale * dpr });
@@ -487,21 +520,22 @@ async function b3Draw() {
 function b3Turn(d) { if (!b3Reading) return; b3Reading.page = Math.max(1, b3Reading.page + d); b3Draw(); }
 
 /* --- events --- */
-function libGoBook(code) { libF.book = code; if (code && code !== "iyer") libF.ready = false; libLimit = 40; if (currentTab !== "lib") selectTab("lib", true); else renderLib(); }
+function libGoBook(code) { libF.book = code; if (code && !MI_BOOKS.includes(code)) libF.ready = false; libLimit = 40; if (currentTab !== "lib") selectTab("lib", true); else renderLib(); }
 document.addEventListener("change", e => {
   const t = e.target;
   if (t.id === "lib-file") { libImport(t.files); t.value = ""; return; }
-  if (t.id === "b3-file") { b3Add(t.files && t.files[0]); t.value = ""; return; }
+  if (t.dataset && t.dataset.pdfbook) { pdfAdd(t.dataset.pdfbook, t.files && t.files[0]); t.value = ""; return; }
   if (t.id === "lib-type") { libLimit = 40; renderLib(); }
 });
 document.addEventListener("input", e => { if (e.target.id === "lib-q") { libLimit = 40; renderLib(); } });
 document.addEventListener("click", e => {
-  const el = e.target.closest && e.target.closest("[data-lib],[data-libopen],[data-libref],[data-libbook],[data-libdiet],[data-libshow],[data-libready],[data-libnooven],[data-libfiles],[data-b3read],#lib-more,#lib-rm,#lib-clear,#b3-rm,#b3r-x,#b3r-prev,#b3r-next,#b3r-zi,#b3r-zo");
+  const el = e.target.closest && e.target.closest("[data-lib],[data-libopen],[data-libref],[data-libbook],[data-libdiet],[data-libshow],[data-libready],[data-libnooven],[data-libfiles],[data-b3read],[data-pdfread],[data-pdfrm],#lib-more,#lib-rm,#lib-clear,#b3r-x,#b3r-prev,#b3r-next,#b3r-zi,#b3r-zo");
   if (!el) return;
   const id = el.id, ds = el.dataset;
   if (id === "lib-more") { libLimit += 80; renderLib(); return; }
   if (id === "lib-rm") { libRemove(); return; }
-  if (id === "b3-rm") { b3Remove(); return; }
+  if (ds.pdfrm) { pdfRemove(ds.pdfrm); return; }
+  if (ds.pdfread) { pdfReadPages(ds.pdfread, +ds.page, +ds.to, ds.title); return; }
   if (id === "b3r-x") { closeD("b3read"); b3Reading = null; return; }
   if (id === "b3r-prev") { b3Turn(-1); return; }
   if (id === "b3r-next") { b3Turn(1); return; }

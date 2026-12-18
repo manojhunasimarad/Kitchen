@@ -1,0 +1,449 @@
+{
+ "book": "jaffrey",
+ "intro": "What cooking through Indian Cookery teaches, written for this kitchen, in the order of your Read & try plan. These are our own words, not the book’s text: tap Read in my PDF to see her pages.",
+ "lessons": [
+  {
+   "id": "spices",
+   "title": "Buy spices whole, keep them dark, label every jar",
+   "pages": [
+    13,
+    17
+   ],
+   "points": [
+    "Whole spices stay fresh for months in airtight jars kept away from light and heat. Grind a little at a time in the small mixie jar: freshly ground always tastes stronger.",
+    "Ground spices are fine if you buy small packets. Dhania powder that smells like sawdust has gone stale; throw it out and start a fresh packet.",
+    "Label every jar. Ground jeera and ground dhania look the same, and even she has to smell them to tell them apart.",
+    "Her “cayenne pepper” is our red chilli powder, and she likes Kashmiri chilli powder in its place for colour. Where a recipe gives a range, start with the smaller amount.",
+    "Coriander leaves last for weeks standing in a glass of water in the fridge with a bag over the top. Keep green chillies unwashed, wrapped in paper, in a box in the fridge."
+   ],
+   "pantry": [
+    "cumin",
+    "coriander_p",
+    "chilli",
+    "kashmiri",
+    "coriander",
+    "greenchilli"
+   ],
+   "dishes": []
+  },
+  {
+   "id": "garam",
+   "title": "Garam masala: her own blend, added near the end",
+   "pages": [
+    18,
+    19
+   ],
+   "points": [
+    "Garam masala is a mix of warming whole spices: cardamom, cinnamon, cloves, black pepper, cumin and a little nutmeg. Every family’s mix is different.",
+    "Use a little, and add it near the end of cooking or sprinkle it over the finished dish. Long cooking dulls it.",
+    "Shop packets are often bulked up with cheaper jeera and dhania, so they taste flat beside a fresh home blend. Her recipe makes about 3 tablespoons; grind small batches.",
+    "When a recipe says “Garam masala (see here)”, it means this blend. 40 dishes in the book use it, so it’s worth making first."
+   ],
+   "pantry": [
+    "garam",
+    "cardamom",
+    "wholespice",
+    "pepper",
+    "cumin"
+   ],
+   "dishes": [
+    "jaffrey__garam-masala",
+    "nonveg__chicken-poultry__chicken-with-tomatoes-garam-masala",
+    "veg__vegetable-curries-sides__cabbage-with-peas",
+    "veg__rice-biryani__mushroom-pullao"
+   ]
+  },
+  {
+   "id": "tarka",
+   "title": "Tarka: whole spices in very hot oil",
+   "pages": [
+    23,
+    24
+   ],
+   "points": [
+    "Get the oil or ghee very hot, just short of smoking, before the spices go in. Whole spices (jeera, mustard, dried red chilli, cloves, cardamom, bay leaf) or chopped garlic and ginger should react at once: sizzling, swelling, darkening or popping.",
+    "Use it at the end, poured sizzling over a cooked dal or sabzi, or at the start, cooking the raw vegetables or meat in the spiced oil.",
+    "Measure everything and keep it beside the stove before you light the gas. A tarka takes seconds, and spices burn while you hunt for a jar.",
+    "Hing needs only a second in the hot oil; add the next thing straight after it.",
+    "Basic moong dal with three possible tarkas (PDF p. 234) is the easiest way to practise: one dal, finished three different ways."
+   ],
+   "pantry": [
+    "oil",
+    "ghee",
+    "cumin",
+    "mustard",
+    "redchilli",
+    "hing",
+    "garlic"
+   ],
+   "dishes": [
+    "veg__dal-legumes__basic-moong-dal-with-three-possible-tarkas",
+    "veg__dal-legumes__red-split-lentils-with-cumin-seed",
+    "veg__vegetable-curries-sides__gujarati-style-green-beans",
+    "veg__vegetable-curries-sides__cauliflower-with-fennel-mustard-seeds"
+   ]
+  },
+  {
+   "id": "roast",
+   "title": "Dry-roast jeera for raita and chaat",
+   "pages": [
+    25,
+    25
+   ],
+   "points": [
+    "Roasting whole spices in a dry, heavy pan (a tawa or iron kadai, with no oil or water) brings out a deeper, nutty flavour.",
+    "Shake the pan the whole time and stop as soon as the seeds darken slightly and smell toasty, then grind them.",
+    "Use roasted jeera powder in anything that won’t be cooked again, like raita, chaat and salads. Plain ground jeera tastes raw there.",
+    "Roast a few spoons at a time and keep the powder in a small airtight jar."
+   ],
+   "pantry": [
+    "cumin",
+    "cumin_p",
+    "curd"
+   ],
+   "dishes": [
+    "veg__chutneys-pickles-raitas__yogurt-with-cucumber-mint",
+    "veg__dal-legumes__chickpea-chaat",
+    "veg__chutneys-pickles-raitas__spicy-cucumber-wedges",
+    "veg__chutneys-pickles-raitas__gujarati-style-yogurt-with-potatoes"
+   ]
+  },
+  {
+   "id": "onions",
+   "title": "Brown the masala and the onions all the way",
+   "pages": [
+    25,
+    26
+   ],
+   "points": [
+    "Indian gravies get their body from onion, garlic, ginger, tomato and curd, not from flour.",
+    "A ground onion-ginger-garlic paste has to be fried until it turns brown, or the gravy lacks colour and depth. Be generous with oil in a heavy pan (non-stick helps) and skim the excess off the finished dish if you like.",
+    "Fry sliced onions on medium-high and turn the flame down as they dry out and colour, until they’re deep reddish brown. Stopping early is the usual reason a gravy looks pale and tastes thin; keep watching and they won’t burn.",
+    "Don’t fear colour on garlic: chopped garlic fried to medium brown tastes great, not bitter. Oil flavoured this way (a garlic tarka) suits spinach, cauliflower and zucchini.",
+    "To peel tomatoes, drop them into boiling water for about 15 seconds, drain, rinse and slip the skins off. Keep all the juice when you chop them.",
+    "Crisp, browned onions (PDF p. 322) keep for a few days in a closed box: scatter them over rice or crumble them into a gravy."
+   ],
+   "pantry": [
+    "onion",
+    "ginger",
+    "garlic",
+    "tomato",
+    "oil"
+   ],
+   "dishes": [
+    "nonveg__chicken-poultry__chicken-in-a-fried-onion-sauce",
+    "nonveg__lamb-mutton__lamb-dopiaza",
+    "jaffrey__crisp-browned-onions",
+    "veg__vegetable-curries-sides__spinach-cooked-with-onions"
+   ]
+  },
+  {
+   "id": "curd",
+   "title": "Curd in gravies and marinades",
+   "pages": [
+    26,
+    27
+   ],
+   "points": [
+    "Curd splits if it heats too fast. Add it to the browning masala one tablespoon at a time, and stir until each spoon disappears before adding the next.",
+    "Big pieces take a curd marinade better with deep cuts in them; leave them overnight if you can. Curd softens the meat, the cuts carry the spices inside, and marinated meat needs less cooking time.",
+    "Brown meat in small batches so it sears instead of boiling in its own water, keep it aside, and return it with its juices once the masala is ready."
+   ],
+   "pantry": [
+    "curd",
+    "ginger",
+    "garlic"
+   ],
+   "dishes": [
+    "nonveg__chicken-poultry__chicken-with-cream",
+    "nonveg__chicken-poultry__tandoori-style-chicken",
+    "nonveg__fish-seafood__prawns-in-a-dark-sauce",
+    "nonveg__lamb-mutton__lamb-dopiaza"
+   ]
+  },
+  {
+   "id": "dal",
+   "title": "Dal: wash it, leave the lid ajar, eat it with rice and curd",
+   "pages": [
+    229,
+    231
+   ],
+   "points": [
+    "Dal with rice or roti and some curd makes a complete, protein-rich meal, so cook them as a set.",
+    "She almost always cooks pulses with at least one of ginger, hing or turmeric, which make them easier to digest.",
+    "Wash dal in several changes of water. Whole beans like rajma and chickpeas need an overnight soak, or a 2-minute boil and then an hour in that hot water.",
+    "Leave the lid slightly open while split dal boils: its froth blocks the steam and makes the pot boil over. In a pressure cooker, don’t fill it more than halfway.",
+    "Fresher dal cooks faster, so treat the times as a guide and check that it’s soft. Yellow split peas can stand in for chana dal."
+   ],
+   "pantry": [
+    "moongdal",
+    "masoor",
+    "chanadal",
+    "toor",
+    "rajma",
+    "kchana",
+    "ginger",
+    "hing",
+    "turmeric"
+   ],
+   "dishes": [
+    "veg__dal-legumes__basic-moong-dal-with-three-possible-tarkas",
+    "veg__dal-legumes__red-split-lentils-with-cumin-seed",
+    "veg__dal-legumes__chana-dal",
+    "veg__dal-legumes__red-kidney-beans",
+    "veg__rice-biryani__khichri"
+   ]
+  },
+  {
+   "id": "rice",
+   "title": "Rice: wash, soak, measure, and don’t lift the lid",
+   "pages": [
+    273,
+    275
+   ],
+   "points": [
+    "Wash rice in several changes of water to remove the starchy dust, then soak it for about 30 minutes so the grains stay separate.",
+    "For rice that absorbs all its water, she never uses more than 1½ cups of water or stock per cup of rice, and only 1⅓ cups if the rice was soaked. Measure both in the same cup.",
+    "Use a heavy pot with a tight lid; if the lid is loose, crimp a sheet of foil under it. Cook on the lowest flame and don’t peep until the time is up.",
+    "If the top layer is still hard, steam escaped. Cover it with cooked rice from the bottom, sprinkle a spoon or two of water, seal with foil and give it 10 more minutes on very low heat.",
+    "Sauté soaked basmati gently, and lift cooked rice out with a slotted spoon instead of stirring, so the grains don’t break."
+   ],
+   "pantry": [
+    "basmati",
+    "rice",
+    "ghee"
+   ],
+   "dishes": [
+    "veg__rice-biryani__plain-basmati-rice",
+    "veg__rice-biryani__rice-with-peas",
+    "jaffrey__rice-with-yellow-split-peas",
+    "veg__rice-biryani__vegetable-pullao",
+    "veg__rice-biryani__plain-easy-to-cook-rice"
+   ]
+  },
+  {
+   "id": "bread",
+   "title": "Rotis, parathas and pooris",
+   "pages": [
+    256,
+    256
+   ],
+   "points": [
+    "Everyday breads use finely ground whole-wheat atta, the same flour sold as chapati flour.",
+    "Chapatis and parathas cook on a hot tawa; a heavy iron pan works too. Fry pooris in a kadai: its round bottom needs less oil and splashes less.",
+    "Moong dal pancakes are made from a split moong batter, not flour: a breakfast or snack much like pesarattu.",
+    "The book reheats wrapped rotis in an oven. At home, warm them on the tawa; she also warms a single paratha between damp paper towels in a microwave for 10 to 15 seconds (PDF p. 266)."
+   ],
+   "pantry": [
+    "atta",
+    "ghee",
+    "oil",
+    "moongdal"
+   ],
+   "dishes": [
+    "veg__breads__chapati",
+    "veg__breads__paratha",
+    "veg__breads__parathas-stuffed-with-spicy-potatoes",
+    "veg__breads__poori",
+    "veg__dal-legumes__moong-dal-pancakes-with-peas"
+   ]
+  },
+  {
+   "id": "veg",
+   "title": "Dry and wet vegetables, and a balanced veg meal",
+   "pages": [
+    180,
+    180
+   ],
+   "points": [
+    "Her vegetables come two ways. Dry ones (like a palya) are cut thin and tossed in a hot pan with whole spices such as jeera and mustard, with no gravy. Wet ones simmer in a ginger-garlic or tomato gravy and go in small bowls.",
+    "A complete veg meal from this chapter: two or three vegetables plus a dal, rice or roti, and a raita."
+   ],
+   "pantry": [
+    "cauliflower",
+    "cabbage",
+    "beans",
+    "potato",
+    "spinach",
+    "mustard",
+    "cumin"
+   ],
+   "dishes": [
+    "veg__vegetable-curries-sides__cabbage-with-peas",
+    "veg__snacks-starters__cauliflower-with-potatoes",
+    "veg__vegetable-curries-sides__gujarati-style-green-beans",
+    "veg__vegetable-curries-sides__saag-aloo",
+    "veg__vegetable-curries-sides__potatoes-with-black-pepper"
+   ]
+  },
+  {
+   "id": "chicken",
+   "title": "Chicken and eggs the Indian way",
+   "pages": [
+    111,
+    112
+   ],
+   "points": [
+    "Take the skin off before cooking: the spices get into the meat and the dish is less greasy.",
+    "Cut chicken small. Separate drumsticks from thighs and cut each breast into 4 to 6 pieces. Buying just the joints your household likes is fine.",
+    "Chicken in a butter sauce is made from a batch of freshly cooked Tandoori-style chicken, so plan the two together.",
+    "Hard-boiled eggs become a main course in a thick, creamy sauce or a tangy vinegar one. Spicy scrambled eggs and the Parsi omelette are quick places to start."
+   ],
+   "pantry": [
+    "chicken",
+    "chickenbl",
+    "eggs",
+    "curd"
+   ],
+   "dishes": [
+    "nonveg__eggs__spicy-scrambled-eggs",
+    "nonveg__chicken-poultry__chicken-in-a-fried-onion-sauce",
+    "nonveg__chicken-poultry__tandoori-style-chicken",
+    "nonveg__chicken-poultry__chicken-in-a-butter-sauce",
+    "nonveg__chicken-poultry__hard-boiled-eggs-in-a-spicy-cream-sauce"
+   ]
+  },
+  {
+   "id": "fish",
+   "title": "Fish: what to buy here, and how to tell it’s fresh",
+   "pages": [
+    156,
+    156
+   ],
+   "points": [
+    "She wrote these recipes for British fish. Plaice stands in for pomfret and mackerel is our bangda. For cod, haddock or halibut, use a firm fish that holds together, such as seer (surmai).",
+    "Fresh fish has bright red gills, clear eyes, shiny skin and firm flesh, and doesn’t smell strongly fishy.",
+    "Her prawns are large frozen raw ones: thaw them fully and pat them dry before they go into hot oil."
+   ],
+   "pantry": [
+    "fish",
+    "prawns"
+   ],
+   "dishes": [
+    "nonveg__fish-seafood__cod-steaks-in-a-spicy-tomato-sauce",
+    "nonveg__fish-seafood__prawns-in-a-dark-sauce",
+    "nonveg__fish-seafood__fried-plaice-fillets",
+    "nonveg__fish-seafood__halibut-with-cauliflower"
+   ]
+  },
+  {
+   "id": "meat",
+   "title": "Mutton: shoulder, bones and a pressure cooker",
+   "pages": [
+    62,
+    63
+   ],
+   "points": [
+    "For curries, ask for shoulder or neck. They have more connective tissue and stay moist; leg is easier to cut but drier.",
+    "Bones add flavour, but shoulder is about 40% bone, so a boned-meat recipe made with bone-in pieces feeds only about half as many.",
+    "In India “gosht” usually means goat. She notes that Indians cook everyday mutton in a pressure cooker; without one it can take three hours (PDF p. 71).",
+    "Meat cooked with potatoes or turnips flavours the vegetables, and they add body to the gravy."
+   ],
+   "pantry": [
+    "mutton",
+    "potato"
+   ],
+   "dishes": [
+    "nonveg__lamb-mutton__delhi-style-lamb-cooked-with-potatoes",
+    "nonveg__lamb-mutton__lamb-dopiaza",
+    "nonveg__lamb-mutton__rogan-josh",
+    "nonveg__lamb-mutton__lamb-with-spinach",
+    "nonveg__other-meat__minced-meat-with-peas"
+   ]
+  },
+  {
+   "id": "relish",
+   "title": "Raitas, chutneys and salads on the side",
+   "pages": [
+    308,
+    309
+   ],
+   "points": [
+    "Side relishes add sweet, sour, hot and salty contrast to a meal, plus a little protein and vitamins.",
+    "Fresh ones like coriander chutney and Gujarati carrot salad are best within two days; a pickle like cauliflower and white radish keeps for a year.",
+    "You can stir nearly any herb or cooked vegetable into curd for a raita; serve one with every Indian meal to cool things down.",
+    "Kachumber is just chopped tomato, onion and coriander, and cucumber wedges take a minute: easy ways to add crunch."
+   ],
+   "pantry": [
+    "curd",
+    "cucumber",
+    "coriander",
+    "mint",
+    "carrot"
+   ],
+   "dishes": [
+    "veg__chutneys-pickles-raitas__yogurt-with-cucumber-mint",
+    "veg__chutneys-pickles-raitas__fresh-green-coriander-chutney",
+    "veg__chutneys-pickles-raitas__tomato-onion-fresh-green-coriander-relish",
+    "veg__chutneys-pickles-raitas__spicy-cucumber-wedges",
+    "veg__chutneys-pickles-raitas__gujarati-carrot-salad"
+   ]
+  },
+  {
+   "id": "menu",
+   "title": "Putting a meal together",
+   "pages": [
+    28,
+    29
+   ],
+   "points": [
+    "Her idea of a full meal: one main, one vegetable, rice or roti (or both), a dal, curd or a raita, and something fresh like a chutney or salad. For a vegetarian meal, add an extra vegetable or dal and never skip the curd.",
+    "Contrast is the point: put a dry vegetable next to a saucy main, and something crunchy next to soft spinach. Mix colours too.",
+    "Serve dishes side by side. Pour wet dishes over only part of the rice and leave some plain for the other dishes.",
+    "Mixing is fine: an Indian vegetable beside non-Indian food, or Chicken in a butter sauce with bread and salad.",
+    "PDF p. 29 has ready menus. The vegetarian one for six: Black-eyed beans with mushrooms, Cauliflower with onion & tomato, parathas and Gujarati carrot salad."
+   ],
+   "pantry": [
+    "curd"
+   ],
+   "dishes": [
+    "veg__dal-legumes__black-eyed-beans-with-mushrooms",
+    "veg__snacks-starters__cauliflower-with-onion-tomato",
+    "veg__breads__paratha",
+    "veg__chutneys-pickles-raitas__gujarati-carrot-salad"
+   ]
+  },
+  {
+   "id": "swaps",
+   "title": "Reading a British cookbook in a Bengaluru kitchen",
+   "pages": [],
+   "points": [
+    "Cayenne pepper is red chilli powder, natural yogurt is curd, fresh green coriander is coriander leaves, plain flour is maida, chapati flour is atta and gram flour is besan.",
+    "Aubergine is brinjal and courgette is zucchini (ridge gourd works in most recipes).",
+    "Single cream is close to Amul fresh cream. Double cream is much richer: use fresh cream and simmer a little longer to thicken.",
+    "She gives grams first, so use a kitchen scale. 1 tablespoon is 15 ml, 1 teaspoon is 5 ml and 1 pint is about 570 ml.",
+    "Her “grill” is the top element of a British oven (see No oven below), and “cooker” means the stove."
+   ],
+   "pantry": [
+    "chilli",
+    "curd",
+    "coriander",
+    "maida",
+    "atta",
+    "besan",
+    "brinjal",
+    "cream"
+   ],
+   "dishes": []
+  },
+  {
+   "id": "no-oven",
+   "title": "No oven? What to do instead",
+   "pages": [],
+   "points": [
+    "Rice she finishes in a 150–170°C oven (Tomato rice, Sweet yellow rice, the lamb biryani): seal the pot with foil and the lid and keep it on the lowest flame, on a tawa if your burner runs hot. Her rice notes treat the oven as a stand-in for a very low flame (PDF p. 274).",
+    "Tandoori-style chicken and Chicken tikka kababs: the air fryer on its hottest setting, in one layer, turned once, until the thickest piece is cooked through.",
+    "Poppadums: roast them over the gas flame with tongs, or fry them.",
+    "Rotis reheated in foil in an oven: warm them on the tawa instead, or keep a stack wrapped in a cloth inside a closed box.",
+    "Almonds toasted under the grill: a dry pan on medium heat, stirring all the time."
+   ],
+   "pantry": [],
+   "dishes": [
+    "nonveg__chicken-poultry__tandoori-style-chicken",
+    "nonveg__chicken-poultry__chicken-tikka-kababs",
+    "veg__rice-biryani__tomato-rice",
+    "veg__rice-biryani__sweet-yellow-rice"
+   ]
+  }
+ ]
+}

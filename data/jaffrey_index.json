@@ -1,0 +1,2296 @@
+{
+ "book": {
+  "code": "jaffrey",
+  "title": "Indian Cookery",
+  "author": "Madhur Jaffrey",
+  "edition": "40th anniversary edition, Bloomsbury 2023 (eBook ISBN 978-1-5266-5902-6)",
+  "pages": 357,
+  "note": "Page numbers are pages of the owner's PDF copy, as shown in a PDF viewer."
+ },
+ "chapters": [
+  "Spices, seasoning & flavourings",
+  "Techniques",
+  "Chapter 1: Soups, snacks & savouries",
+  "Chapter 2: Meat",
+  "Chapter 3: Poultry & eggs",
+  "Chapter 4: Fish",
+  "Chapter 5: Vegetables",
+  "Chapter 6: Pulses",
+  "Chapter 7: Breads",
+  "Chapter 8: Rice",
+  "Chapter 9: Relishes, chutneys & pickles",
+  "Chapter 10: Sweets"
+ ],
+ "recipes": [
+  {
+   "id": "veg__soups__fried-cashews",
+   "page": 32,
+   "title": "Fried Cashews",
+   "alt": "",
+   "chapter": "Chapter 1: Soups, snacks & savouries",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "snacks-starters",
+   "main": [
+    "cashews"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__soups__poppadums",
+   "page": 33,
+   "title": "Poppadums",
+   "alt": "",
+   "chapter": "Chapter 1: Soups, snacks & savouries",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "snacks-starters",
+   "main": [],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__chicken-poultry__cold-yogurt-soup-with-mint",
+   "page": 36,
+   "title": "Cold Yogurt Soup with Mint",
+   "alt": "",
+   "chapter": "Chapter 1: Soups, snacks & savouries",
+   "yield": "Serves 4–6",
+   "diet": "nonveg",
+   "type": "soups",
+   "main": [
+    "curd",
+    "cream"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__soups__spicy-potato-matchsticks",
+   "page": 37,
+   "title": "Spicy Potato Matchsticks",
+   "alt": "",
+   "chapter": "Chapter 1: Soups, snacks & savouries",
+   "yield": "Serves 4–6 with drinks",
+   "diet": "veg",
+   "type": "snacks-starters",
+   "main": [
+    "potato"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__snacks-starters__samosas",
+   "page": 39,
+   "title": "Samosas",
+   "alt": "",
+   "chapter": "Chapter 1: Soups, snacks & savouries",
+   "yield": "Makes 16",
+   "diet": "veg",
+   "type": "snacks-starters",
+   "main": [
+    "potato",
+    "peas",
+    "maida"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__fish-seafood__tandoori-style-prawns",
+   "page": 42,
+   "title": "Tandoori-style Prawns",
+   "alt": "",
+   "chapter": "Chapter 1: Soups, snacks & savouries",
+   "yield": "Serves 4 as a snack",
+   "diet": "nonveg",
+   "type": "fish-seafood",
+   "main": [
+    "prawns",
+    "curd"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__fish-seafood__uick-fried-prawns",
+   "page": 45,
+   "title": "Quick-fried Prawns",
+   "alt": "",
+   "chapter": "Chapter 1: Soups, snacks & savouries",
+   "yield": "Serves 4–6",
+   "diet": "nonveg",
+   "type": "fish-seafood",
+   "main": [
+    "prawns",
+    "ricefl"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__lamb-mutton__lamb-or-beef-kababs",
+   "page": 46,
+   "title": "Lamb Kababs",
+   "alt": "",
+   "chapter": "Chapter 1: Soups, snacks & savouries",
+   "yield": "Serves 4 as a snack",
+   "diet": "nonveg",
+   "type": "lamb-mutton",
+   "main": [
+    "mutton",
+    "curd"
+   ],
+   "flags": [
+    "grill",
+    "overnight"
+   ],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__chicken-poultry__chicken-mulligatawny-soup",
+   "page": 48,
+   "title": "Chicken Mulligatawny Soup",
+   "alt": "",
+   "chapter": "Chapter 1: Soups, snacks & savouries",
+   "yield": "Serves 4–6",
+   "diet": "nonveg",
+   "type": "soups",
+   "main": [
+    "chickenbl",
+    "potato",
+    "masoor"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__chicken-poultry__green-soup",
+   "page": 51,
+   "title": "Green Soup",
+   "alt": "",
+   "chapter": "Chapter 1: Soups, snacks & savouries",
+   "yield": "Makes 1.5 litres/2½ pints and serves 5–6",
+   "diet": "nonveg",
+   "type": "soups",
+   "main": [
+    "potato",
+    "peas",
+    "cream"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__chicken-poultry__red-pepper-ginger-soup",
+   "page": 53,
+   "title": "Red Pepper & Ginger Soup",
+   "alt": "",
+   "chapter": "Chapter 1: Soups, snacks & savouries",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "soups",
+   "main": [
+    "potato",
+    "capsicum",
+    "cream"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__chicken-poultry__chicken-tikka-kababs",
+   "page": 55,
+   "title": "Chicken Tikka Kababs",
+   "alt": "",
+   "chapter": "Chapter 1: Soups, snacks & savouries",
+   "yield": "Serves 4–6",
+   "diet": "nonveg",
+   "type": "chicken-poultry",
+   "main": [
+    "chickenbl",
+    "curd"
+   ],
+   "flags": [
+    "oven",
+    "overnight"
+   ],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__lamb-mutton__delicious-cocktail-koftas",
+   "page": 58,
+   "title": "Delicious Cocktail Koftas",
+   "alt": "",
+   "chapter": "Chapter 1: Soups, snacks & savouries",
+   "yield": "Makes 30 meatballs, serves 6 for snacks, 4 for dinner",
+   "diet": "nonveg",
+   "type": "lamb-mutton",
+   "main": [
+    "mutton",
+    "mince",
+    "curd"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__lamb-mutton__minced-lamb-with-mint",
+   "page": 64,
+   "title": "Minced Lamb with Mint",
+   "alt": "",
+   "chapter": "Chapter 2: Meat",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "lamb-mutton",
+   "main": [
+    "mutton",
+    "mince"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__other-meat__minced-meat-with-peas",
+   "page": 66,
+   "title": "Minced Meat with Peas",
+   "alt": "",
+   "chapter": "Chapter 2: Meat",
+   "yield": "Serves 4–6",
+   "diet": "nonveg",
+   "type": "lamb-mutton",
+   "main": [
+    "mutton",
+    "mince",
+    "peas"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__lamb-mutton__kashmiri-koftas",
+   "page": 68,
+   "title": "Kashmiri Koftas",
+   "alt": "",
+   "chapter": "Chapter 2: Meat",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "lamb-mutton",
+   "main": [
+    "mutton",
+    "mince",
+    "curd"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__lamb-mutton__baby-goat-chops-with-fenugreek",
+   "page": 71,
+   "title": "Baby Goat Chops with Fenugreek",
+   "alt": "",
+   "chapter": "Chapter 2: Meat",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "lamb-mutton",
+   "main": [
+    "mutton",
+    "methi",
+    "curd"
+   ],
+   "flags": [
+    "overnight"
+   ],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__lamb-mutton__lamb-dopiaza",
+   "page": 74,
+   "title": "Lamb Dopiaza",
+   "alt": "",
+   "chapter": "Chapter 2: Meat",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "lamb-mutton",
+   "main": [
+    "mutton",
+    "curd"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__lamb-mutton__delhi-style-lamb-cooked-with-potatoes",
+   "page": 77,
+   "title": "Delhi-style Lamb Cooked with Potatoes",
+   "alt": "",
+   "chapter": "Chapter 2: Meat",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "lamb-mutton",
+   "main": [
+    "mutton",
+    "potato"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__lamb-mutton__kashmiri-lamb-stew",
+   "page": 79,
+   "title": "Kashmiri Lamb Stew",
+   "alt": "",
+   "chapter": "Chapter 2: Meat",
+   "yield": "Serves 4–6",
+   "diet": "nonveg",
+   "type": "lamb-mutton",
+   "main": [
+    "mutton",
+    "curd"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__clarified-butter",
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__lamb-mutton__mughlai-lamb-with-turnips",
+   "page": 81,
+   "title": "Mughlai Lamb with Turnips",
+   "alt": "",
+   "chapter": "Chapter 2: Meat",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "lamb-mutton",
+   "main": [
+    "mutton",
+    "curd"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__lamb-mutton__royal-lamb-or-beef-korma",
+   "page": 84,
+   "title": "Royal Lamb Korma",
+   "alt": "",
+   "chapter": "Chapter 2: Meat",
+   "yield": "Serves 4–6",
+   "diet": "nonveg",
+   "type": "lamb-mutton",
+   "main": [
+    "mutton",
+    "cream",
+    "almonds"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__lamb-mutton__whole-leg-of-lamb-in-a-spicy-yogurt-sauce",
+   "page": 87,
+   "title": "Whole Leg of Lamb in a Spicy Yogurt Sauce",
+   "alt": "",
+   "chapter": "Chapter 2: Meat",
+   "yield": "Serves 4–6",
+   "diet": "nonveg",
+   "type": "lamb-mutton",
+   "main": [
+    "mutton",
+    "curd",
+    "almonds",
+    "raisins"
+   ],
+   "flags": [
+    "oven",
+    "overnight"
+   ],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__lamb-mutton__rogan-josh",
+   "page": 93,
+   "title": "Rogan Josh",
+   "alt": "",
+   "chapter": "Chapter 2: Meat",
+   "yield": "Serves 4–6",
+   "diet": "nonveg",
+   "type": "lamb-mutton",
+   "main": [
+    "mutton",
+    "curd"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__lamb-mutton__kashmiri-rogan-josh",
+   "page": 96,
+   "title": "Kashmiri Rogan Josh",
+   "alt": "",
+   "chapter": "Chapter 2: Meat",
+   "yield": "Serves 4–6",
+   "diet": "nonveg",
+   "type": "lamb-mutton",
+   "main": [
+    "mutton",
+    "curd"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__lamb-mutton__lamb-with-spinach",
+   "page": 98,
+   "title": "Lamb with Spinach",
+   "alt": "",
+   "chapter": "Chapter 2: Meat",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "lamb-mutton",
+   "main": [
+    "mutton",
+    "spinach",
+    "curd"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__chicken-poultry__tandoori-style-chicken",
+   "page": 113,
+   "title": "Tandoori-style Chicken",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "chicken-poultry",
+   "main": [
+    "chicken",
+    "curd"
+   ],
+   "flags": [
+    "oven",
+    "overnight"
+   ],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__chicken-poultry__chicken-in-a-butter-sauce",
+   "page": 116,
+   "title": "Chicken in a Butter Sauce",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 4–6",
+   "diet": "nonveg",
+   "type": "chicken-poultry",
+   "main": [
+    "chicken",
+    "cream"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala",
+    "nonveg__chicken-poultry__tandoori-style-chicken"
+   ]
+  },
+  {
+   "id": "nonveg__chicken-poultry__bombay-style-chicken-with-red-split-lentils",
+   "page": 118,
+   "title": "Bombay-style Chicken with Red Split Lentils",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 6–7",
+   "diet": "nonveg",
+   "type": "chicken-poultry",
+   "main": [
+    "chicken",
+    "masoor"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__chicken-poultry__whole-chicken-baked-in-foil",
+   "page": 120,
+   "title": "Whole Chicken Baked in Foil",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 4–6",
+   "diet": "nonveg",
+   "type": "chicken-poultry",
+   "main": [
+    "chicken",
+    "curd",
+    "almonds"
+   ],
+   "flags": [
+    "oven"
+   ],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__chicken-poultry__chicken-in-a-fried-onion-sauce",
+   "page": 124,
+   "title": "Chicken in a Fried Onion Sauce",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 4–6",
+   "diet": "nonveg",
+   "type": "chicken-poultry",
+   "main": [
+    "chicken",
+    "curd"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__chicken-poultry__lemony-chicken-with-fresh-green-coriander",
+   "page": 126,
+   "title": "Lemony Chicken with Fresh Green Coriander",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "chicken-poultry",
+   "main": [
+    "chicken"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__chicken-poultry__mughlai-chicken-with-almonds-sultanas",
+   "page": 128,
+   "title": "Mughlai Chicken with Almonds & Sultanas",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "chicken-poultry",
+   "main": [
+    "chicken",
+    "curd",
+    "cream",
+    "almonds",
+    "raisins"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__chicken-poultry__chicken-with-tomatoes-garam-masala",
+   "page": 130,
+   "title": "Chicken with Tomatoes & Garam Masala",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "chicken-poultry",
+   "main": [
+    "chicken"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__chicken-poultry__chicken-with-cream",
+   "page": 132,
+   "title": "Chicken with Cream",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "chicken-poultry",
+   "main": [
+    "chicken",
+    "curd",
+    "cream"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__chicken-poultry__chicken-in-a-sweet-red-pepper-sauce",
+   "page": 135,
+   "title": "Chicken in a Sweet Red Pepper Sauce",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 4",
+   "diet": "nonveg",
+   "type": "chicken-poultry",
+   "main": [
+    "chicken",
+    "capsicum",
+    "almonds"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__chicken-poultry__spicy-baked-chicken",
+   "page": 137,
+   "title": "Spicy Baked Chicken",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "chicken-poultry",
+   "main": [
+    "chicken"
+   ],
+   "flags": [
+    "oven"
+   ],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__chicken-poultry__goan-style-chicken-with-roasted-coconut",
+   "page": 139,
+   "title": "Goan-style Chicken with Roasted Coconut",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 4–5",
+   "diet": "nonveg",
+   "type": "chicken-poultry",
+   "main": [
+    "chicken",
+    "coconut"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__chicken-poultry__hot-sweet-sour-chicken-with-apricots",
+   "page": 142,
+   "title": "Hot, Sweet & Sour Chicken with Apricots",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 4–8",
+   "diet": "nonveg",
+   "type": "chicken-poultry",
+   "main": [
+    "chickenbl"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__eggs__spicy-scrambled-eggs",
+   "page": 145,
+   "title": "Spicy Scrambled Eggs",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 4",
+   "diet": "egg",
+   "type": "eggs",
+   "main": [
+    "eggs"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__chicken-poultry__hard-boiled-eggs-in-a-spicy-cream-sauce",
+   "page": 146,
+   "title": "Hard-boiled Eggs in a Spicy Cream Sauce",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 3–4",
+   "diet": "nonveg",
+   "type": "eggs",
+   "main": [
+    "eggs",
+    "cream"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__eggs__parsi-omelette",
+   "page": 148,
+   "title": "Parsi Omelette",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 4–6",
+   "diet": "egg",
+   "type": "eggs",
+   "main": [
+    "eggs",
+    "potato"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__eggs__vinegared-eggs",
+   "page": 151,
+   "title": "Vinegared Eggs",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 3–4",
+   "diet": "egg",
+   "type": "eggs",
+   "main": [
+    "eggs"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__eggs__hard-boiled-eggs-cooked-with-potatoes",
+   "page": 153,
+   "title": "Hard-boiled Eggs Cooked with Potatoes",
+   "alt": "",
+   "chapter": "Chapter 3: Poultry & eggs",
+   "yield": "Serves 2–4",
+   "diet": "egg",
+   "type": "eggs",
+   "main": [
+    "eggs",
+    "potato",
+    "curd",
+    "maida"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__fish-seafood__fried-plaice-fillets",
+   "page": 157,
+   "title": "Fried Plaice Fillets",
+   "alt": "",
+   "chapter": "Chapter 4: Fish",
+   "yield": "Serves 4",
+   "diet": "nonveg",
+   "type": "fish-seafood",
+   "main": [
+    "fish",
+    "eggs"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__fish-seafood__goan-style-mussels",
+   "page": 159,
+   "title": "Goan-style Mussels",
+   "alt": "",
+   "chapter": "Chapter 4: Fish",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "fish-seafood",
+   "main": [
+    "coconut"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__fish-seafood__prawns-with-courgettes",
+   "page": 162,
+   "title": "Prawns with Courgettes",
+   "alt": "",
+   "chapter": "Chapter 4: Fish",
+   "yield": "Serves 4",
+   "diet": "nonveg",
+   "type": "fish-seafood",
+   "main": [
+    "prawns"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__fish-seafood__prawns-in-a-dark-sauce",
+   "page": 164,
+   "title": "Prawns in a Dark Sauce",
+   "alt": "",
+   "chapter": "Chapter 4: Fish",
+   "yield": "Serves 4",
+   "diet": "nonveg",
+   "type": "fish-seafood",
+   "main": [
+    "prawns",
+    "curd"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__fish-seafood__cod-steaks-in-a-spicy-tomato-sauce",
+   "page": 166,
+   "title": "Cod Steaks in a Spicy Tomato Sauce",
+   "alt": "",
+   "chapter": "Chapter 4: Fish",
+   "yield": "Serves 4",
+   "diet": "nonveg",
+   "type": "fish-seafood",
+   "main": [
+    "fish"
+   ],
+   "flags": [
+    "oven"
+   ],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__fish-seafood__haddock-baked-in-a-yogurt-sauce",
+   "page": 168,
+   "title": "Haddock Baked in a Yogurt Sauce",
+   "alt": "",
+   "chapter": "Chapter 4: Fish",
+   "yield": "Serves 4–6",
+   "diet": "nonveg",
+   "type": "fish-seafood",
+   "main": [
+    "fish",
+    "curd"
+   ],
+   "flags": [
+    "oven",
+    "overnight"
+   ],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "nonveg__fish-seafood__halibut-with-cauliflower",
+   "page": 170,
+   "title": "Halibut with Cauliflower",
+   "alt": "",
+   "chapter": "Chapter 4: Fish",
+   "yield": "Serves 4–6",
+   "diet": "nonveg",
+   "type": "fish-seafood",
+   "main": [
+    "fish",
+    "cauliflower",
+    "curd"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__fish-seafood__salmon-in-a-green-sindhi-sauce",
+   "page": 173,
+   "title": "Salmon in a Green Sindhi Sauce",
+   "alt": "",
+   "chapter": "Chapter 4: Fish",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "fish-seafood",
+   "main": [
+    "fish",
+    "methi",
+    "mustardoil"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__fish-seafood__grilled-mackerel-with-lemon-fresh-green-coriander",
+   "page": 176,
+   "title": "Grilled Mackerel with Lemon & Fresh Green Coriander",
+   "alt": "",
+   "chapter": "Chapter 4: Fish",
+   "yield": "Serves 2",
+   "diet": "nonveg",
+   "type": "fish-seafood",
+   "main": [
+    "fish"
+   ],
+   "flags": [
+    "grill"
+   ],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__vegetable-curries-sides__fried-aubergine-slices",
+   "page": 181,
+   "title": "Fried Aubergine Slices",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "brinjal"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__vegetable-curries-sides__the-lake-palace-hotels-aubergine-cooked-in-the-pickling-styl",
+   "page": 183,
+   "title": "The Lake Palace Hotel’s Aubergine Cooked in the Pickling Style",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "brinjal"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__vegetable-curries-sides__aubergine-slices-in-two-sauces",
+   "page": 186,
+   "title": "Aubergine Slices in Two Sauces",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "brinjal",
+    "curd"
+   ],
+   "flags": [
+    "oven",
+    "grill"
+   ],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__vegetable-curries-sides__gujarati-style-green-beans",
+   "page": 189,
+   "title": "Gujarati-style Green Beans",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 4",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "beans"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__vegetable-curries-sides__spicy-green-beans",
+   "page": 191,
+   "title": "Spicy Green Beans",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "beans"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__vegetable-curries-sides__cabbage-with-peas",
+   "page": 193,
+   "title": "Cabbage with Peas",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 4",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "peas",
+    "cabbage"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "veg__vegetable-curries-sides__gujarati-style-cabbage-with-carrots",
+   "page": 195,
+   "title": "Gujarati-style Cabbage with Carrots",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "cabbage",
+    "carrot"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__vegetable-curries-sides__sweet-sour-okra",
+   "page": 197,
+   "title": "Sweet & Sour Okra",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "bhindi"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__snacks-starters__cauliflower-with-potatoes",
+   "page": 200,
+   "title": "Cauliflower with Potatoes",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "potato",
+    "cauliflower"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__vegetable-curries-sides__cauliflower-with-fennel-mustard-seeds",
+   "page": 202,
+   "title": "Cauliflower with Fennel & Mustard Seeds",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "cauliflower"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__snacks-starters__cauliflower-with-onion-tomato",
+   "page": 204,
+   "title": "Cauliflower with Onion & Tomato",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "cauliflower"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "veg__vegetable-curries-sides__browned-spiced-cauliflower",
+   "page": 207,
+   "title": "Browned, Spiced Cauliflower",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 4",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "cauliflower"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__vegetable-curries-sides__beetroot-with-onions",
+   "page": 209,
+   "title": "Beetroot with Onions",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 3–4",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "maida"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__vegetable-curries-sides__potatoes-with-black-pepper",
+   "page": 211,
+   "title": "Potatoes with Black Pepper",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 4",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "potato"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__vegetable-curries-sides__potatoes-with-sesame-seeds",
+   "page": 213,
+   "title": "Potatoes with Sesame Seeds",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "potato",
+    "sesame"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__vegetable-curries-sides__mushrooms-and-potatoes-cooked-with-garlic-ginger",
+   "page": 215,
+   "title": "Mushrooms and Potatoes, Cooked with Garlic & Ginger",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "potato",
+    "mushrooms"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "veg__vegetable-curries-sides__dry-potatoes-with-ginger-garlic",
+   "page": 217,
+   "title": "‘dry’ Potatoes with Ginger & Garlic",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 4–5",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "potato"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__snacks-starters__carrots-peas-potatoes-flavoured-with-cumin",
+   "page": 219,
+   "title": "Carrots, Peas & Potatoes, Flavoured with Cumin",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "potato",
+    "peas",
+    "carrot",
+    "mustardoil"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__vegetable-curries-sides__saag-aloo",
+   "page": 221,
+   "title": "Saag Aloo",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "potato",
+    "spinach"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__vegetable-curries-sides__spinach-cooked-with-onions",
+   "page": 223,
+   "title": "Spinach Cooked with Onions",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 4",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [
+    "spinach"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "veg__vegetable-curries-sides__stewed-tomatoes",
+   "page": 224,
+   "title": "Stewed Tomatoes",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 4",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__vegetable-curries-sides__turnips-with-fresh-green-coriander-mint",
+   "page": 226,
+   "title": "Turnips with Fresh Green Coriander & Mint",
+   "alt": "",
+   "chapter": "Chapter 5: Vegetables",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "vegetable-curries-sides",
+   "main": [],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__dal-legumes__red-split-lentils-with-cumin-seed",
+   "page": 232,
+   "title": "Red Split Lentils with Cumin Seed",
+   "alt": "",
+   "chapter": "Chapter 6: Pulses",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "dal-legumes",
+   "main": [
+    "masoor"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__dal-legumes__basic-moong-dal-with-three-possible-tarkas",
+   "page": 234,
+   "title": "Basic Moong Dal with Three Possible Tarkas",
+   "alt": "",
+   "chapter": "Chapter 6: Pulses",
+   "yield": "Serves 4",
+   "diet": "veg",
+   "type": "dal-legumes",
+   "main": [
+    "moongdal",
+    "curryleaves"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__dal-legumes__chana-dal",
+   "page": 237,
+   "title": "Chana Dal",
+   "alt": "",
+   "chapter": "Chapter 6: Pulses",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "dal-legumes",
+   "main": [
+    "chanadal"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "veg__dal-legumes__whole-green-lentils-with-garlic-onion",
+   "page": 238,
+   "title": "Whole Green Lentils with Garlic & Onion",
+   "alt": "",
+   "chapter": "Chapter 6: Pulses",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "dal-legumes",
+   "main": [
+    "wmoong"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__dal-legumes__red-split-lentils-with-cabbage",
+   "page": 239,
+   "title": "Red Split Lentils with Cabbage",
+   "alt": "",
+   "chapter": "Chapter 6: Pulses",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "dal-legumes",
+   "main": [
+    "cabbage",
+    "masoor"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__dal-legumes__whole-green-lentils-with-spinach-ginger",
+   "page": 242,
+   "title": "Whole Green Lentils with Spinach & Ginger",
+   "alt": "",
+   "chapter": "Chapter 6: Pulses",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "dal-legumes",
+   "main": [
+    "spinach",
+    "wmoong"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__dal-legumes__dry-moong-dal",
+   "page": 243,
+   "title": "Dry Moong Dal",
+   "alt": "",
+   "chapter": "Chapter 6: Pulses",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "dal-legumes",
+   "main": [
+    "moongdal"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__dal-legumes__chickpea-chaat",
+   "page": 245,
+   "title": "Chickpea Chaat",
+   "alt": "",
+   "chapter": "Chapter 6: Pulses",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "dal-legumes",
+   "main": [
+    "kchana"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "veg__dal-legumes__black-eyed-beans-with-mushrooms",
+   "page": 248,
+   "title": "Black-eyed Beans with Mushrooms",
+   "alt": "",
+   "chapter": "Chapter 6: Pulses",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "dal-legumes",
+   "main": [
+    "mushrooms",
+    "lobia"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__dal-legumes__red-kidney-beans",
+   "page": 250,
+   "title": "Red Kidney Beans",
+   "alt": "",
+   "chapter": "Chapter 6: Pulses",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "dal-legumes",
+   "main": [
+    "rajma",
+    "cream"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "veg__rice-biryani__khichri",
+   "page": 252,
+   "title": "Khichri",
+   "alt": "",
+   "chapter": "Chapter 6: Pulses",
+   "yield": "Serves 6–8",
+   "diet": "veg",
+   "type": "rice-biryani",
+   "main": [
+    "potato",
+    "cauliflower",
+    "peas",
+    "moongdal",
+    "basmati"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "veg__breads__chapati",
+   "page": 257,
+   "title": "Chapati",
+   "alt": "",
+   "chapter": "Chapter 7: Breads",
+   "yield": "Makes about 15",
+   "diet": "veg",
+   "type": "breads",
+   "main": [
+    "atta"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__breads__naan",
+   "page": 260,
+   "title": "Naan",
+   "alt": "",
+   "chapter": "Chapter 7: Breads",
+   "yield": "Makes 6 large breads",
+   "diet": "egg",
+   "type": "breads",
+   "main": [
+    "eggs",
+    "curd",
+    "milk",
+    "maida"
+   ],
+   "flags": [
+    "oven",
+    "grill"
+   ],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__breads__paratha",
+   "page": 262,
+   "title": "Paratha",
+   "alt": "",
+   "chapter": "Chapter 7: Breads",
+   "yield": "Makes 12 and should serve 4–6",
+   "diet": "veg",
+   "type": "breads",
+   "main": [
+    "atta",
+    "maida"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__breads__parathas-stuffed-with-spicy-potatoes",
+   "page": 264,
+   "title": "Parathas Stuffed with Spicy Potatoes",
+   "alt": "",
+   "chapter": "Chapter 7: Breads",
+   "yield": "Makes 6",
+   "diet": "veg",
+   "type": "breads",
+   "main": [
+    "potato",
+    "atta"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__dal-legumes__moong-dal-pancakes-with-peas",
+   "page": 267,
+   "title": "Moong Dal Pancakes with Peas",
+   "alt": "",
+   "chapter": "Chapter 7: Breads",
+   "yield": "Makes about 9",
+   "diet": "veg",
+   "type": "breakfast-tiffin",
+   "main": [
+    "peas",
+    "moongdal"
+   ],
+   "flags": [
+    "overnight"
+   ],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__breads__poori",
+   "page": 270,
+   "title": "Poori",
+   "alt": "",
+   "chapter": "Chapter 7: Breads",
+   "yield": "Makes 12 pooris and serves 4",
+   "diet": "veg",
+   "type": "breads",
+   "main": [
+    "atta",
+    "maida"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__rice-biryani__plain-easy-to-cook-rice",
+   "page": 277,
+   "title": "Plain, Easy-to-cook Rice",
+   "alt": "",
+   "chapter": "Chapter 8: Rice",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "rice-biryani",
+   "main": [
+    "rice"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__rice-biryani__plain-long-grain-rice",
+   "page": 278,
+   "title": "Plain Long-grain Rice",
+   "alt": "",
+   "chapter": "Chapter 8: Rice",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "rice-biryani",
+   "main": [
+    "rice"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__rice-biryani__plain-basmati-rice",
+   "page": 280,
+   "title": "Plain Basmati Rice",
+   "alt": "",
+   "chapter": "Chapter 8: Rice",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "rice-biryani",
+   "main": [
+    "basmati"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__rice-biryani__simple-buttery-rice-with-onion",
+   "page": 281,
+   "title": "Simple Buttery Rice with Onion",
+   "alt": "",
+   "chapter": "Chapter 8: Rice",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "rice-biryani",
+   "main": [
+    "rice"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__rice-biryani__south-indian-style-light-fluffy-rice",
+   "page": 282,
+   "title": "South Indian-style Light, Fluffy Rice",
+   "alt": "",
+   "chapter": "Chapter 8: Rice",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "rice-biryani",
+   "main": [
+    "rice"
+   ],
+   "flags": [
+    "oven"
+   ],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__chicken-poultry__spiced-basmati-rice",
+   "page": 283,
+   "title": "Spiced Basmati Rice",
+   "alt": "",
+   "chapter": "Chapter 8: Rice",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "rice-biryani",
+   "main": [
+    "basmati"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "jaffrey__rice-with-yellow-split-peas",
+   "page": 286,
+   "title": "Rice with Yellow Split Peas",
+   "alt": "Khili hui khichri",
+   "chapter": "Chapter 8: Rice",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "rice-biryani",
+   "main": [
+    "chanadal",
+    "rice"
+   ],
+   "flags": [],
+   "inLibrary": false,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "veg__rice-biryani__rice-with-peas",
+   "page": 288,
+   "title": "Rice with Peas",
+   "alt": "",
+   "chapter": "Chapter 8: Rice",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "rice-biryani",
+   "main": [
+    "peas",
+    "rice"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__rice-biryani__vegetable-pullao",
+   "page": 290,
+   "title": "Vegetable Pullao",
+   "alt": "",
+   "chapter": "Chapter 8: Rice",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "rice-biryani",
+   "main": [
+    "potato",
+    "carrot",
+    "beans",
+    "rice"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__rice-biryani__mushroom-pullao",
+   "page": 292,
+   "title": "Mushroom Pullao",
+   "alt": "",
+   "chapter": "Chapter 8: Rice",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "rice-biryani",
+   "main": [
+    "mushrooms",
+    "rice"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__garam-masala"
+   ]
+  },
+  {
+   "id": "veg__rice-biryani__tomato-rice",
+   "page": 294,
+   "title": "Tomato Rice",
+   "alt": "",
+   "chapter": "Chapter 8: Rice",
+   "yield": "Serves 4",
+   "diet": "veg",
+   "type": "rice-biryani",
+   "main": [
+    "curryleaves",
+    "basmati"
+   ],
+   "flags": [
+    "oven"
+   ],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "nonveg__lamb-mutton__mughlai-lamb-biryani",
+   "page": 297,
+   "title": "Mughlai Lamb Biryani",
+   "alt": "",
+   "chapter": "Chapter 8: Rice",
+   "yield": "Serves 6",
+   "diet": "nonveg",
+   "type": "rice-biryani",
+   "main": [
+    "mutton",
+    "eggs",
+    "curd",
+    "milk",
+    "rice",
+    "almonds",
+    "raisins",
+    "saffron"
+   ],
+   "flags": [
+    "oven"
+   ],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__rice-biryani__aromatic-yellow-rice",
+   "page": 303,
+   "title": "Aromatic Yellow Rice",
+   "alt": "",
+   "chapter": "Chapter 8: Rice",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "rice-biryani",
+   "main": [
+    "rice"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__rice-biryani__sweet-yellow-rice",
+   "page": 305,
+   "title": "Sweet Yellow Rice",
+   "alt": "",
+   "chapter": "Chapter 8: Rice",
+   "yield": "Serves 4",
+   "diet": "veg",
+   "type": "rice-biryani",
+   "main": [
+    "milk",
+    "basmati",
+    "almonds",
+    "raisins",
+    "saffron"
+   ],
+   "flags": [
+    "oven"
+   ],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__chutneys-pickles-raitas__natural-yogurt",
+   "page": 309,
+   "title": "Natural Yogurt",
+   "alt": "",
+   "chapter": "Chapter 9: Relishes, chutneys & pickles",
+   "yield": "",
+   "diet": "veg",
+   "type": "chutneys-pickles-raitas",
+   "main": [
+    "curd",
+    "milk"
+   ],
+   "flags": [
+    "overnight"
+   ],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__chutneys-pickles-raitas__yogurt-with-walnuts-fresh-green-coriander",
+   "page": 311,
+   "title": "Yogurt with Walnuts & Fresh Green Coriander",
+   "alt": "",
+   "chapter": "Chapter 9: Relishes, chutneys & pickles",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "chutneys-pickles-raitas",
+   "main": [
+    "curd"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__chutneys-pickles-raitas__yogurt-with-aubergines",
+   "page": 313,
+   "title": "Yogurt with Aubergines",
+   "alt": "",
+   "chapter": "Chapter 9: Relishes, chutneys & pickles",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "chutneys-pickles-raitas",
+   "main": [
+    "brinjal",
+    "curd"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__chutneys-pickles-raitas__gujarati-style-yogurt-with-potatoes",
+   "page": 315,
+   "title": "Gujarati-style Yogurt with Potatoes",
+   "alt": "",
+   "chapter": "Chapter 9: Relishes, chutneys & pickles",
+   "yield": "Serves 4",
+   "diet": "veg",
+   "type": "chutneys-pickles-raitas",
+   "main": [
+    "potato",
+    "curd"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__chutneys-pickles-raitas__fresh-green-coriander-chutney",
+   "page": 317,
+   "title": "Fresh Green Coriander Chutney",
+   "alt": "",
+   "chapter": "Chapter 9: Relishes, chutneys & pickles",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "chutneys-pickles-raitas",
+   "main": [],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__chutneys-pickles-raitas__yogurt-with-cucumber-mint",
+   "page": 318,
+   "title": "Yogurt with Cucumber & Mint",
+   "alt": "",
+   "chapter": "Chapter 9: Relishes, chutneys & pickles",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "chutneys-pickles-raitas",
+   "main": [
+    "cucumber",
+    "curd"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__chutneys-pickles-raitas__cauliflower-white-radish-pickle",
+   "page": 319,
+   "title": "Cauliflower & White Radish Pickle",
+   "alt": "",
+   "chapter": "Chapter 9: Relishes, chutneys & pickles",
+   "yield": "Enough to fill a 900ml/1½ pint jar",
+   "diet": "veg",
+   "type": "chutneys-pickles-raitas",
+   "main": [
+    "cauliflower",
+    "mustardoil"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__chutneys-pickles-raitas__onion-relish",
+   "page": 321,
+   "title": "Onion Relish",
+   "alt": "",
+   "chapter": "Chapter 9: Relishes, chutneys & pickles",
+   "yield": "Serves 4",
+   "diet": "veg",
+   "type": "chutneys-pickles-raitas",
+   "main": [],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "jaffrey__crisp-browned-onions",
+   "page": 322,
+   "title": "Crisp, Browned Onions",
+   "alt": "Bhuni hui pyaz",
+   "chapter": "Chapter 9: Relishes, chutneys & pickles",
+   "yield": "Enough to fill a 275ml/9½fl oz jar",
+   "diet": "veg",
+   "type": "spice-blends-basics",
+   "main": [],
+   "flags": [],
+   "inLibrary": false,
+   "uses": []
+  },
+  {
+   "id": "veg__chutneys-pickles-raitas__spicy-cucumber-wedges",
+   "page": 323,
+   "title": "Spicy Cucumber Wedges",
+   "alt": "",
+   "chapter": "Chapter 9: Relishes, chutneys & pickles",
+   "yield": "Serves 4",
+   "diet": "veg",
+   "type": "chutneys-pickles-raitas",
+   "main": [
+    "cucumber"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__chutneys-pickles-raitas__tomato-onion-fresh-green-coriander-relish",
+   "page": 324,
+   "title": "Tomato, Onion & Fresh Green Coriander Relish",
+   "alt": "",
+   "chapter": "Chapter 9: Relishes, chutneys & pickles",
+   "yield": "Serves 4–6",
+   "diet": "veg",
+   "type": "chutneys-pickles-raitas",
+   "main": [],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__chutneys-pickles-raitas__apple-peach-apricot-chutney",
+   "page": 325,
+   "title": "Apple, Peach & Apricot Chutney",
+   "alt": "",
+   "chapter": "Chapter 9: Relishes, chutneys & pickles",
+   "yield": "Makes about 750ml/1¼ pints",
+   "diet": "veg",
+   "type": "chutneys-pickles-raitas",
+   "main": [
+    "raisins"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__chutneys-pickles-raitas__carrot-onion-salad",
+   "page": 327,
+   "title": "Carrot & Onion Salad",
+   "alt": "",
+   "chapter": "Chapter 9: Relishes, chutneys & pickles",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "chutneys-pickles-raitas",
+   "main": [
+    "carrot"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__chutneys-pickles-raitas__gujarati-carrot-salad",
+   "page": 328,
+   "title": "Gujarati Carrot Salad",
+   "alt": "",
+   "chapter": "Chapter 9: Relishes, chutneys & pickles",
+   "yield": "Serves 4",
+   "diet": "veg",
+   "type": "chutneys-pickles-raitas",
+   "main": [
+    "carrot"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__desserts-sweets__semolina-halva",
+   "page": 332,
+   "title": "Semolina Halva",
+   "alt": "",
+   "chapter": "Chapter 10: Sweets",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "desserts-sweets",
+   "main": [
+    "rava",
+    "almonds",
+    "raisins"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__clarified-butter"
+   ]
+  },
+  {
+   "id": "veg__desserts-sweets__carrot-halva",
+   "page": 333,
+   "title": "Carrot Halva",
+   "alt": "",
+   "chapter": "Chapter 10: Sweets",
+   "yield": "Serves 4",
+   "diet": "veg",
+   "type": "desserts-sweets",
+   "main": [
+    "carrot",
+    "milk",
+    "cream",
+    "raisins"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": [
+    "jaffrey__clarified-butter"
+   ]
+  },
+  {
+   "id": "veg__desserts-sweets__ice-cream-with-nuts",
+   "page": 335,
+   "title": "Ice Cream with Nuts",
+   "alt": "",
+   "chapter": "Chapter 10: Sweets",
+   "yield": "Serves 6",
+   "diet": "veg",
+   "type": "desserts-sweets",
+   "main": [
+    "milk",
+    "almonds"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__desserts-sweets__vermicelli-pudding",
+   "page": 337,
+   "title": "Vermicelli Pudding",
+   "alt": "",
+   "chapter": "Chapter 10: Sweets",
+   "yield": "Serves 6–8",
+   "diet": "veg",
+   "type": "desserts-sweets",
+   "main": [
+    "milk",
+    "shavige",
+    "almonds",
+    "raisins"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "veg__drinks__masala-chai",
+   "page": 339,
+   "title": "Masala Chai",
+   "alt": "",
+   "chapter": "Chapter 10: Sweets",
+   "yield": "Serves 2",
+   "diet": "veg",
+   "type": "drinks",
+   "main": [
+    "milk"
+   ],
+   "flags": [],
+   "inLibrary": true,
+   "uses": []
+  },
+  {
+   "id": "jaffrey__garam-masala",
+   "page": 18,
+   "title": "Garam Masala",
+   "alt": "",
+   "chapter": "Spices, seasoning & flavourings",
+   "yield": "Makes about 3 tablespoons",
+   "diet": "veg",
+   "type": "spice-blends-basics",
+   "main": [],
+   "flags": [],
+   "inLibrary": false,
+   "uses": []
+  },
+  {
+   "id": "jaffrey__clarified-butter",
+   "page": 23,
+   "title": "Clarified Butter",
+   "alt": "Ghee",
+   "chapter": "Techniques",
+   "yield": "",
+   "diet": "veg",
+   "type": "spice-blends-basics",
+   "main": [],
+   "flags": [],
+   "inLibrary": false,
+   "uses": []
+  }
+ ],
+ "leftOut": [
+  "Beef Baked With Yogurt & Black Pepper",
+  "Goan-Style Pork Vindaloo",
+  "Pork Chipolatas Cooked In An Indian Style",
+  "Pork Chops With Chickpeas",
+  "Spiced Beef Patties"
+ ]
+}

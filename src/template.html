@@ -173,7 +173,7 @@ a.chip { text-decoration: none; color: inherit; }
 .row.done .lbl > .linkish, .row.done .lbl > .plain { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
 .b3-copy { margin: 8px 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
 .b3-copy .toolbar { margin-top: 6px; }
-#lib-lessons .lesson { margin: 12px 0; }
+.lib-lessons .lesson { margin: 12px 0; }
 .lib-photos { display: flex; gap: 8px; overflow-x: auto; margin: 8px 0; }
 .lib-photos img { height: 220px; max-width: 92vw; object-fit: contain; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
 .lib-ing li { margin: 3px 0; }
@@ -186,8 +186,8 @@ a.chip { text-decoration: none; color: inherit; }
 .bdays li { margin: 6px 0; }
 .choices { margin: 6px 0 10px; }
 .lib-ref h3 { margin: 14px 0 4px; }
-#lib-lessons .lesson h3 { margin: 0 0 4px; }
-#lib-lessons .lesson ul { margin: 4px 0 6px; padding-left: 20px; }
+.lib-lessons .lesson h3 { margin: 0 0 4px; }
+.lib-lessons .lesson ul { margin: 4px 0 6px; padding-left: 20px; }
 /* Cookbook library: book pills, quick filters, one big tappable card per dish */
 .lib-hero h2 { margin: 0; font-size: 22px; line-height: 1.2; }
 .lib-hero p { margin: 2px 0 0; }
@@ -231,7 +231,7 @@ a.chip { text-decoration: none; color: inherit; }
 .lib-file { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .lib-x { display: flex; flex-direction: column; gap: 6px; }
 .lib-x .needs { display: flex; flex-wrap: wrap; gap: 6px; }
-.lib-x .chip, #lib-lessons .chip { font: 600 13px var(--font-body); letter-spacing: 0; padding: 5px 11px; border-radius: 999px; }
+.lib-x .chip, .lib-lessons .chip { font: 600 13px var(--font-body); letter-spacing: 0; padding: 5px 11px; border-radius: 999px; }
 .lib-x ul { margin: 0; }
 .lib-x li { margin: 4px 0; }
 .lib-unlock { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 12px; background: var(--paper); }
@@ -806,7 +806,7 @@ details.who-box > summary .muted { font-weight: 400; text-decoration: underline;
     <div class="pills" id="lib-books" role="group" aria-label="Book"></div>
     <div class="toolbar lib-search"><input type="search" id="lib-q" placeholder="Search dish, Indian name or ingredient" aria-label="Search the cookbook library"><select id="lib-type" aria-label="Dish type"></select></div>
     <div class="pills sm" id="lib-quick" role="group" aria-label="Quick filters"></div>
-    <details class="filters" id="lib-learn" hidden><summary>What 660 Curries teaches</summary><div id="lib-lessons"></div></details>
+    <div id="lib-learn" hidden></div>
     <details class="filters" id="lib-refs-wrap" hidden><summary>Book notes: spices, techniques, menus</summary><div id="lib-refs"></div></details>
     <p class="muted small" id="lib-count"></p>
     <ul class="lib-list" id="lib-rows"></ul>

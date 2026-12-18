@@ -1,9 +1,14 @@
-"""Fold the old 660 Curries bookshelf index (data/b3_index.json, data/b3_lessons.json) into the cookbook library.
+"""Fold the indexes made from the owner's own PDF copies into the cookbook library.
 
-The library already lists 660 Curries from the recipe zips. The bookshelf index adds what the zips don't have:
-the main pantry items, oven/grill/overnight flags, the book's base recipes a dish relies on, the page in the PDF
-copy (for the in-app reader) and "What the book teaches". Dishes the zips missed (Ginger Paste, Ghee, a few
-named variations) are added as index-only entries, so nothing from the bookshelf is lost.
+merge(): the old 660 Curries bookshelf (data/b3_index.json, data/b3_lessons.json).
+merge_book(): Madhur Jaffrey's Indian Cookery (data/jaffrey_index.json from tools/jaffrey_index.py, and
+data/jaffrey_lessons.json).
+
+The library already lists both books from the recipe zips. These indexes add what the zips don't have: the main
+pantry items, oven/grill/overnight flags, the book's base recipes a dish relies on, the page in the PDF copy (for
+the in-app reader) and "What the book teaches". Dishes the zips missed (Ginger Paste and Ghee in 660 Curries;
+Garam Masala, Ghee, Rice with Yellow Split Peas and Crisp, Browned Onions in Indian Cookery) are added as
+index-only entries, so nothing is lost.
 
 Still an index only: titles, pages and tags. No ingredient lines, quantities or method.
 Called from tools/build_data.py.
@@ -68,8 +73,45 @@ def merge(library, b3, lessons):
         if bk["code"] == "iyer":
             bk["n"] = sum(1 for r in library["recipes"] if r["b"] == "iyer")
             bk["pdf"] = 1942      # pages in the PDF copy the page numbers were taken from
-    library["lessons"] = {
-        "book": "iyer", "intro": lessons["intro"],
+    library["lessons"] = [{
+        "book": "iyer", "title": "What 660 Curries teaches", "intro": lessons["intro"],
         "items": [{**l, "dishes": [to_lib[d] for d in l["dishes"] if d in to_lib]} for l in lessons["lessons"]],
-    }
+    }]
+    return library
+
+
+def merge_book(library, idx, lessons, title):
+    """Fold a book index made from the owner's PDF into that book's library entries (see tools/jaffrey_index.py).
+
+    The index's diet and dish type win over the zips': they were worked out from the book's own ingredient lists
+    and chapters, and each change was checked against the book (soups the zips filed as chicken, cauliflower
+    dishes filed as starters, a pepper soup the book offers with vegetable stock)."""
+    code = idx["book"]["code"]
+    by_id = {r["id"]: r for r in library["recipes"] if r["b"] == code}
+    for b in idx["recipes"]:
+        r = by_id.get(b["id"])
+        if r is None:
+            r = {"id": b["id"], "t": b["title"], "b": code, "ch": b["chapter"]}
+            if b["alt"]:
+                r["alt"] = [b["alt"]]
+            if b["yield"]:
+                r["sv"] = b["yield"]
+            library["recipes"].append(r)
+            by_id[b["id"]] = r
+        r["d"], r["ty"] = b["diet"], b["type"]
+        r["pp"] = b["page"]       # page in the owner's PDF copy, for the in-app reader
+        for k, v in (("mi", b["main"]), ("fl", b["flags"]), ("us", b["uses"])):
+            if v:
+                r[k] = v
+            else:
+                r.pop(k, None)
+    for bk in library["books"]:
+        if bk["code"] == code:
+            bk["n"] = sum(1 for r in library["recipes"] if r["b"] == code)
+            bk["pdf"] = idx["book"]["pages"]   # pages in the PDF copy the page numbers were taken from
+    ids = {r["id"] for r in library["recipes"]}
+    library.setdefault("lessons", []).insert(0, {
+        "book": code, "title": title, "intro": lessons["intro"],
+        "items": [{**l, "dishes": [d for d in l["dishes"] if d in ids]} for l in lessons["lessons"]],
+    })
     return library

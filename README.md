@@ -42,12 +42,19 @@ An old `#books` link opens the library filtered to 660 Curries.
 
 **Full recipes stay on your devices** (*Your copies on this device*, at the bottom of the library). The website
 (public) carries only the index: titles, Indian names, book, chapter, pages, servings, region, times, and for 660
-Curries the pantry items, flags and base recipes. Tap **Add my recipe zips** and pick
+Curries and Madhur Jaffrey's Indian Cookery the pantry items, flags, base recipes and pages in your PDF. Tap **Add my recipe zips** and pick
 `Indian_Recipes_3_index_and_reference.zip` (full text plus the book notes on spices, techniques and menus) and, for
-photos, `Indian_Recipes_1_veg.zip` and `Indian_Recipes_2_nonveg.zip`. You can also add your **660 Curries PDF**: its
-dishes then get **Read in my PDF**, a full-screen reader (‹ › or swipe to turn, A− A+ to resize) drawn by pdf.js
-(`vendor/pdfjs`, Apache-2.0). A few 660 Curries dishes (Ginger Paste, Ghee and some named variations) aren't in the zips
-and open from the PDF only. Files are read on the device, kept in the browser's storage (IndexedDB) and never
+photos, `Indian_Recipes_1_veg.zip` and `Indian_Recipes_2_nonveg.zip`. You can also add your **660 Curries PDF** and your
+**Indian Cookery PDF** (the 40th anniversary e-book, 357 pages): their dishes then get **Read in my PDF**, a
+full-screen reader (‹ › or swipe to turn, A− A+ to resize) drawn by pdf.js (`vendor/pdfjs`, Apache-2.0). A few dishes
+aren't in the zips and open from the PDF only: Ginger Paste, Ghee and some named variations in 660 Curries; Garam
+Masala, Clarified Butter, Rice with Yellow Split Peas and Crisp, Browned Onions in Indian Cookery.
+
+**What the book teaches.** Each of the two books has a set of short lessons above the dish list, in our own words
+(not the books' text), linked to dishes and your pantry. Indian Cookery's 17 follow the Read & try plan: spices, garam
+masala, tarka, roasting, browning onions, curd, dal, rice, breads, vegetables, chicken and eggs, fish, mutton,
+relishes, menus, British-to-Bengaluru swaps and what to do without an oven. With the PDF added, each lesson opens her
+pages in the reader. Files are read on the device, kept in the browser's storage (IndexedDB) and never
 uploaded. Add them on each device (phone app, Chrome, laptop). Pushpesh Pant's recipes were read by OCR from a scanned
 book, so they show a warning and the page photo to check amounts against.
 
@@ -55,7 +62,10 @@ Following the food rules below, the zips already leave out beef and pork dishes,
 dishes that need alcohol, pork or gelatine; "lamb or beef" dishes are listed as lamb, and lamb works with mutton. To
 rebuild the index after re-extracting, run `python tools/library_index.py path/to/Indian_Recipes_3_index_and_reference.zip`;
 to rebuild the 660 Curries page index, put the PDF in `books/660_Curries.pdf` (not committed) and run
-`python tools/book3_index.py`. Then run `tools/build_data.py` (which folds the 660 Curries index into the library via
+`python tools/book3_index.py`; for Indian Cookery, put the PDF in `books/Indian_Cookery.pdf` and run
+`python tools/jaffrey_index.py` (needs `pdftotext` from poppler-utils). It also sets diet and dish type from the
+book's chapters and ingredient lists, which fixed about 15 dishes the zips had filed wrongly (soups as chicken,
+cauliflower dishes as starters). Then run `tools/build_data.py` (which folds both indexes into the library via
 `tools/merge_shelf.py`) and `tools/build_page.py`. `tests/test_kitchen.py` checks that the index holds no recipe text
 and that every old Bookshelf dish is in the library.
 
