@@ -47,6 +47,8 @@ class DataHygieneTests(unittest.TestCase):
     def test_project_source_and_approved_metadata_remain_trackable(self):
         public_paths = [
             ".env.example",
+            "services/culinary-rag/.env.example",
+            "services/culinary-rag/pyproject.toml",
             "docs/privacy/CORPUS-DATA-POLICY.md",
             "tests/test_data_hygiene.py",
             "data/data.json",
