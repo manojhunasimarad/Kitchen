@@ -112,7 +112,7 @@ def test_chat_adapter_rejects_malformed_responses(response: dict[str, Any]) -> N
 @pytest.mark.parametrize(
     "vectors",
     [
-        [[1.0, 2.0]],
+        [[]],
         [[1.0, 2.0], [1.0]],
         [[1.0, float("nan")], [1.0, 2.0]],
         [["bad", 1.0]],
