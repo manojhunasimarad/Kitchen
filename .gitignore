@@ -6,6 +6,7 @@ books/
 dist/
 .env
 .env.*
+!.env.example
 .venv/
 
 # Android build output, the bundled site copy (copied in CI) and any local signing key
@@ -15,3 +16,33 @@ android/app/build/
 android/app/src/main/assets/
 android/local.properties
 android/*.jks
+
+# CulinaryRAG private/local corpus data, OCR artifacts and derived stores
+/.local-data/
+/local-data/
+/private-data/
+/private-exports/
+/corpus-private/
+/ocr-cache/
+/ingestion-cache/
+/vectorstore/
+/chroma/
+/chromadb/
+/traces-private/
+**/.local-data/
+**/local-data/
+**/private-data/
+**/private-exports/
+**/corpus-private/
+**/ocr-cache/
+**/ingestion-cache/
+**/vectorstore/
+**/chroma/
+**/chromadb/
+**/traces-private/
+*.sqlite
+*.sqlite3
+*.db
+*.duckdb
+*.log
+logs/
