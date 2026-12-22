@@ -12,7 +12,6 @@ def run() -> None:
         "culinary_rag.app:app",
         host=settings.host,
         port=settings.port,
-        reload=settings.app_env == "development",
         log_config=None,
     )
 
