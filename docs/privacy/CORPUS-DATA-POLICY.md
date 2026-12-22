@@ -49,9 +49,17 @@ The repository is public. The current tree contains source-linked, book-derived 
 - `data/library_index.json` contains a catalogue of cookbook sources and recipe-level metadata.
 - `data/data.json` is a generated application data bundle and may include content from the source data above.
 
-The README describes the first two data files as extracted from two home cookbooks and describes the library index as containing records from additional cookbooks. This audit does **not** establish who owns the underlying text or whether any of these files may be publicly distributed.
+The maintainer has confirmed that the two books represented by `data/b1_masters.json` and `data/b2_cards.json` are written by the maintainer. For the maintainer-authored prose and recipe records in those two works, the maintainer can authorize project use and publication. This is recorded as an owner attestation dated 2026-12-22, not as an independent legal audit.
 
-**Required follow-up before claiming corpus clearance:** review the origin and rights for each listed file and every source it contains. Confirm whether the first two books are original works owned by the project maintainer or third-party works, and confirm the permitted public scope. Review the other book-derived indexes separately. If a file is not cleared, replace or remove the restricted material from the public release and assess whether repository-history remediation is necessary. Deleting a file in a later commit does not erase earlier Git history, clones or forks.
+That confirmation does not automatically clear third-party photographs, illustrations, quotations, trademarks, source material, or other embedded content that may appear in the PDFs or exported assets. Keep the actual PDF files and page images private unless their complete contents are separately cleared. `data/data.json` is a generated combined bundle and must be reviewed as a mixed-content artifact before its contents are treated as wholly project-authored.
+
+The remaining book-derived records are separate:
+- `data/jaffrey_index.json` contains structured records associated with *Indian Cookery* by Madhur Jaffrey.
+- `data/library_index.json` contains a catalogue of additional cookbook sources and recipe-level metadata.
+
+Their rights and permitted processing/publication scope remain `NOT_REVIEWED` unless and until a source-specific register entry records a supported basis.
+
+**Required follow-up before claiming corpus clearance:** review third-party source records and any embedded third-party material in the maintainer-authored books; review the generated mixed-content bundle; and record the public scope for each source. If a file contains uncleared material, replace or remove only the affected material and assess whether repository-history remediation is necessary. Deleting a file in a later commit does not erase earlier Git history, clones or forks.
 
 Until this review is complete:
 - do not add more cookbook-derived text, OCR output, page images or embeddings to the public repository;
@@ -152,7 +160,7 @@ Before a release, verify:
 
 This policy establishes the required controls, but it does not close the following work:
 1. Complete the source-by-source rights register for the user's PDF library.
-2. Review the already-public book-derived JSON files and decide whether they can remain, need redaction/replacement, or require Git-history remediation.
+2. Review third-party records and embedded material in the two maintainer-authored books; review the generated mixed-content bundle and decide whether any redaction/replacement or Git-history remediation is needed.
 3. Add per-entry provenance for existing and future nutrition mappings.
 4. Implement source-scoped deletion and verify removal across all stores once the CulinaryRAG service exists.
 
