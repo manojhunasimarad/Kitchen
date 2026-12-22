@@ -46,3 +46,12 @@ android/*.jks
 *.duckdb
 *.log
 logs/
+
+# Python package/test tooling output
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+*.egg-info/
